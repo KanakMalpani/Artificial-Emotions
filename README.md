@@ -8,8 +8,8 @@
 
 [![CI](https://github.com/KanakMalpani/Artificial-Emotions/actions/workflows/ci.yml/badge.svg)](https://github.com/KanakMalpani/Artificial-Emotions/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-1.0.0-6d28d9.svg?style=flat-square)](docs/ROADMAP.md)
-[![Tests](https://img.shields.io/badge/tests-1405%20passing-10b981.svg?style=flat-square)](tests/)
-[![Coverage](https://img.shields.io/badge/coverage-89%25-10b981.svg?style=flat-square)](pyproject.toml)
+[![Tests](https://img.shields.io/badge/tests-1410%20passing-10b981.svg?style=flat-square)](tests/)
+[![Coverage](https://img.shields.io/badge/coverage-88%25-10b981.svg?style=flat-square)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-3b82f6.svg?style=flat-square)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b.svg?style=flat-square)](LICENSE)
 [![Offline first](https://img.shields.io/badge/offline-no%20API%20key%20needed-8A2BE2.svg?style=flat-square)](#the-60-second-demo)
@@ -538,7 +538,8 @@ emotions serve      # 127.0.0.1:8000 — interactive docs at /docs
 | `POST /v1/curiosity/run` | Full gap-verified ranking pipeline |
 | `POST /v1/curiosity/decompose` | Assertion-free sub-questions, first observation & falsifiers |
 | `POST /v1/curiosity/explore` | Multi-step loop: appraise → feel → modulate → disclose |
-| `GET /v1/families`, `POST /v1/families/assess`, `POST /v1/families/deepen` | 6-family assessment & per-emotion deepener |
+| `GET /v1/families`, `POST /v1/families/{family}/assess`, `POST /v1/affect/assess` | 6-family assessment & multi-frame appraisal |
+| `GET /v1/affect/deepen`, `POST /v1/affect/deepen/{emotion}` | Per-emotion probes, falsifiers & coping tiers |
 | `GET /v1/stances`, `/v1/stances/{stance}` | All 9 non-reranking affective stances |
 | `POST /v1/emotions/mix` | Multi-component blend, PAD & ambivalence |
 | `POST /v1/export/unknowns` | Ranked-set JSON export (no arbitrary webhooks) |
@@ -608,12 +609,12 @@ Scores remain **heuristic decision aids, not calibrated probabilities**. Read [d
 
 ```bash
 pip install -e ".[dev]"
-pytest -q --cov --cov-report=term-missing     # 1405 passed · 89% · floor enforced
+pytest -q --cov --cov-report=term-missing     # 1410 passed · 88% · floor enforced
 ruff check src tests examples && ruff format --check src tests examples
 ```
 
-- **Tests:** **1,405 passing** across unit, API, MCP, failure-mode (F1–F15), hysteresis dynamics, safety-audit, 6-family UQ, 60-emotion deepener, and offline eval suites.
-- **Line coverage:** **89%** measured against an enforced **85%** floor (`pyproject.toml`).
+- **Tests:** **1,410 passing** across unit, API, MCP, failure-mode (F1–F15), hysteresis dynamics, safety-audit, 6-family UQ, 60-emotion deepener, agent hardening, and offline eval suites.
+- **Line coverage:** **88%** measured against an enforced **85%** floor (`pyproject.toml`).
 - **Package distribution:** Published on PyPI (`artificial-emotions==1.0.0`) and tested across Python **3.11, 3.12, and 3.13**.
 
 ---

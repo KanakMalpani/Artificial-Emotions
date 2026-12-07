@@ -11,6 +11,7 @@ Entry points:
 from __future__ import annotations
 
 import json
+import re
 import sys
 import traceback
 from typing import Any, TextIO
@@ -33,6 +34,14 @@ METHOD_NOT_FOUND = -32601
 INVALID_PARAMS = -32602
 INTERNAL_ERROR = -32603
 
+MAX_LINE_BYTES = 1_048_576
+MAX_TOOL_OUTPUT_BYTES = 512_000
+_CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
+def _sanitize_control_chars(text: str) -> str:
+    return _CONTROL_CHARS.sub("", text)
+
 
 def _log(msg: str) -> None:
     sys.stderr.write(msg + "\n")
@@ -52,9 +61,15 @@ def _err(id_: Any, code: int, message: str, data: Any = None) -> dict[str, Any]:
 
 def _tool_result(payload: Any, *, is_error: bool = False) -> dict[str, Any]:
     if isinstance(payload, str):
-        text = payload
+        text = _sanitize_control_chars(payload)
     else:
-        text = json.dumps(payload, indent=2, default=str)
+        text = _sanitize_control_chars(json.dumps(payload, indent=2, default=str))
+    encoded = text.encode("utf-8")
+    orig_bytes = len(encoded)
+    if orig_bytes > MAX_TOOL_OUTPUT_BYTES:
+        marker = f"\n...[truncated; original_bytes={orig_bytes}]"
+        budget = max(0, MAX_TOOL_OUTPUT_BYTES - len(marker.encode("utf-8")))
+        text = encoded[:budget].decode("utf-8", errors="ignore") + marker
     return {
         "content": [{"type": "text", "text": text}],
         "isError": is_error,
@@ -145,14 +160,21 @@ def handle_message(msg: dict[str, Any]) -> dict[str, Any] | None:
             record_audit(channel="mcp", name=name, status="error")
             return _ok(
                 id_,
-                _tool_result(f"Unknown tool: {name}", is_error=True),
+                _tool_result(
+                    f"Unknown tool: {name}. Call tools/list to inspect available tools.",
+                    is_error=True,
+                ),
             )
         except Exception as exc:  # noqa: BLE001 — surface to the model
             record_audit(channel="mcp", name=name, status="error")
-            _log(f"tool error ({name}): {exc}")
+            clean_exc = _sanitize_control_chars(str(exc))
+            _log(f"tool error ({name}): {clean_exc}")
             return _ok(
                 id_,
-                _tool_result(f"Tool error: {exc}", is_error=True),
+                _tool_result(
+                    f"Tool error: {clean_exc}. Check input schema via tools/list before retrying.",
+                    is_error=True,
+                ),
             )
 
     return _err(id_, METHOD_NOT_FOUND, f"Method not found: {method}")
@@ -160,6 +182,12 @@ def handle_message(msg: dict[str, Any]) -> dict[str, Any] | None:
 
 def process_line(line: str) -> dict[str, Any] | None:
     """Parse one stdin line and return a response dict (or None)."""
+    if len(line.encode("utf-8")) > MAX_LINE_BYTES:
+        return _err(
+            None,
+            INVALID_REQUEST,
+            f"Message exceeds maximum allowed size ({MAX_LINE_BYTES} bytes)",
+        )
     line = line.strip()
     if not line:
         return None
@@ -173,7 +201,11 @@ def process_line(line: str) -> dict[str, Any] | None:
         return handle_message(msg)
     except Exception as exc:  # noqa: BLE001
         _log(traceback.format_exc())
-        return _err(msg.get("id"), INTERNAL_ERROR, f"Internal error: {exc}")
+        return _err(
+            msg.get("id"),
+            INTERNAL_ERROR,
+            f"Internal error: {_sanitize_control_chars(str(exc))}",
+        )
 
 
 def run_stdio(
@@ -195,10 +227,21 @@ def run_stdio(
 
     _log(f"{SERVER_NAME} MCP v{__version__} ready (stdio)")
     while True:
-        line = in_stream.readline()
+        line = in_stream.readline(MAX_LINE_BYTES + 2)
         if line == "":
             return
-        response = process_line(line)
+        if len(line) >= MAX_LINE_BYTES + 2 and not line.endswith("\n"):
+            while True:
+                chunk = in_stream.readline(65536)
+                if not chunk or chunk.endswith("\n"):
+                    break
+            response: dict[str, Any] | None = _err(
+                None,
+                INVALID_REQUEST,
+                f"Message exceeds maximum allowed size ({MAX_LINE_BYTES} bytes)",
+            )
+        else:
+            response = process_line(line)
         if response is not None:
             out_stream.write(json.dumps(response, ensure_ascii=False) + "\n")
             out_stream.flush()

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from fastapi import APIRouter
+from fastapi import Path as FastAPIPath
 from pydantic import BaseModel, Field
 
 from artificial_emotions.deepen import deepen_emotion, list_deepened_emotions
@@ -31,14 +32,14 @@ class AssessAffectRequest(BaseModel):
     artifact: ArtifactFrame | None = None
     outcome: OutcomeFrame | None = None
     history: dict[str, Any] = Field(default_factory=dict)
-    families: list[str] | None = None
+    families: list[str] | None = Field(default=None, max_length=12)
 
 
 class DeepenEmotionRequest(BaseModel):
     """Request body for ``POST /v1/affect/deepen/{emotion}``."""
 
-    target: str = ""
-    operationalization: str = ""
+    target: str = Field(default="", max_length=2000)
+    operationalization: str = Field(default="", max_length=2000)
     depth: int = Field(default=1, ge=1, le=3)
     context: dict[str, Any] | None = None
     affective_input: AssessAffectRequest | None = None
@@ -62,7 +63,10 @@ def get_families() -> dict[str, Any]:
 
 
 @router.post("/v1/families/{family}/assess")
-def post_family_assess(family: str, body: AssessAffectRequest) -> dict[str, Any]:
+def post_family_assess(
+    body: AssessAffectRequest,
+    family: str = FastAPIPath(..., max_length=64),
+) -> dict[str, Any]:
     """Run one named emotion-family engine over a multi-frame input."""
     return run_family(family, _to_affective_input(body)).model_dump(mode="json")
 
@@ -83,7 +87,10 @@ def get_affect_deepen_list(family: str | None = None) -> dict[str, Any]:
 
 
 @router.post("/v1/affect/deepen/{emotion}")
-def post_affect_deepen(emotion: str, body: DeepenEmotionRequest) -> dict[str, Any]:
+def post_affect_deepen(
+    body: DeepenEmotionRequest,
+    emotion: str = FastAPIPath(..., max_length=64),
+) -> dict[str, Any]:
     """Deepen a single emotion into multi-depth diagnostic probes, falsifiers & coping tiers."""
     inp = _to_affective_input(body.affective_input) if body.affective_input is not None else None
     return deepen_emotion(

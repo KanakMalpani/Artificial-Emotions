@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import tempfile
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -44,6 +45,7 @@ __all__ = [
 SCHEMA_VERSION = "persistent_memory.v1"
 ENV_NO_MEMORY = "CURIOSITY_NO_MEMORY"
 MAX_SESSIONS = 200
+MAX_MEMORY_BYTES = 10 * 1024 * 1024
 DEFAULT_MEMORY_DIR = Path.home() / ".artificial_emotions"
 DEFAULT_MEMORY_PATH = DEFAULT_MEMORY_DIR / "memory.json"
 
@@ -253,7 +255,25 @@ class PersistentMemory:
         mem = cls(path=resolved)
         if memory_disabled():
             return mem
+        if resolved.is_symlink():
+            print(
+                f"warning: refusing to read symlinked memory at {resolved}",
+                file=sys.stderr,
+                flush=True,
+            )
+            return mem
         if not resolved.is_file():
+            return mem
+        try:
+            size = resolved.stat().st_size
+        except OSError:
+            return mem
+        if size > MAX_MEMORY_BYTES:
+            print(
+                f"warning: memory at {resolved} exceeds {MAX_MEMORY_BYTES} bytes; ignoring",
+                file=sys.stderr,
+                flush=True,
+            )
             return mem
         try:
             raw = json.loads(resolved.read_text(encoding="utf-8"))
@@ -335,8 +355,15 @@ class PersistentMemory:
         """Write JSON to disk. Returns False when memory is disabled (no-op)."""
         if memory_disabled():
             return False
+        if self.path.is_symlink():
+            raise OSError(f"Refusing to write memory through symlink: {self.path}")
         self._cap_sessions()
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        if os.name == "posix" and self.path.parent == DEFAULT_MEMORY_DIR:
+            try:
+                os.chmod(self.path.parent, 0o700)
+            except OSError:
+                pass
         first_write = not self.path.is_file()
         if first_write or not self.privacy_ack:
             self.privacy_ack = True
@@ -344,9 +371,32 @@ class PersistentMemory:
         # path is runtime metadata — keep the file self-describing without it
         payload.pop("path", None)
         text = json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=False) + "\n"
-        tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(text, encoding="utf-8")
-        os.replace(tmp, self.path)
+        tmp_path: Path | None = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                dir=self.path.parent,
+                prefix=f".{self.path.stem}.",
+                suffix=".tmp",
+                delete=False,
+            ) as fh:
+                tmp_path = Path(fh.name)
+                fh.write(text)
+                fh.flush()
+            if os.name == "posix":
+                try:
+                    os.chmod(tmp_path, 0o600)
+                except OSError:
+                    pass
+            os.replace(tmp_path, self.path)
+            tmp_path = None
+        finally:
+            if tmp_path is not None and tmp_path.exists():
+                try:
+                    tmp_path.unlink()
+                except OSError:
+                    pass
         if first_write:
             print(
                 f"privacy: wrote local memory at {self.path}\n  {_PRIVACY_NOTICE}",
@@ -540,7 +590,7 @@ class PersistentMemory:
 
     def delete_file(self) -> bool:
         """Remove the on-disk file if present. Returns True if deleted."""
-        if memory_disabled():
+        if memory_disabled() or self.path.is_symlink():
             return False
         if self.path.is_file():
             self.path.unlink()

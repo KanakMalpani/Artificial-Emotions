@@ -69,7 +69,7 @@
 
     <rect x="438" y="256" width="126" height="34" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
     <circle cx="455" cy="273" r="4" fill="#fbbf24"/>
-    <text x="467" y="277">1,405 Tests</text>
+    <text x="467" y="277">1,410 Tests</text>
 
     <rect x="574" y="256" width="136" height="34" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
     <circle cx="591" cy="273" r="4" fill="#fb7185"/>

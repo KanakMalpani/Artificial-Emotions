@@ -10,6 +10,7 @@ A local operator log for ``emotions serve`` / ``emotions-mcp``, not a SIEM.
 from __future__ import annotations
 
 import json
+import re
 import threading
 from datetime import UTC, datetime
 from pathlib import Path
@@ -31,7 +32,7 @@ def record_audit(*, channel: str, name: str, status: int | str) -> None:
         return
     if channel not in _CHANNELS:
         return
-    name_s = str(name).replace("\n", " ").replace("\r", "").strip()
+    name_s = re.sub(r"[\x00-\x1f\x7f]+", " ", str(name)).strip()
     if not name_s:
         return
     if len(name_s) > _NAME_MAX:
@@ -53,8 +54,12 @@ def record_audit(*, channel: str, name: str, status: int | str) -> None:
     line = json.dumps(event, separators=(",", ":"), ensure_ascii=True) + "\n"
     try:
         path = Path(dest)
+        if path.is_symlink():
+            return
         path.parent.mkdir(parents=True, exist_ok=True)
         with _LOCK:
+            if path.is_symlink():
+                return
             with path.open("a", encoding="utf-8", newline="\n") as fh:
                 fh.write(line)
                 fh.flush()

@@ -12,9 +12,38 @@ import json
 import os
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from typing import Any
+
+MAX_RESPONSE_BYTES = 2 * 1024 * 1024
+_LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "0.0.0.0", "host.docker.internal"})
+
+
+def _validate_base_url(url: str) -> tuple[str, bool]:
+    """Validate HTTP(S) base URL without embedded credentials; return (normalized, is_local)."""
+    normalized = url.strip().rstrip("/")
+    parsed = urllib.parse.urlparse(normalized)
+    if parsed.scheme.lower() not in ("http", "https"):
+        raise ValueError(f"Unsupported LLM base_url scheme: {parsed.scheme!r}")
+    if not parsed.hostname:
+        raise ValueError("LLM base_url must include a host")
+    if parsed.username is not None or parsed.password is not None:
+        raise ValueError("LLM base_url must not contain embedded credentials")
+    is_local = parsed.hostname.lower() in _LOCAL_HOSTS
+    return normalized, is_local
+
+
+def _read_bounded(resp: Any, max_bytes: int = MAX_RESPONSE_BYTES) -> bytes:
+    """Read response body up to ``max_bytes``; fail closed if oversized."""
+    try:
+        raw = resp.read(max_bytes + 1)
+    except TypeError:
+        raw = resp.read()
+    if len(raw) > max_bytes:
+        raise ValueError(f"LLM response exceeds maximum allowed size ({max_bytes} bytes)")
+    return raw
 
 
 @dataclass(frozen=True)
@@ -41,15 +70,20 @@ def resolve_llm_settings(
     """
     key = ""
     if api_key_env:
-        key = os.environ.get(api_key_env, "") or key
-    key = key or os.environ.get("LLM_API_KEY", "") or os.environ.get("OPENAI_API_KEY", "")
+        key = (os.environ.get(api_key_env, "") or "").strip() or key
+    key = (
+        key
+        or os.environ.get("LLM_API_KEY", "").strip()
+        or os.environ.get("OPENAI_API_KEY", "").strip()
+    )
 
-    url = (
+    raw_url = (
         (base_url or "").strip()
         or os.environ.get("LLM_BASE_URL", "").strip()
         or os.environ.get("OPENAI_BASE_URL", "").strip()
         or "https://api.openai.com/v1"
     )
+    url, local = _validate_base_url(raw_url)
     judge_env = os.environ.get("LLM_JUDGE_MODEL", "").strip() if judge else ""
     mdl = (
         (model or "").strip()
@@ -60,16 +94,13 @@ def resolve_llm_settings(
     )
 
     # Local servers often need no key; remote usually do.
-    local = any(
-        h in url.lower() for h in ("localhost", "127.0.0.1", "0.0.0.0", "host.docker.internal")
-    )
     if not key and not local:
         return None
 
     return LLMSettings(
         api_key=key or "local",
         model=mdl,
-        base_url=url.rstrip("/"),
+        base_url=url,
         require_json_mode=os.environ.get("LLM_JSON_MODE", "").lower() in ("1", "true", "yes"),
     )
 
@@ -106,9 +137,11 @@ class LLMClient:
         require_json_mode: bool = False,
         timeout_s: float = 90.0,
     ):
+        validated_url, _ = _validate_base_url(base_url or "https://api.openai.com/v1")
         self.api_key = api_key
         self.model = model
-        self.base_url = (base_url or "https://api.openai.com/v1").rstrip("/")
+        self.base_url = validated_url
+        self._hostname = (urllib.parse.urlparse(self.base_url).hostname or "").lower()
         self.require_json_mode = require_json_mode
         self.timeout_s = timeout_s
 
@@ -160,7 +193,7 @@ class LLMClient:
             "Authorization": f"Bearer {self.api_key}",
         }
         # Helpful for OpenRouter; ignored elsewhere.
-        if "openrouter.ai" in self.base_url:
+        if self._hostname == "openrouter.ai" or self._hostname.endswith(".openrouter.ai"):
             headers["HTTP-Referer"] = "https://github.com/artificial-emotions"
             headers["X-Title"] = "Artificial Emotions"
 
@@ -172,7 +205,7 @@ class LLMClient:
         )
         try:
             with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
+                body = json.loads(_read_bounded(resp).decode("utf-8"))
         except urllib.error.HTTPError as exc:
             # Retry without response_format if provider rejects it.
             if self.require_json_mode and exc.code in (400, 404, 422):
@@ -185,7 +218,7 @@ class LLMClient:
                     method="POST",
                 )
                 with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
-                    body = json.loads(resp.read().decode("utf-8"))
+                    body = json.loads(_read_bounded(resp).decode("utf-8"))
             else:
                 raise
 
