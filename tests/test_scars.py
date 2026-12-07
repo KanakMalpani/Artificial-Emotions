@@ -40,14 +40,14 @@ def _mature_scar(
     *,
     strength: float = 1.0,
     hits: int = MIN_HITS_FOR_SCAR,
-    updated_at: str = "2026-07-30T00:00:00+00:00",
+    updated_at: str | None = None,
 ) -> dict:
     return {
         "target": target,
         "kind": "domain",
         "strength": strength,
         "hits": hits,
-        "updated_at": updated_at,
+        "updated_at": updated_at or datetime.now(UTC).isoformat(),
     }
 
 
@@ -69,7 +69,7 @@ def test_two_instances_with_different_histories_diverge(mem_path: Path) -> None:
             "kind": "domain",
             "strength": 1.0,
             "hits": MIN_HITS_FOR_SCAR,
-            "updated_at": "2026-07-30T00:00:00+00:00",
+            "updated_at": datetime.now(UTC).isoformat(),
         }
     ]
     mem_b.save()
@@ -249,3 +249,10 @@ def test_a_fresh_install_behaves_identically_to_today(
     )
     assert "scar_affinities" not in persisted
     assert json.dumps(default_a, sort_keys=True) == json.dumps(persisted, sort_keys=True)
+
+
+def test_decay_factor_malformed_timestamp_fails_closed() -> None:
+    assert decay_factor("not-a-date") == 0.0
+    assert decay_factor("2026-99-99") == 0.0
+    assert decay_factor(None) == 1.0
+    assert decay_factor("") == 1.0

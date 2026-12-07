@@ -108,6 +108,6 @@ def fill_voi_worksheet(
         sheet["external_compute"] = dict(sheet["external_compute"])
     sheet["imprecise_note"] = (
         "If stakeholders disagree on utilities, prefer profile-compare + veto "
-        "(strictest max_risk) over a fake consensus EVSI. See research/VOI_IMPRECISE.md."
+        "(strictest max_risk) over a fake consensus EVSI. See docs/LIMITS.md."
     )
     return sheet

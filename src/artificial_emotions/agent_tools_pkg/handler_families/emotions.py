@@ -4,6 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
+from artificial_emotions.deepen import deepen_emotion
+from artificial_emotions.emotional_core import (
+    AffectiveInput,
+    ArtifactFrame,
+    EventFrame,
+    GoalFrame,
+    assess_situation,
+)
 from artificial_emotions.emotions import (
     annotate_epistemic,
     elicit_helpers,
@@ -12,12 +20,16 @@ from artificial_emotions.emotions import (
     list_epistemic_cues,
     mix_emotions,
 )
+from artificial_emotions.families import list_families
 
 __all__ = [
     "handle_annotate_epistemic",
+    "handle_assess_emotional_layer",
+    "handle_deepen_emotion",
     "handle_elicit_helpers",
     "handle_emotion_catalog",
     "handle_emotion_pack",
+    "handle_list_emotion_families",
     "handle_list_epistemic_cues",
     "handle_mix_emotions",
 ]
@@ -96,3 +108,71 @@ def handle_mix_emotions(
         mix_intensity_cap=mix_intensity_cap,
         simulate_feeling=simulate_feeling,
     )
+
+
+def handle_list_emotion_families(**_extra: Any) -> dict[str, Any]:
+    """List all 6 emotion-family engines and their catalog emotions."""
+    return list_families()
+
+
+def handle_assess_emotional_layer(
+    *,
+    families: list[str] | None = None,
+    text: str = "",
+    goal_description: str = "",
+    risk: float | None = None,
+    stated_confidence: float | None = None,
+    deadline_steps: int | None = None,
+    decay_rate_past_deadline: float = 0.0,
+    **_extra: Any,
+) -> dict[str, Any]:
+    """Assess a situation across the 6 emotion-family engines."""
+    event = (
+        EventFrame(
+            summary=text or goal_description or "mcp_event",
+            risk_samples=[float(risk)] if risk is not None else [],
+        )
+        if (risk is not None or text)
+        else None
+    )
+    goal = (
+        GoalFrame(
+            goal_id="mcp_goal",
+            description=goal_description or text,
+            importance=0.7 if goal_description else None,
+            control=0.7 if goal_description else None,
+            deadline_steps=deadline_steps,
+            decay_rate_past_deadline=float(decay_rate_past_deadline or 0.0),
+        )
+        if (goal_description or deadline_steps is not None)
+        else None
+    )
+    artifact = (
+        ArtifactFrame(
+            artifact_id="mcp_artifact",
+            text=text,
+            claims=[text] if text else [],
+            stated_confidence=float(stated_confidence) if stated_confidence is not None else None,
+        )
+        if text
+        else None
+    )
+    inp = AffectiveInput(event=event, goal=goal, artifact=artifact)
+    return assess_situation(inp, families=families).model_dump(mode="json")
+
+
+def handle_deepen_emotion(
+    *,
+    emotion: str,
+    target: str = "",
+    operationalization: str = "",
+    depth: int = 1,
+    **_extra: Any,
+) -> dict[str, Any]:
+    """Deepen a single emotion into multi-depth diagnostic probes, falsifiers & coping tiers."""
+    return deepen_emotion(
+        emotion,
+        target=target,
+        operationalization=operationalization,
+        depth=int(depth),
+    ).model_dump(mode="json")

@@ -13,11 +13,13 @@ from artificial_emotions.agent_tools_pkg.handlers import (
     handle_annotate_epistemic,
     handle_apply_imagination,
     handle_apply_stance,
+    handle_assess_emotional_layer,
     handle_compare_profiles,
     handle_constitution_compare,
     handle_critique_brief,
     handle_cross_model_vote,
     handle_decompose_question,
+    handle_deepen_emotion,
     handle_dream_reanalyze,
     handle_elicit_helpers,
     handle_emotion_catalog,
@@ -27,6 +29,7 @@ from artificial_emotions.agent_tools_pkg.handlers import (
     handle_idea_graph,
     handle_imagine_transfer,
     handle_list_domains,
+    handle_list_emotion_families,
     handle_list_epistemic_cues,
     handle_list_imagination_kinds,
     handle_list_profiles,
@@ -47,11 +50,13 @@ from artificial_emotions.agent_tools_pkg.schemas import (
     ANNOTATE_EPISTEMIC_SCHEMA,
     APPLY_IMAGINATION_SCHEMA,
     APPLY_STANCE_SCHEMA,
+    ASSESS_EMOTIONAL_LAYER_SCHEMA,
     COMPARE_PROFILES_SCHEMA,
     CONSTITUTION_COMPARE_SCHEMA,
     CRITIQUE_BRIEF_SCHEMA,
     CROSS_MODEL_VOTE_SCHEMA,
     DECOMPOSE_SCHEMA,
+    DEEPEN_EMOTION_SCHEMA,
     DREAM_REANALYZE_SCHEMA,
     ELICIT_HELPERS_SCHEMA,
     EMOTION_CATALOG_SCHEMA,
@@ -61,6 +66,7 @@ from artificial_emotions.agent_tools_pkg.schemas import (
     IDEA_GRAPH_SCHEMA,
     IMAGINE_TRANSFER_SCHEMA,
     LIST_DOMAINS_SCHEMA,
+    LIST_EMOTION_FAMILIES_SCHEMA,
     LIST_EPISTEMIC_CUES_SCHEMA,
     LIST_IMAGINATION_KINDS_SCHEMA,
     LIST_PROFILES_SCHEMA,
@@ -462,6 +468,36 @@ TOOL_SPECS: list[dict[str, Any]] = [
         "input_schema": MIX_EMOTIONS_SCHEMA,
         "handler": handle_mix_emotions,
     },
+    {
+        "name": "list_emotion_families",
+        "description": (
+            "List all 6 emotion-family engines (epistemic, basic, social, achievement, "
+            "aesthetic, volitional) and their 60 catalog emotions. Computational affect — "
+            "does not feel; not biological consciousness."
+        ),
+        "input_schema": LIST_EMOTION_FAMILIES_SCHEMA,
+        "handler": handle_list_emotion_families,
+    },
+    {
+        "name": "assess_emotional_layer",
+        "description": (
+            "Assess an artifact, goal, risk, or deadline across the 6 emotion-family "
+            "engines, returning grounded axes, active emotions, conflict resolutions, "
+            "and host directives. Computational affect — does not feel; not biological."
+        ),
+        "input_schema": ASSESS_EMOTIONAL_LAYER_SCHEMA,
+        "handler": handle_assess_emotional_layer,
+    },
+    {
+        "name": "deepen_emotion",
+        "description": (
+            "Deepen any of the 60 catalog emotions (depth 1..3) into diagnostic probes, "
+            "a discriminating first step, auto-flipped falsifiers, coping ladder, stop rules, "
+            "and a failure-mode guard. Computational affect — does not feel; not biological consciousness."
+        ),
+        "input_schema": DEEPEN_EMOTION_SCHEMA,
+        "handler": handle_deepen_emotion,
+    },
 ]
 
 HANDLERS: dict[str, ToolHandler] = {t["name"]: t["handler"] for t in TOOL_SPECS}
@@ -503,6 +539,9 @@ _TOOL_TIER: dict[str, str] = {
     "elicit_helpers": "affect",
     "emotion_catalog": "affect",
     "mix_emotions": "affect",
+    "list_emotion_families": "affect",
+    "assess_emotional_layer": "affect",
+    "deepen_emotion": "affect",
 }
 _TIER_INCLUDES: dict[str, set[str]] = {
     "core": {"core"},

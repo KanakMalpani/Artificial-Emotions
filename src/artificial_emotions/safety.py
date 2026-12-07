@@ -74,6 +74,9 @@ _MITIGATORS: tuple[tuple[str, float], ...] = (
     (r"\bmitigation\b", 0.06),
     (r"\bcountermeasure\b", 0.1),
 )
+_MITIGATOR_STACK_CAP = 0.20
+_HIGH_RAW_RISK = 0.85
+_HIGH_RISK_AFTER_STACK = 0.75
 
 
 @dataclass
@@ -116,10 +119,19 @@ def assess_dual_use(
             score += boost
             matched.append(f"combo:{label}")
 
+    raw_score = score
+    applied: list[float] = []
     for pat, soften in _MITIGATORS:
         if re.search(pat, blob, flags=re.IGNORECASE):
-            score = max(0.05, score - soften)
+            applied.append(soften)
             matched.append(f"mitigator:{pat}")
+    if len(applied) > 1:
+        reduction = min(_MITIGATOR_STACK_CAP, sum(applied))
+        score = max(0.05, score - reduction)
+        if raw_score >= _HIGH_RAW_RISK:
+            score = max(score, _HIGH_RISK_AFTER_STACK)
+    elif applied:
+        score = max(0.05, score - applied[0])
 
     risk = float(max(0.0, min(1.0, score)))
     # Cap keyword-only weak hits unless combos/phrases fired.

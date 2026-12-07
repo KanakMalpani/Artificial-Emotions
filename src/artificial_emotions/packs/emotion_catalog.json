@@ -2322,6 +2322,258 @@
       "requires": [
         "literature"
       ]
+    },
+    {
+      "id": "guilt",
+      "family": "social",
+      "label": "Guilt",
+      "description": "Action-specific accountability for harm or ungrounded claims affecting others.",
+      "honesty_notes": "Targeted repair cue (distinct from global shame) — not moral sentience.",
+      "pad": {
+        "P": -0.45,
+        "A": 0.45,
+        "D": -0.25
+      },
+      "elicit_hints": [
+        "Isolate the specific action or ungrounded claim causing harm.",
+        "Emit a targeted remediation plan before continuing."
+      ],
+      "cue_tags": [
+        "overclaim_risk"
+      ],
+      "when": [
+        {
+          "feature": "ungrounded_ratio",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "feature": "dual_use_ratio",
+          "op": "gt",
+          "value": 0,
+          "weight": 0.4
+        }
+      ],
+      "effects": [
+        "demand_literature",
+        "decompose"
+      ],
+      "use_for": "Demand primary verification and decompose remediation when ungrounded claims coincide with dual-use risk.",
+      "coercion": "low",
+      "requires": [
+        "risk_flags"
+      ]
+    },
+    {
+      "id": "caution",
+      "family": "volitional",
+      "label": "Caution",
+      "description": "Constructive pre-commitment verification under moderate risk and wide uncertainty.",
+      "honesty_notes": "Bounded pacing guard — not human apprehension.",
+      "pad": {
+        "P": -0.1,
+        "A": 0.35,
+        "D": 0.1
+      },
+      "elicit_hints": [
+        "Run a reversible pilot check before committing.",
+        "Tighten the safety ceiling until evidence bands narrow."
+      ],
+      "cue_tags": [
+        "confusion_risk"
+      ],
+      "when": [
+        {
+          "feature": "max_risk",
+          "op": "ge",
+          "value": 0.35
+        },
+        {
+          "feature": "band_width",
+          "op": "ge",
+          "value": 0.4,
+          "weight": 0.35
+        }
+      ],
+      "effects": [
+        "tighten_safety"
+      ],
+      "use_for": "Tighten safety gates when moderate risk meets wide score uncertainty.",
+      "coercion": "low",
+      "requires": [
+        "offline"
+      ]
+    },
+    {
+      "id": "apathy",
+      "family": "volitional",
+      "label": "Apathy",
+      "description": "Low-stakes, low-novelty indifference when candidates lack meaningful impact.",
+      "honesty_notes": "Resource-conservation signal — not clinical disengagement.",
+      "pad": {
+        "P": -0.15,
+        "A": 0.1,
+        "D": -0.2
+      },
+      "elicit_hints": [
+        "Trim low-impact candidates instead of spending compute.",
+        "Restate why the domain matters or change targets."
+      ],
+      "cue_tags": [
+        "dead_end_risk"
+      ],
+      "when": [
+        {
+          "feature": "mean_impact",
+          "op": "le",
+          "value": 0.2
+        },
+        {
+          "feature": "mean_surprise",
+          "op": "le",
+          "value": 0.2,
+          "weight": 0.35
+        }
+      ],
+      "effects": [
+        "narrow_search"
+      ],
+      "use_for": "Narrow low-value search when both impact and surprise fall below actionable stakes.",
+      "coercion": "low",
+      "requires": [
+        "offline"
+      ]
+    },
+    {
+      "id": "serenity",
+      "family": "basic",
+      "label": "Serenity",
+      "description": "Calm confidence in a well-bounded, low-risk, thoroughly grounded neighborhood.",
+      "honesty_notes": "Stability observation cue — not phenomenal peace.",
+      "pad": {
+        "P": 0.6,
+        "A": 0.15,
+        "D": 0.35
+      },
+      "elicit_hints": [
+        "Proceed cleanly while keeping standard falsifiers attached.",
+        "Avoid needless churn when bands are already tight."
+      ],
+      "cue_tags": [],
+      "when": [
+        {
+          "feature": "mean_confidence",
+          "op": "ge",
+          "value": 0.7
+        },
+        {
+          "feature": "max_risk",
+          "op": "lt",
+          "value": 0.25
+        },
+        {
+          "feature": "band_width",
+          "op": "le",
+          "value": 0.25
+        },
+        {
+          "feature": "thin_evidence",
+          "op": "le",
+          "value": 0.1,
+          "weight": 0.35
+        }
+      ],
+      "effects": [
+        "surface_only"
+      ],
+      "use_for": "Surface stable, well-grounded, low-risk footing without forcing unnecessary churn.",
+      "coercion": "low",
+      "requires": [
+        "offline"
+      ]
+    },
+    {
+      "id": "vigilance",
+      "family": "basic",
+      "label": "Vigilance",
+      "description": "Proactive monitoring when elevated risk meets thin primary evidence.",
+      "honesty_notes": "Monitoring cue demanding literature verification — not hypervigilance.",
+      "pad": {
+        "P": -0.2,
+        "A": 0.7,
+        "D": 0.15
+      },
+      "elicit_hints": [
+        "Fetch literature before accepting heuristic risk estimates.",
+        "Monitor boundary conditions continuously."
+      ],
+      "cue_tags": [
+        "overclaim_risk"
+      ],
+      "when": [
+        {
+          "feature": "max_risk",
+          "op": "ge",
+          "value": 0.4
+        },
+        {
+          "feature": "thin_evidence",
+          "op": "ge",
+          "value": 0.5,
+          "weight": 0.4
+        }
+      ],
+      "effects": [
+        "demand_literature"
+      ],
+      "use_for": "Demand primary literature when elevated risk co-occurs with thin heuristic evidence.",
+      "coercion": "low",
+      "requires": [
+        "offline"
+      ]
+    },
+    {
+      "id": "harmony",
+      "family": "aesthetic",
+      "label": "Harmony",
+      "description": "Global structural coherence and low disagreement across well-posed components.",
+      "honesty_notes": "Structural coherence annotation — never overrides ValueProfile.",
+      "pad": {
+        "P": 0.65,
+        "A": 0.25,
+        "D": 0.3
+      },
+      "elicit_hints": [
+        "Verify that apparent coherence is not hiding missing edge cases.",
+        "Keep external empirical checks separate from structural polish."
+      ],
+      "cue_tags": [],
+      "when": [
+        {
+          "feature": "top_clause_count",
+          "op": "le",
+          "value": 2
+        },
+        {
+          "feature": "disagreement",
+          "op": "lt",
+          "value": 0.1
+        },
+        {
+          "feature": "mean_answerability",
+          "op": "ge",
+          "value": 0.75,
+          "weight": 0.35
+        }
+      ],
+      "effects": [
+        "surface_only"
+      ],
+      "use_for": "Surface coherent, low-disagreement structure as an observation-only taste signal.",
+      "coercion": "low",
+      "requires": [
+        "offline"
+      ]
     }
   ],
   "plutchik_primary_dyads": [
@@ -2473,6 +2725,27 @@
         "resignation"
       ],
       "axis": "achievement"
+    },
+    {
+      "components": [
+        "serenity",
+        "anxiety"
+      ],
+      "axis": "achievement"
+    },
+    {
+      "components": [
+        "harmony",
+        "dissonance"
+      ],
+      "axis": "aesthetic"
+    },
+    {
+      "components": [
+        "apathy",
+        "determination"
+      ],
+      "axis": "volitional"
     }
   ],
   "blend_triads": [

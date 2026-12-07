@@ -399,7 +399,7 @@ def discover(
             "novelty — the link may exist in unindexed or differently-worded work",
             "a substitute for reading the papers",
         ],
-        "docs": "research/LITGAP_CORRELATION_STUDY.md",
+        "docs": "docs/PROOFS.md",
     }
 
 

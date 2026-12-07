@@ -61,10 +61,19 @@ def add_evaluation_parsers(sub: argparse._SubParsersAction) -> None:
         "eval_cmd",
         nargs="?",
         default="spotcheck",
-        choices=["spotcheck", "elicit", "gap-status", "report", "cooccur", "calibration"],
+        choices=[
+            "spotcheck",
+            "elicit",
+            "gap-status",
+            "report",
+            "cooccur",
+            "calibration",
+            "affect",
+        ],
         help=(
             "Harness: spotcheck (default), elicit, gap-status, report, cooccur, "
-            "or calibration (preference JSONL telemetry — not calibrated)"
+            "calibration (preference JSONL telemetry — not calibrated), "
+            "or affect (emotional-layer behavioral contract)"
         ),
     )
     eval_p.add_argument(

@@ -34,8 +34,8 @@ Honest bounds for **v1.0.0** — do not overclaim.
 - Preference weight hints (`preference_learn_path` / `--preference-learn` / `emotions preferences hints` / MCP `preference_weight_hints` / `POST /v1/preferences/hints`): tiny profile-scoped ValueProfile deltas from labeled prefer/reject **and** `event_type=outcome` rows with `score_axes` plus `labels.result` — **not** calibrated; silent without usable events; **preview by default** (`--apply` / `apply=true` returns a profile copy; named presets are never overwritten); API/MCP accept inline events only (no paths); `--preference-learn` on `run` is preview unless `--preference-learn-apply`; weights floored so hints cannot zero out a dimension
 - Preference calibration telemetry (`emotions eval calibration`): offline JSONL → counts, outcome mix, hint magnitudes, coverage (unique questions / repeat-outcome ids) — **no accuracy %**; not a calibration certificate; does not apply hints; not §10 proof
 - Preference summarize (`emotions preferences summarize` / `POST /v1/preferences/summarize`): counts, pairwise wins from `preferred_over_ids`, top ids — Stage-1 flywheel, not Bradley–Terry
-- Profile compare (`emotions compare-profiles` / `POST /v1/profiles/compare` / MCP `compare_profiles` / web two-column panel): side-by-side offline ranks + Kendall τ + top-k Jaccard + veto tip — **no silent consensus merge**
-- Constitution compare + risk veto (`POST /v1/profiles/constitution-compare` / MCP `constitution_compare` / web Compare + veto): primary vs safety-veto + hard `max_risk` flag/drop — **not** a constitutional optimum
+- Profile compare (`emotions compare-profiles` / `POST /v1/profiles/compare` / MCP `compare_profiles`): side-by-side offline ranks + Kendall τ + top-k Jaccard + veto tip — **no silent consensus merge**
+- Constitution compare + risk veto (`POST /v1/profiles/constitution-compare` / MCP `constitution_compare`): primary vs safety-veto + hard `max_risk` flag/drop — **not** a constitutional optimum
 - MCP progressive disclosure via `CURIOSITY_MCP_TIER=core|investigate|affect|research|full` (default `full`); agent card exposes `tool_tiers`
 - Dual-use red-team fixtures (`evals/fixtures/dual_use_redteam_v1.json`) — small regression corpus with `residual_may_miss` items; **not** a biosecurity oracle, **not** a red-team league, **not** dual-use solved
 - Form-only brief critic (`emotions critique-brief` / `POST /v1/briefs/critique` / MCP `critique_brief`) — does **not** re-rank
@@ -77,7 +77,7 @@ Honest bounds for **v1.0.0** — do not overclaim.
 - Ranked-unknowns export (`emotions export unknowns` / `POST /v1/export/unknowns` / MCP `export_unknowns`): JSON document of an already-ranked set (or CLI runs the pipeline). File / HTTP body is the v1 path. Arbitrary webhook URLs are **not** accepted (SSRF). Does not re-rank. HTTP does **not** write files (`out_path` rejected).
 - Outcome-loop dry-run (`emotions loop --outcomes PATH`): preference JSONL `event_type=outcome` → suggested re-rank + next explore step. Does **not** run experiments, does **not** call `explore`. Not a lab closed-loop. CLI only (path; no HTTP path injection)
 - CI: `.github/workflows/ci.yml` runs ruff + pytest on push/PR (independent of publish billing)
-- Automated tests: core, failure-mode, provoke/API, MCP, emotions, mid-horizon, Alive, e2e — run `pytest -q` (1219 passed)
+- Automated tests: core, failure-mode, provoke/API, MCP, emotions, mid-horizon, Alive, e2e — run `pytest -q` (1405 passed); measured line coverage 89% (pyproject floor 85)
 - Smoke: `emotions spark`, `emotions profiles`, `emotions eval`, `emotions pack check`, `emotions export unknowns --no-literature --json`, `emotions loop --outcomes evals/fixtures/outcome_loop_smoke_v1.jsonl --json`, `emotions-mcp --list-tools`, `--list-resources`
 - Offline vs literature artifacts under `examples/run_ai_*_final.json`
 - Multi-domain seeds: biology, physics, ai, climate, medicine, materials, social, energy

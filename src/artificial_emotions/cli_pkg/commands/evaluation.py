@@ -1,10 +1,11 @@
-"""Offline eval harnesses: spotcheck, elicit, gap-status, report, cooccur, calibration."""
+"""Offline eval harnesses: spotcheck, elicit, gap-status, report, cooccur, calibration, affect."""
 
 from __future__ import annotations
 
 import argparse
 import json
 
+from artificial_emotions.emotional_evals import run_emotional_layer_eval
 from artificial_emotions.resources import find_data_file
 
 
@@ -162,6 +163,11 @@ def _eval(args: argparse.Namespace) -> int:
             return 0
         print(f"Cooccur study  n={payload.get('n')}  spearman_rho={payload.get('spearman_rho')}")
         print(f"\n{payload.get('honesty')}")
+        return 0
+
+    if cmd == "affect":
+        payload = run_emotional_layer_eval(getattr(args, "fixtures", None))
+        print(json.dumps(payload, indent=2))
         return 0
 
     from artificial_emotions.evals import (

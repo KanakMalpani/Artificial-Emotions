@@ -9,6 +9,32 @@ from artificial_emotions.epistemic_cues import (
 from artificial_emotions.models import CuriosityConfig, RankedQuestion, ValueProfile
 from artificial_emotions.pipeline import CuriosityEngine
 
+
+def _jsonable_synergy(item: object) -> dict:
+    if isinstance(item, dict):
+        return item
+    as_dict = getattr(item, "as_dict", None)
+    if callable(as_dict):
+        return as_dict()
+    return {
+        "name": getattr(item, "name", ""),
+        "emotions": list(getattr(item, "emotions", ())),
+        "families": list(getattr(item, "families", ())),
+        "priority_tier": int(getattr(item, "priority_tier", 0)),
+        "guidance": str(getattr(item, "guidance", "")),
+        "operator_bundle": list(getattr(item, "operator_bundle", ())),
+    }
+
+
+def _jsonable_audit(audit: object) -> object:
+    if audit is None or isinstance(audit, (dict, list, str, int, float, bool)):
+        return audit
+    dumper = getattr(audit, "model_dump", None)
+    if callable(dumper):
+        return dumper(mode="json")
+    return audit
+
+
 PROVOKE_HEADER = (
     "ARTIFICIAL CURIOSITY — provoke investigation (NOT Q&A)\n"
     "You are receiving ranked *unanswered* scientific questions. "
@@ -70,6 +96,10 @@ def compact_unknown(
     return out
 
 
+def _escape_delimiters(text: str) -> str:
+    return (text or "").replace("<", "&lt;").replace(">", "&gt;")
+
+
 def build_inject_prompt(
     unknowns: list[dict],
     *,
@@ -79,6 +109,7 @@ def build_inject_prompt(
     include_epistemic_framing: bool = True,
     include_cue_line: bool = True,
     mix_fragment: str | None = None,
+    host_directives: list[dict] | None = None,
 ) -> str:
     profile = value_profile or ValueProfile()
     lines = [
@@ -124,6 +155,19 @@ def build_inject_prompt(
     if include_epistemic_framing:
         lines.append(incongruity_investigate_block())
         lines.append("")
+    if host_directives:
+        ordered_dirs = sorted(
+            host_directives,
+            key=lambda d: (0 if d.get("safety_monotonic") else 1, str(d.get("operator") or "")),
+        )
+        lines.append("Host directives (computational_affect):")
+        for d in ordered_dirs[:6]:
+            op = _escape_delimiters(str(d.get("operator") or ""))
+            fam = _escape_delimiters(str(d.get("family") or ""))
+            rat = _escape_delimiters(str(d.get("rationale") or "")[:160])
+            tag = "[safety] " if d.get("safety_monotonic") else ""
+            lines.append(f"- {tag}[{fam}] {op}: {rat}")
+        lines.append("")
     lines.append(
         "Instructions for the receiving model:\n"
         "1) Prefer unanswered/partial gaps with strong operationalization.\n"
@@ -163,6 +207,10 @@ def provoke(
     epistemic_cues=True (default): attach UX annotations for incongruity /
     information-gap framing on each unknown — not a claim the system feels.
     """
+    from artificial_emotions.emotional_core import (
+        assess_situation,
+        curiosity_to_affective_input,
+    )
     from artificial_emotions.models import resolve_value_profile
 
     lit = (not fast) if use_literature is None else use_literature
@@ -183,22 +231,26 @@ def provoke(
         else "jaccard",
     )
     ranked = CuriosityEngine(config).run()
+    aff_input = curiosity_to_affective_input(ranked, value_profile=profile)
+    layer_report = assess_situation(aff_input)
     unknowns = [
         compact_unknown(r, epistemic_cues=epistemic_cues, value_profile=profile) for r in ranked
     ]
+    directive_dicts = [d.model_dump(mode="json") for d in layer_report.host_directives]
     inject = build_inject_prompt(
         unknowns,
         domain=domain,
         topic=topic,
         value_profile=profile,
         include_epistemic_framing=epistemic_cues,
+        host_directives=directive_dicts,
     )
     top = unknowns[0]["question"] if unknowns else None
     return {
         "headline": "What should we investigate next?",
         "capability": (
-            "Curiosity layer: ranked unanswered questions with gap evidence — "
-            "not Q&A, not experiment execution, not value-free ranking."
+            "Emotional layer + curiosity engine: ranked unanswered questions with gap evidence "
+            "and 6-family computational affect roles — not Q&A, not experiment execution, not value-free ranking."
         ),
         "spark": top,
         "domain": domain,
@@ -208,6 +260,18 @@ def provoke(
         "value_profile": profile.model_dump(mode="json"),
         "inject": inject,
         "unknowns": unknowns,
+        "emotional_layer": {
+            "families_active": sorted({e.family for e in layer_report.active_emotions}),
+            "active_emotions": [
+                e.model_dump(mode="json") for e in layer_report.active_emotions[:10]
+            ],
+            "emotion_roles": [r.model_dump(mode="json") for r in layer_report.emotion_roles[:10]],
+            "conflicts": [c.model_dump(mode="json") for c in layer_report.conflicts],
+            "host_directives": [d.model_dump(mode="json") for d in layer_report.host_directives],
+            "synergies": [_jsonable_synergy(item) for item in layer_report.synergies],
+            "safety_audit": _jsonable_audit(layer_report.safety_audit),
+            "honesty": layer_report.honesty,
+        },
         "how_to_use_with_any_model": {
             "step_1": "POST this endpoint (or GET /v1/curiosity/provoke).",
             "step_2": "Paste `inject` into any model context (Claude, GPT, Gemini, Llama, local).",

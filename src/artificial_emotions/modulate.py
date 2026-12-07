@@ -71,9 +71,82 @@ _AMBIVALENCE_CLAIMS = ("ambivalence_enacted", "pattern_not_motive")
 
 #: Knobs that disagree when both sides of a named opposite pair fire.
 #: Applying both in one step treats disagreement as agreement.
+#: Safety-monotonic / epistemic-integrity knobs are never frozen here.
+_SAFETY_PROTECTED_KNOBS: frozenset[str] = frozenset(
+    {
+        "value_profile.max_risk",
+        "require_review",
+        "drop_dual_use",
+        "use_literature",
+        "force_soundness",
+    }
+)
+
 _EXCLUSIVE_KNOBS: dict[str, frozenset[str]] = {
     "curiosity": frozenset({"n_candidates", "value_profile.weight_surprise"}),
     "boredom": frozenset({"diversity_threshold", "domain", "value_profile.weight_neglectedness"}),
+    "joy": frozenset({"stay_the_course"}),
+    "sadness": frozenset({"n_return"}),
+    "anticipation": frozenset({"stay_the_course"}),
+    "confusion": frozenset({"n_return", "force_decompose", "value_profile.weight_tractability"}),
+    "perplexity": frozenset({"n_return", "force_decompose", "value_profile.weight_tractability"}),
+    "determination": frozenset({"force_decompose"}),
+    "triumph": frozenset({"force_decompose"}),
+    "disappointment": frozenset({"domain"}),
+    "hope": frozenset({"stay_the_course"}),
+    "resignation": frozenset({"domain", "stop"}),
+    "apathy": frozenset({"n_return"}),
+}
+
+_KNOWN_OPPOSITE_AXES: dict[frozenset[str], str] = {
+    frozenset({"joy", "sadness"}): (
+        "whether narrowed focus recovers a viable path or confirms sustained loss"
+    ),
+    frozenset({"trust", "disgust"}): (
+        "whether independent source verification clears or confirms taint/dual-use flags"
+    ),
+    frozenset({"fear", "anger"}): (
+        "whether safety containment resolves the boundary violation without repeating the failed jump"
+    ),
+    frozenset({"surprise", "anticipation"}): (
+        "whether the unexpected finding invalidates the expected trajectory or fits a broader frame"
+    ),
+    frozenset({"curiosity", "boredom"}): (
+        "whether this step's returns are still novel open gaps or repeats of already-mined ground"
+    ),
+    frozenset({"clarity", "confusion"}): (
+        "whether narrowing operationalization resolves the disagreement across readers"
+    ),
+    frozenset({"conviction", "doubt"}): (
+        "what single falsifying observation separates the held conviction from the recorded doubt"
+    ),
+    frozenset({"humility", "hubris"}): (
+        "whether retrieved literature actually supports the current confidence level"
+    ),
+    frozenset({"insight", "perplexity"}): (
+        "whether the candidate structural unification survives dense literature contradiction checks"
+    ),
+    frozenset({"determination", "reluctance"}): (
+        "whether pre-commitment risk/reversibility review clears the step for decomposition"
+    ),
+    frozenset({"elegance", "dissonance"}): (
+        "whether compressing or refactoring the artifact resolves its internal contradictions"
+    ),
+    frozenset({"triumph", "disappointment"}): (
+        "whether verified evidence supports decomposing the lead item vs closing and jumping ground"
+    ),
+    frozenset({"hope", "resignation"}): (
+        "whether forward expected value still justifies staying the course vs stopping cleanly"
+    ),
+    frozenset({"serenity", "anxiety"}): (
+        "whether verified low tail-risk holds under the highlighted contingency checks"
+    ),
+    frozenset({"harmony", "dissonance"}): (
+        "whether localizing the contradicting seam breaks the apparent global coherence"
+    ),
+    frozenset({"apathy", "determination"}): (
+        "whether stakes are genuinely near-zero or an under-framed high-value target exists"
+    ),
 }
 
 
@@ -111,9 +184,10 @@ def _ambivalence_skips(
     if len(comps) != 2:
         return frozenset(), None
     left, right = comps
-    exclusive_left = _EXCLUSIVE_KNOBS.get(left, frozenset())
-    exclusive_right = _EXCLUSIVE_KNOBS.get(right, frozenset())
-    if not exclusive_left and not exclusive_right:
+    pair_key = frozenset({left, right})
+    exclusive_left = _EXCLUSIVE_KNOBS.get(left, frozenset()) - _SAFETY_PROTECTED_KNOBS
+    exclusive_right = _EXCLUSIVE_KNOBS.get(right, frozenset()) - _SAFETY_PROTECTED_KNOBS
+    if not exclusive_left and not exclusive_right and pair_key not in _KNOWN_OPPOSITE_AXES:
         return frozenset(), None
     wa = float(mix_weights.get(left, 0.0))
     wb = float(mix_weights.get(right, 0.0))
@@ -127,27 +201,41 @@ def _ambivalence_skips(
     else:
         louder = left
 
-    skip: set[str] = set(_EXCLUSIVE_KNOBS.get(louder, ()))
+    skip: set[str] = set(_EXCLUSIVE_KNOBS.get(louder, ())) - _SAFETY_PROTECTED_KNOBS
     # Freeze search width whenever either side would move it — never widen and
     # shrink as if the pair agreed.
     if "n_candidates" in exclusive_left or "n_candidates" in exclusive_right:
         skip.add("n_candidates")
+    if "stay_the_course" in exclusive_left and "stop" in exclusive_right:
+        skip.add("stay_the_course")
+        skip.add("stop")
+    elif "stop" in exclusive_left and "stay_the_course" in exclusive_right:
+        skip.add("stay_the_course")
+        skip.add("stop")
     if wa == wb:
-        skip.update(_EXCLUSIVE_KNOBS.get(right if louder == left else left, ()))
+        other = right if louder == left else left
+        skip.update(set(_EXCLUSIVE_KNOBS.get(other, ())) - _SAFETY_PROTECTED_KNOBS)
 
     parts = [
         f"Named opposite pair {left} vs {right} at tension {score:.2f}.",
-        (
+    ]
+    if skip:
+        parts.append(
             "Exclusive expansions disagree — skipped louder-side "
             f"({louder}) exclusive move(s) rather than applying both."
-        ),
-    ]
+        )
+    else:
+        parts.append(
+            "Opposing states co-active — keeping both weights visible and keeping "
+            "safety/epistemic-integrity gates active without collapsing the tension."
+        )
     if "n_candidates" in skip:
         parts.append("n_candidates frozen this step.")
-    parts.append(
-        "Discriminating observation: whether this step's returns are still "
-        "novel open gaps or repeats of already-mined ground."
+    probe = _KNOWN_OPPOSITE_AXES.get(
+        pair_key,
+        "whether this step's returns resolve the tension between the opposing drives",
     )
+    parts.append(f"Discriminating observation: {probe}.")
     because = " ".join(parts)
     record = {
         "pair": [left, right],
@@ -290,8 +378,10 @@ def modulate_config(
     frustration = _strength(mix_weights, "frustration")
     resignation = _strength(mix_weights, "resignation")
     persistence = _strength(mix_weights, "persistence")
-    if (frustration >= 0.35 or resignation >= 0.3 or exhausted) and not (
-        plan.stay_the_course or persistence >= _STRENGTH_FLOOR
+    if (
+        (frustration >= 0.35 or resignation >= 0.3 or exhausted)
+        and "stop" not in skip
+        and not (plan.stay_the_course or persistence >= _STRENGTH_FLOOR)
     ):
         plan.stop = True
         driver = (
@@ -322,7 +412,7 @@ def modulate_config(
         deltas: dict[str, float] = {}
         if curiosity >= _STRENGTH_FLOOR and "value_profile.weight_surprise" not in skip:
             deltas["weight_surprise"] = min(MAX_WEIGHT_DELTA, 0.1 * curiosity)
-        if confusion >= _STRENGTH_FLOOR:
+        if confusion >= _STRENGTH_FLOOR and "value_profile.weight_tractability" not in skip:
             deltas["weight_tractability"] = min(MAX_WEIGHT_DELTA, 0.1 * confusion)
         if boredom >= _STRENGTH_FLOOR and "value_profile.weight_neglectedness" not in skip:
             deltas["weight_neglectedness"] = min(MAX_WEIGHT_DELTA, 0.1 * boredom)

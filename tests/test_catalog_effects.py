@@ -122,7 +122,7 @@ def test_anger_forbid_similar_jump_requires_opt_in():
 
 
 def test_stance_drivers_cover_the_twelve_on_existing_seven():
-    assert set(STANCES) == {"doubt", "safety", "focus", "close", "taste", "wonder", "survey"}
+    assert {"doubt", "safety", "focus", "close", "taste", "wonder", "survey"} <= set(STANCES)
     drivers = {name: set(s.driving_emotions) for name, s in STANCES.items()}
     assert {"fear", "disgust"} <= drivers["safety"]
     assert "sadness" in drivers["close"] and "anger" in drivers["close"]

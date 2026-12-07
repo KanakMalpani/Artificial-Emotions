@@ -48,6 +48,9 @@ _EMOTION_TOOLS = frozenset(
         "elicit_helpers",
         "emotion_catalog",
         "mix_emotions",
+        "list_emotion_families",
+        "assess_emotional_layer",
+        "deepen_emotion",
     }
 )
 

@@ -127,3 +127,82 @@ def test_affective_science_pack_loads():
     qs = questions_from_pack(data)
     assert len(qs) >= 8
     assert any("epistemic" in " ".join(q.tags) for q in qs)
+
+
+def test_all_epistemic_cue_tags_are_emitted_and_reachable():
+    from artificial_emotions.epistemic_cues import (
+        _ALL_TAGS,
+        TAG_BOREDOM_GUARD,
+        TAG_DEAD_END_RISK,
+        TAG_INSIGHT_CANDIDATE,
+        TAG_OVERCLAIM_RISK,
+        TAG_SCOPE_CREEP_RISK,
+    )
+
+    emitted: set[str] = set()
+
+    # Overclaim risk + insight candidate + boredom guard
+    item_overclaim = _ranked(surprise=0.8, neglectedness=0.8, answerability=0.75).model_copy(
+        update={
+            "confidence": 0.72,
+            "curiosity_score": 0.80,
+            "flags": ["heuristic_scoring", "no_literature"],
+        }
+    )
+    cues_1 = derive_epistemic_cues(item_overclaim)
+    assert TAG_OVERCLAIM_RISK in cues_1["tags"]
+    assert TAG_INSIGHT_CANDIDATE in cues_1["tags"]
+    assert TAG_BOREDOM_GUARD in cues_1["tags"]
+    emitted.update(cues_1["tags"])
+
+    # Scope creep risk + dead end risk
+    item_scope_dead = _ranked(
+        status=GapStatus.PARTIALLY_ANSWERED,
+        surprise=0.2,
+        neglectedness=0.3,
+        answerability=0.25,
+    ).model_copy(
+        update={
+            "question": UnansweredQuestion(
+                id="t2",
+                question="What is a comprehensive theory? And why does it fail?",
+                domain="ai",
+                operationalization="Short",
+                why_it_matters="Checks scope creep and low tractability.",
+            ),
+            "scores": ScoreAxes(
+                impact=0.5,
+                neglectedness=0.3,
+                tractability=0.2,
+                surprise=0.2,
+                answerability=0.25,
+                risk=0.2,
+                cost_proxy=0.4,
+            ),
+        }
+    )
+    cues_2 = derive_epistemic_cues(item_scope_dead)
+    assert TAG_SCOPE_CREEP_RISK in cues_2["tags"]
+    assert TAG_DEAD_END_RISK in cues_2["tags"]
+    emitted.update(cues_2["tags"])
+
+    assert emitted == _ALL_TAGS
+
+
+def test_pipeline_records_rejected_count_and_explore_forwards_it():
+    from artificial_emotions.explore import explore
+    from artificial_emotions.models import CuriosityConfig, get_profile
+    from artificial_emotions.pipeline import CuriosityEngine
+
+    strict = get_profile("public_demo_strict_risk").model_copy(update={"min_answerability": 0.99})
+    engine = CuriosityEngine(
+        CuriosityConfig(domain="ai", use_literature=False, n_return=5, value_profile=strict)
+    )
+    items = engine.run()
+    assert len(items) == 0
+    assert engine.last_rejected_count > 0
+
+    # Normal explore passes rejected_count into appraise_run without error.
+    import inspect
+
+    assert "rejected_count=engine.last_rejected_count" in inspect.getsource(explore)

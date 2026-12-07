@@ -115,6 +115,19 @@ def test_limits_proofs_roadmap_keep_hard_non_claims():
     assert "not production" in limits or "not a production" in limits
 
 
+def test_research_and_sources_keep_honesty_bounds():
+    """docs/RESEARCH.md and docs/SOURCES.md remain private-notes stubs in the public tree."""
+    research = (_ROOT / "docs" / "RESEARCH.md").read_text(encoding="utf-8")
+    sources = (_ROOT / "docs" / "SOURCES.md").read_text(encoding="utf-8")
+    for name, text in (("RESEARCH.md", research), ("SOURCES.md", sources)):
+        lowered = text.lower()
+        assert "private local notes; not in the public tree" in lowered, (
+            f"{name} must remain a private-notes stub"
+        )
+        assert "../research/" not in lowered, f"{name} must not leak ../research/ paths"
+        assert "research/" not in lowered, f"{name} must not leak research/ paths"
+
+
 def test_changelog_unreleased_precedes_tagged_1_0_0():
     """Post-tag work belongs under Unreleased — do not rewrite [1.0.0]."""
     text = _changelog()

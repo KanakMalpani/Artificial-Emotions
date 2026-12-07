@@ -81,7 +81,7 @@ def export_idea_graph(
         "honesty": (
             "EIG-inspired debug idea graph — display only. Similarity ≠ support; "
             "conflict edges are coarse tag heuristics. Does not replace verify+rank "
-            "or ValueProfile. See research/EIG_IDEATION_GRAPHS.md."
+            "or ValueProfile. See docs/PROOFS.md."
         ),
         "docs": "docs/PROOFS.md",
     }

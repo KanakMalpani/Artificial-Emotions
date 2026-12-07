@@ -136,7 +136,12 @@ def load_fixtures(path: str | Path | None = None) -> list[SpotCheckCase]:
     cases: list[SpotCheckCase] = []
     for f in files:
         # Hand-label gap-status packs use a different schema (items/…).
-        if f.name.startswith("gap_status_") or f.name.startswith("cooccur_"):
+        # emotional_layer_* is the behavioral-contract suite, not a spot-check pack.
+        if (
+            f.name.startswith("gap_status_")
+            or f.name.startswith("cooccur_")
+            or f.name.startswith("emotional_layer_")
+        ):
             continue
         data = json.loads(f.read_text(encoding="utf-8"))
         if isinstance(data, dict) and "cases" in data:

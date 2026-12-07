@@ -1,35 +1,66 @@
 <div align="center">
 
-# 🜂 Artificial Emotions
+<a href="#the-60-second-demo">
+  <img src="docs/media/hero-banner.svg" alt="Artificial Emotions — Every AI tool races to answer. This one refuses." width="100%" />
+</a>
 
-### **Every AI tool races to answer. This one refuses.**
-
-*A curiosity engine that ranks what we don't yet know — then decomposes it into something you can actually go and test.*
+<br/><br/>
 
 [![CI](https://github.com/KanakMalpani/Artificial-Emotions/actions/workflows/ci.yml/badge.svg)](https://github.com/KanakMalpani/Artificial-Emotions/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](docs/ROADMAP.md)
-[![Tests](https://img.shields.io/badge/tests-1219%20passing-brightgreen.svg)](tests/)
-[![Coverage](https://img.shields.io/badge/coverage-87%25-brightgreen.svg)](pyproject.toml)
-[![Python](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-blue.svg)](pyproject.toml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Offline first](https://img.shields.io/badge/offline-no%20API%20key%20needed-8A2BE2.svg)](#the-60-second-demo)
+[![Version](https://img.shields.io/badge/version-1.0.0-6d28d9.svg?style=flat-square)](docs/ROADMAP.md)
+[![Tests](https://img.shields.io/badge/tests-1405%20passing-10b981.svg?style=flat-square)](tests/)
+[![Coverage](https://img.shields.io/badge/coverage-89%25-10b981.svg?style=flat-square)](pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-3b82f6.svg?style=flat-square)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-64748b.svg?style=flat-square)](LICENSE)
+[![Offline first](https://img.shields.io/badge/offline-no%20API%20key%20needed-8A2BE2.svg?style=flat-square)](#the-60-second-demo)
 
-[**Quickstart**](#the-60-second-demo) · [**Discover**](#-it-generates-questions-nobody-wrote--and-can-show-the-method-works) · [**The loop**](#-the-loop-curiosity-with-causes-and-consequences) · [**Go deeper**](#-going-deeper-decompose) · [**Affect**](#-computational-affect) · [**Surfaces**](#-use-it-from-anywhere) · [**Docs**](docs/INDEX.md)
+<br/>
+
+[**Quickstart**](#the-60-second-demo) · [**60-Emotion Layer**](#-the-6-family-emotional-layer-60-deepened-emotions) · [**Discover**](#-it-generates-questions-nobody-wrote--and-can-show-the-method-works) · [**Curiosity Loop**](#-the-loop-curiosity-with-causes-and-consequences) · [**9 Stances**](#-curiosity-is-not-the-only-useful-feeling) · [**Decompose**](#-going-deeper-decompose) · [**Surfaces**](#-use-it-from-anywhere) · [**Docs**](docs/INDEX.md)
 
 </div>
 
 ---
 
-## The problem nobody automated
+## Why this exists
 
-We have built extraordinary machines for answering questions.
+We have built extraordinary machines for **answering questions**.
 
-We have built almost nothing for **choosing which question deserves the next decade of a career, a grant, or a lab.** That choice is still made by intuition, prestige, and whatever happens to be trending — and it is the highest-leverage decision in all of research.
+We have built almost nothing for **choosing which question deserves the next decade of a career, a grant, or a lab.** That choice is still left to intuition, prestige, and whatever happens to be trending — and it is the highest-leverage decision in all of research.
 
-Artificial Emotions is a **curiosity layer**. Give it a domain, a topic, and an explicit statement of what you value; get back ranked *unknowns* with gap evidence, uncertainty bands, and an investigation plan.
+**Artificial Emotions** is a deterministic **curiosity & computational-affect layer**. Give it a domain, a topic, and an explicit `ValueProfile` of what you care about; get back ranked *unknowns* with gap evidence, credal uncertainty bounds, falsifiable decompositions, and typed affective signals that govern search behavior — without pretending to know answers it has not verified.
 
 > [!IMPORTANT]
-> **It will not answer them.** That isn't a limitation we're working around — it's the product. A tool that ranked unknowns *and* invented answers for them would quietly become the thing it was built to protect you from.
+> **It will not answer your questions.** That isn't a limitation we're working around — it's the core design boundary. A tool that ranked unknowns *and* invented answers for them would quietly become the overconfident oracle it was built to protect you from.
+
+<table>
+<tr>
+<td width="25%" valign="top">
+
+### 🎯 Rank
+Scores unknowns across six axes under an explicit **`ValueProfile`**. There is no "neutral" mode, because there is no value-free ranking.
+
+</td>
+<td width="25%" valign="top">
+
+### 🔬 Decompose
+Breaks one unknown into **measurement, baseline, mechanism, confound, and boundary** probes — strictly `assertion_free`.
+
+</td>
+<td width="25%" valign="top">
+
+### 🧠 60-Emotion Layer
+Runs **6 family engines** through credal UQ, Schmitt hysteresis, preference conflict algebra, and anti-manipulation audits.
+
+</td>
+<td width="25%" valign="top">
+
+### 🕰️ Continuity
+Tracks disclosed scars, avoidance patterns, and quarantined imagination across CLI sessions — zero silent weight drift.
+
+</td>
+</tr>
+</table>
 
 ---
 
@@ -68,20 +99,59 @@ emotions spark --domain ai --n 5 --compact --json
 }
 ```
 
-Look at what it volunteered about itself: **confidence 0.242**, flagged `heuristic_scoring`, flagged `no_literature`, gap status hedged to `unknown_with_caveat`. It tells you how much to trust it before you think to ask.
+Look at what it volunteered about itself before you even asked: **confidence `0.242`**, flagged `heuristic_scoring`, flagged `no_literature`, and hedged status `unknown_with_caveat`.
+
+---
+
+## 🧠 The 6-Family Emotional Layer (60 Deepened Emotions)
+
+Most "AI emotion" code is cosmetic prompt seasoning. Here, affect is a **deterministic 4-stage typed architecture** (`computational_affect`) spanning **60 individualized emotions across 6 specialized engines** — every emotion owns a distinct appraisal trigger, unique action operator, stance or pipeline role, 3-tier coping ladder, and deepener probe tree.
+
+<div align="center">
+  <img src="docs/media/architecture-constellation.svg" alt="Six-family affective architecture and 4-stage deterministic pipeline" width="100%" />
+</div>
+
+### Six specialized engines, zero filler
+
+| Family | Count | Core Appraisals & Guardrails | Representative Emotions |
+|---|---:|---|---|
+| **Epistemic** | `22` | Gap openness, contradiction density, credal epistemic uncertainty, repeat-ground saturation | `curiosity`, `confusion`, `doubt`, `skepticism`, `humility`, `hubris`, `insight`, `boredom` |
+| **Basic** | `9` | CVaR-90 tail risk, taint/dual-use quarantine, Walley IDM credal ABI trust (`s = 2.0`), upside gating | `fear`, `disgust`, `anger`, `sadness`, `joy`, `trust`, `anticipation`, `serenity`, `vigilance` |
+| **Social** | `9` | W3C PROV-O lineage integrity, Sybil / self-loop / duplicate rejection, skew & credit attribution | `respect`, `gratitude`, `compassion`, `envy`, `admiration`, `contempt`, `pride`, `shame`, `embarrassment` |
+| **Achievement** | `8` | Verified checks vs. unverified claims, effort attribution, plateau detection, bounded mitigation | `triumph`, `disappointment`, `relief`, `regret`, `satisfaction`, `frustration`, `contentment`, `exhaustion` |
+| **Volitional** | `7` | Step reversibility classes, deadline decay slope, activation friction, marginal gain & commitment | `determination`, `courage`, `grit`, `persistence`, `caution`, `patience`, `urgency` |
+| **Aesthetic** | `5` | Minimum Description Length (MDL) compression gain, cross-domain symmetry, structural discord | `elegance`, `parsimony`, `unity`, `awe`, `dissonance` |
+
+### Four deterministic guarantees built into the layer
+
+1. **Empty frames stay silent & evidence-shrunk:** Supplying an empty `AffectiveInput()` never fabricates emotions. Unverified track records (`verified + failed == 0`) hold `abi_trust` below `0.6`, blocking `ALLOW_BOUNDED` delegation; empty or self-looping `provenance_edges` flag `invalid_provenance_edges` and deny social trust.
+2. **Hysteresis & zero-lag safety fast-attack:** `AffectiveDynamicsEngine` uses Schmitt latching (`enter = 0.35`, `exit = 0.20`), novelty habituation (`0.5x` decay floored at `0.125`), and stall detection (`confusion_stall`, `perplexity_stall`, `frustration_stall`, `urgency_fatigue`). Tier-1 safety emotions bypass refractory cooldowns immediately.
+3. **Preference-based conflict algebra & 16 grounded synergies:** Safety-monotonic directives (`contain_blast_radius`, `quarantine_taint_or_dual_use`, `halt_irreversible_pending_review`) strictly defeat high excitement or speed — while co-active opposing feelings preserve live ambivalence across **13 opposition axes**.
+4. **Anti-manipulation & prompt-boundary safety audit:** Detects coerced urgency, false scarcity, sycophancy on failed outcomes, zero-width (`\u200b`) obfuscation attempts, and injection delimiters before rendering escaped host directives.
+
+### Inspect & deepen any of the 60 emotions
+
+Every single emotion has a bespoke multi-depth generator (`600` unique child probes across `depth=1..3`, threshold auto-flipping into falsifiers, 3-tier coping ladders, and enforced `assertion_free: true`):
+
+```bash
+emotions families --json                                   # all 6 families & 60 emotions
+emotions assess --text "Unverified high-risk bypass." \
+                --confidence 0.95 --risk 0.72 --json       # 4-stage appraisal + conflict + audit
+emotions deepen caution "Deploying unverified model" \
+                --ops "tail_risk <= 0.10" --depth 2 --json # threshold auto-flips into falsifier
+emotions eval affect --json                                # 22-case behavioral contract suite
+```
+
+> [!WARNING]
+> **Strict `computational_affect` boundary:** Every payload explicitly declares `not_claimed: ["phenomenal_feeling", "biometric_ers", "oracle_truth"]`. This library never infers human affect from text or biometrics and never treats urgency as license to relax risk gates.
 
 ---
 
 ## 🔭 It generates questions nobody wrote — and can show the method works
 
-Ranking a list someone typed cannot surprise you. So the engine also **generates**
-candidates from literature itself, using **Swanson ABC linking**: if one body of
-work ties A to B, and another ties B to C, but A and C are essentially never
-studied together, then *"does A affect C via B?"* is an open question with the
-bridge and the papers as evidence.
+Ranking a list someone typed cannot surprise you. So the engine also **generates** candidates from literature itself using **Swanson ABC linking**: if one body of work ties A to B, and another ties B to C, while A and C are virtually never studied together, then *"does A affect C via B?"* is an open question backed by bridge concepts and papers.
 
-Swanson used exactly this to propose fish oil for Raynaud's (1986) and magnesium
-for migraine (1988) — both from disconnected literatures, both later supported.
+Swanson used this exact logic to propose fish oil for Raynaud's (1986) and magnesium for migraine (1988) — both from disconnected literatures, both later supported.
 
 ```bash
 emotions discover "Fish oil" --corpus examples/discovery_corpus_demo.json
@@ -95,14 +165,11 @@ Fish oil  --[Blood viscosity]-->  Raynaud disease
     evidence B-C: Blood viscosity abnormalities in Raynaud's syndrome
 ```
 
-**No provider lock-in, no network required.** `DiscoveryClient` is a Protocol —
-run it against a corpus you supply (reading list, BibTeX export, proceedings
-dump) with zero API calls. OpenAlex is one optional backend, with caching.
+**No provider lock-in, no network required.** `DiscoveryClient` is a Python `Protocol` — run it offline against a local corpus (reading list, BibTeX export, proceedings dump) or point it at OpenAlex with caching.
 
 ### Then prove it, don't assert it
 
-Hide everything after a cutoff year, discover from the past alone, and check
-which proposals show up in the held-out future:
+Hide everything after a cutoff year, discover from the past alone, and check which proposals appear in the held-out future:
 
 ```bash
 emotions validate --corpus examples/discovery_corpus_timesplit_demo.json \
@@ -119,19 +186,7 @@ cutoff 1986: 14 past docs → 3 proposals, 2 confirmed in 6 held-out docs
 ```
 
 > [!IMPORTANT]
-> **A hit rate alone would be the vanity metric this repo forbids.** With a dense
-> corpus you could "confirm" most random pairs and look brilliant. So every run
-> also pairs A against randomly drawn concepts and measures how often *those*
-> land. **Lift is the honest number**; lift near 1.0 means the method is doing
-> nothing that shuffling would not — and there is a test asserting exactly that
-> collapse happens when the future confirms everything.
->
-> The random pool isn't filtered to exclude concepts the method also proposed, so
-> the control can score its own hits. That makes lift a **floor, not a ceiling**.
-
-This is one corpus at one cutoff, at small N — evidence, not a benchmark, and the
-report says so. But it is a *falsifiable* claim about the method working, which
-is more than this field usually offers.
+> **Hit rate alone would be a vanity metric.** In a dense corpus, random pairs would look "confirmed." Every `validate` run also pairs seed A against randomly drawn concepts and computes **lift**. Lift near `1.0` proves the method is doing nothing shuffling wouldn't — enforced by an automated dense-corpus collapse test. That makes lift an honest **floor, not a ceiling**.
 
 ---
 
@@ -152,14 +207,13 @@ flowchart LR
     style H fill:#dc2626,stroke:#b91c1c,color:#fff
 ```
 
-The critical edge is **Verify Gap → Score**: finding related literature does *not* mean a question is answered. Most tools collapse that distinction. This one gates on it — and an LLM gap-reader that cites a paper absent from the retrieved set gets its verdict **rejected**, not merged.
+The load-bearing edge is **Verify Gap → Score**: finding related papers does *not* mean a question is answered (`related != answered`). If an LLM gap-reader cites a paper absent from the retrieved set, its verdict is **rejected**, not merged.
 
 ---
 
 ## 🌀 The loop: curiosity with causes and consequences
 
-Most "AI emotion" projects hand the model a mood and print it. Here affect is
-**derived from what the run actually found**, and it **changes what happens next**.
+Here affect is **derived from what the search run actually found**, and it **steers what the engine does next**:
 
 ```bash
 emotions explore --domain ai --steps 4
@@ -189,122 +243,54 @@ step 3  [biology]  4 new
     feels: curiosity 0.71, humility 0.35, insight 0.26
 ```
 
-Nothing told it to be bored. It looked at the same ground twice, found nothing
-new, and **boredom is what that situation produces** — so it moved. Nothing told
-it to be humble either: thin evidence met by correspondingly low confidence *is*
-humility, and the system appraises itself for that before you have to.
+Nothing hard-coded a script telling it to feel bored. It mined the same ground twice, yielded zero novel unknowns, and **boredom** is what that state produces — so it shifted domain.
 
 ```mermaid
 flowchart LR
     R["Rank"] -->|"what did we find?"| A["Appraise"]
-    A -->|"so this is what<br/>it feels like"| F["Affective state"]
-    F -->|"so search<br/>differently"| M["Modulate"]
-    M --> T["Remember"]
+    A -->|"typed computational affect"| F["60-Emotion State"]
+    F -->|"alter search parameters"| M["Modulate"]
+    M --> T["Disclosed Memory"]
     T --> R
     style A fill:#7c3aed,stroke:#5b21b6,color:#fff
     style F fill:#dc2626,stroke:#b91c1c,color:#fff
 ```
 
-The catalog is the contract: every named emotion has a condition and a use, and somatic search knobs stay opt-in (`--somatic-modulate`).
-
-| Feeling | Fires when | Changes |
+| Signal | Fires when | Search Effect |
 |---|---|---|
-| **curiosity** | Open gaps, neglected, high stakes | Widens the candidate pool |
-| **confusion** | Judges disagree, or answerability is low | Narrows, forces decomposition |
-| **boredom** | This ground is already mined | Suppresses duplicates, changes domain |
-| **hubris** | Confidence outran the evidence | **Makes the system go get literature** |
-| **anxiety** | Dual-use material in the set | **Tightens the risk ceiling, demands review** |
-| **skepticism** | An LLM cited work that wasn't retrieved | Forces the soundness pass |
-| **absorption / hope** | A live, reachable thread is running | Vetoes the stop, holds the ground |
-| **disappointment** | Gaps closed before we got there | Records the nulls and moves |
-| **triumph** | A result that holds up | Turns it into a concrete plan |
-| **frustration** | Repeated effort ruled nothing out | Stops the loop and records the dead end |
-| **elegance, respect, envy** | Aesthetic pull, prior work, competition | **Nothing** — real drivers *and* known biases, so they are shown, not obeyed |
-
-Runs print `acted:` and `observed:` separately, so you can see which feelings
-actually moved something:
-
-```
-step 1  [ai]  4 new
-    acted:    curiosity 0.69, hope 0.30, determination 0.25
-    observed: humility 0.35, clarity 0.30, uncertainty 0.29, insight 0.26
-    · stay_the_course: False → True
-      because hope — A live, reachable thread is running.
-```
+| **curiosity** | Open gaps, neglected, high stakes | Widens candidate pool (`n_candidates`) |
+| **confusion** | Judges disagree, or answerability is low | Narrows focus, triggers `decompose` |
+| **boredom** | Repeat ground yields zero novelty | Tightens dedup, switches domain |
+| **hubris** | Confidence outran verified evidence | Forces literature lookup |
+| **anxiety / fear** | Dual-use material or high tail risk | Tightens risk ceiling (`safety_monotonic`) |
+| **skepticism** | Citations ungrounded in retrieved set | Forces soundness audit |
+| **hope / determination** | Live, high-value reachable thread | Holds ground, forces step ladder |
+| **frustration / exhaustion** | Repeated effort ruled nothing out | Halts loop cleanly and logs dead end |
+| **elegance, respect, envy** | Aesthetic pull, lineage, social skew | Shown in `observed:` — **never obeys biases silently** |
 
 > [!NOTE]
-> **Affect is allowed to make a safety gate stricter, never looser.** `anxiety`
-> lowers `max_risk`; nothing raises it. And `tests/test_appraisal_coverage.py`
-> asserts every rule is firable and that each one either changes behaviour or is
-> explicitly declared observation-only — the catalog cannot quietly rot back into
-> decoration.
-
-> [!IMPORTANT]
-> **Affect moves search behaviour — never your scoring weights.**
-> Ranking stays a pure function of the `ValueProfile` you stated. Weight
-> modulation exists but is opt-in (`--affect-weights`), capped at ±0.08, and
-> every delta is listed in the output. Otherwise this tool would be smuggling
-> hidden values into the one thing built to refuse them.
->
-> Every signal ships with its evidence. Affect you cannot audit is affect you
-> cannot trust.
-
----
-
-## Three things it does
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-### 🎯 Rank
-
-Turns a field into an ordered list of **unknowns**, scored on six axes under a value profile you choose.
-
-Never value-free. There is no neutral mode, because there is no neutral ranking.
-
-</td>
-<td width="33%" valign="top">
-
-### 🔬 Decompose
-
-Takes one unknown and asks the **next** layer of questions — measurement, mechanism, confound, boundary.
-
-Then names the single observation worth making first.
-
-</td>
-<td width="33%" valign="top">
-
-### 🜂 Feel
-
-Affect **derived from** what a run found, that **changes** what it does next — with optional CLI continuity, disclosed costs/scars, and quarantined imagination.
-
-54 emotions, 6 families, seven stances, and stance-twin lenses — still annotation only; never a claim that it feels.
-
-</td>
-</tr>
-</table>
+> **Affect can make a safety gate stricter, never looser.** `anxiety` and `fear` lower `max_risk`; nothing raises it. And `ValueProfile` weights are **never** silently mutated (`--affect-weights` is opt-in, capped at `±0.08`, and printed on every step).
 
 ---
 
 ## 🧭 Curiosity is not the only useful feeling
 
-Curiosity asks **"what is worth investigating?"** — and for a long time that was the only question this repo could ask. Every other emotion was a modifier on how curiosity searched.
+Curiosity asks **"what is worth investigating?"** — but researchers also feel **doubt** before committing a quarter, **anxiety** near dual-use domains, or urgency to **unblock** a stall or **pace** sustainable effort.
 
-But researchers don't only feel curious. Before committing a quarter to something they feel **doubt**. Before touching a risky area, **anxiety**. Looking at a pile of half-finished threads, **resignation** — and the good ones act on it.
-
-**Stances** make those the point instead of the side-effect. Same ranked set, seven different questions:
+**Nine Stances** let you query the same `ValueProfile` ranking through nine orthogonal diagnostic lenses without ever distorting your underlying ranking weights:
 
 ```mermaid
 flowchart LR
     R["📊 One ranked set<br/><i>ordered by your ValueProfile</i>"]
-    R --> D["🔍 <b>doubt</b><br/>which am I most likely<br/>to be wrong about?"]
-    R --> S["🛡️ <b>safety</b><br/>which could hurt someone,<br/>and who reviews it?"]
-    R --> F["🎯 <b>focus</b><br/>if only one, what<br/>exactly would I do first?"]
-    R --> C["🚪 <b>close</b><br/>what do we stop doing,<br/>and what do we write down?"]
-    R --> T["✒️ <b>taste</b><br/>which are badly posed,<br/>whether or not they matter?"]
-    R --> W["✨ <b>wonder</b><br/>what's most surprising,<br/>whether or not it's valuable?"]
-    R --> V["🗺️ <b>survey</b><br/>who already owns<br/>this ground?"]
+    R --> D["🔍 <b>doubt</b><br/>wrong about?"]
+    R --> S["🛡️ <b>safety</b><br/>harm & review?"]
+    R --> F["🎯 <b>focus</b><br/>first action?"]
+    R --> C["🚪 <b>close</b><br/>what to stop?"]
+    R --> T["✒️ <b>taste</b><br/>badly posed?"]
+    R --> W["✨ <b>wonder</b><br/>most surprising?"]
+    R --> V["🗺️ <b>survey</b><br/>who owns this?"]
+    R --> U["🔓 <b>unblock</b><br/>what stalls us?"]
+    R --> P["⏱️ <b>pace</b><br/>exhaustion / rhythm?"]
 ```
 
 ```bash
@@ -313,7 +299,7 @@ emotions stance doubt --domain ai --n 5
 
 ```
 [doubt]  Which of these am I most likely to be wrong about?
-driven by: skepticism, suspicion, hubris, humility
+driven by: skepticism, suspicion, hubris, humility, pride, shame, embarrassment
 
   · What measurable internal signals most reliably predict goal-misgeneralization…
       doubt_score: 0.84
@@ -321,30 +307,25 @@ driven by: skepticism, suspicion, hubris, humility
       - no literature was consulted, so the gap is unverified
       - confidence is low (0.24)
       - score band is wide (0.57) — weakly pinned
-      - gap status is hedged, not established
-      - no related work was found to argue against
 
 Not claimed: a re-ranking — the ValueProfile ordering you were given is unchanged.
 ```
 
-A stance is **a view, never a verdict**. It cannot rescore anything, and every payload says so. `wonder` is the sharpest example: it deliberately ignores your ValueProfile and ranks on surprise alone, then reports where it *disagrees* with your values — because a profile that never surprises you is a profile that is filtering something out.
-
 ```bash
-emotions stance list          # what each one asks, and when to reach for it
-emotions stance safety --domain medicine
+emotions stance list                  # inspect all 9 stances & driving emotions
+emotions stance unblock --domain ai   # surface bottlenecks without reranking
 curl "localhost:8000/v1/stances/close?domain=ai"
 ```
 
-**This is what stops the catalog from being decoration.** A test in `tests/test_appraisal_coverage.py` asserts that every catalog emotion either steers the search, drives a stance, or drives a wired imaginative lens — no exceptions, enforced in CI. Being named and disclaimed is not a use.
+**Zero dead emotions enforced in CI:** `tests/test_appraisal_coverage.py` and `tests/test_every_emotion_matters.py` verify that every one of the **60 emotions** actively steers search, drives a stance, owns `CuriosityEngine`, or drives a wired imaginative lens.
 
 ---
 
 ## 🕰️ Continuity — and imagination under quarantine
 
-Affect that dies when the process exits cannot surprise you twice. **Alive**
-adds continuity and generative lenses without claiming phenomenal feeling.
+Affect that vanishes on process exit cannot build long-horizon context. **Alive** adds opt-out local continuity and quarantined generative lenses while preserving strict epistemic hygiene.
 
-### Memory defaults (privacy-first)
+### Privacy-first memory defaults
 
 | Surface | Persistent memory |
 |---|---|
@@ -352,14 +333,11 @@ adds continuity and generative lenses without claiming phenomenal feeling.
 | Library `explore(...)` | **Off** (`persist_memory=False`) |
 | MCP / HTTP | **Off** by default |
 
-Opt out everywhere with `CURIOSITY_NO_MEMORY=1` (or `explore --no-memory`).
-Inspect, edit, or wipe: `emotions memory show|forget|reset`.
+Opt out everywhere with `CURIOSITY_NO_MEMORY=1` (or `explore --no-memory`). Inspect, selectively forget, or wipe anytime: `emotions memory show | forget | reset`.
 
-**Scars, costs, temperament, and avoidance** bias search from that history —
-disclosed, capped **behavioral biases**, not motives. Avoidance reports
-questions seen often and never picked (`pattern_not_motive`); it cannot tell
-avoidance from judgment. `emotions dream` is **explicit offline reanalysis** of
-the same file — never a background loop, never labeled as dream-evidence.
+- **Scars, costs, temperament, and avoidance** surface disclosed, capped behavioral priors — never hidden motives.
+- **Avoidance (`pattern_not_motive`)** reports questions encountered repeatedly without selection; it never pretends to know *why*.
+- **`emotions dream`** performs **explicit offline reanalysis** of your local history (catching stale domain scars only after newer domain successes) — never automatic, never backgrounded.
 
 ```bash
 emotions memory avoiding
@@ -367,10 +345,7 @@ emotions memory avoiding
 
 ![emotions memory avoiding — pattern, not motive](docs/media/avoidance.svg)
 
-*Six encounters of `ai-04`, zero selections — the pattern is checkable; the
-motive is not. Re-render: `python scripts/render_avoidance_svg.py`.*
-
-### Imagination — sealed, then optional
+### Quarantined imagination (`honesty: "imagined_not_retrieved"`)
 
 ```bash
 emotions imagine list
@@ -378,20 +353,13 @@ emotions imagine premortem --domain ai --n 5
 emotions imagine transfer --seed "Fish oil" --corpus examples/discovery_corpus_timesplit_demo.json
 ```
 
-Imagined material travels only under the `imagined` key with
-`honesty: "imagined_not_retrieved"` and never shares a list with ranked
-unknowns. **Wired today** (ranked-applicable): `premortem`, `harm_scenario`,
-`rehearsal`, `eulogy`, `reformulation`, `counterfactual`.
-**Transfer** is corpus-gated on purpose (not `apply_imagination` over a ranking)
-and cleared the same validate lift bar as discovery — **≈5×** over random
-pairing on the bundled timesplit corpus; a dense-corpus control collapses lift
-to chance.
+Synthesized items travel strictly under `imagined` (`confidence: null`) and never mix into retrieved evidence lists. **Wired lenses**: `premortem`, `harm_scenario`, `rehearsal`, `eulogy`, `reformulation`, `counterfactual`, plus corpus-gated `transfer` (**≈5×** validation lift on the bundled timesplit corpus).
 
 ---
 
 ## 🔬 Going deeper: `decompose`
 
-Ranking tells you *what* to investigate. This takes one unknown **a step further toward a solution** — without becoming an answer engine.
+Ranking picks the right frontier. `decompose` turns one unknown into concrete experimental leverage without collapsing into an answer generator:
 
 ```bash
 emotions decompose \
@@ -407,81 +375,24 @@ flowchart TD
     Q --> C["🎭 Confound<br/>what else explains it?"]
     Q --> D["🚧 Boundary<br/>where does it stop holding?"]
 
-    X --> X1["distinguish the<br/>candidate mechanisms"]
-    X --> X2["where would a<br/>mechanism fail?"]
-    C --> C1["separate effect<br/>from confound"]
-    C --> C2["where do they<br/>look identical?"]
+    X --> X1["distinguish candidate mechanisms"]
+    X --> X2["where would a mechanism fail?"]
+    C --> C1["separate effect from confound"]
+    C --> C2["where do they look identical?"]
 
     style Q fill:#dc2626,stroke:#b91c1c,color:#fff
     style X fill:#7c3aed,stroke:#5b21b6,color:#fff
     style C fill:#7c3aed,stroke:#5b21b6,color:#fff
 ```
 
-Alongside the tree you get three things that turn a question into a plan:
-
-| Output | What it gives you |
-|---|---|
-| **The first observation** | Chosen from your stated criteria *and* the score axes. No usable measurement? Start there. Shaky question? Probe its boundary. Well-posed? Go kill the rival explanations. |
-| **Falsifiers** | Derived from your own operationalization. `Capability gap <= 5%` becomes **refuted if `Capability gap > 5%`**. |
-| **Stop rules** | Including a review gate that fires automatically when the risk axis is elevated. |
-
 > [!NOTE]
-> **Every string it emits is a question, a test, or a criterion — enforced, not intended.**
-> `assert_free()` scans the whole payload for assertion language, and results ship with `assertion_free: true`. A decomposition that concluded something would be a *bug*. There's also a test that the checker itself still catches assertions, so the guarantee can't quietly go hollow.
->
-> Even a complete decomposition signs off by telling you the original gap is **not** thereby closed.
+> **Assertion-free by test enforcement.** `assert_free()` scans every string emitted by `decompose` and `deepen` for assertion phrasing, shipping with `assertion_free: true`. Even numeric thresholds like `Capability gap <= 5%` automatically flip into refutation criteria (`refuted if Capability gap > 5%`).
 
 ---
 
-## 🜂 Computational affect
+## 🜂 Mixes & sustained ambivalence
 
-Not decoration. The catalog is a **vocabulary for investigative states** — and it names the ones that actually govern research decisions.
-
-```mermaid
-mindmap
-  root((54 emotions))
-    Epistemic
-      curiosity
-      doubt
-      insight
-      perplexity
-      humility
-      hubris
-    Aesthetic
-      elegance
-      parsimony
-      dissonance
-    Volitional
-      determination
-      impatience
-      persistence
-    Achievement
-      triumph
-      disappointment
-      resignation
-    Social
-      compassion
-      respect
-      envy
-    Basic
-      joy
-      fear
-      trust
-```
-
-**`humility` and `hubris` are both in there on purpose.** This project exists to keep confidence proportionate to evidence. The failure mode needs a name as much as the discipline does.
-
-### Mixing past pairs
-
-Most affect models stop at two-component blends. This returns three structural readings:
-
-| Field | What it reports |
-|---|---|
-| `plutchik_dyad_hint` | Named 2-component compound — `joy + trust → love` |
-| `blend_triad_hint` | Named 3-component blend — `curiosity + skepticism + humility → disciplined_inquiry` |
-| **`ambivalence`** | **Opposing entries held at once**, scored across 13 opposition axes |
-
-Ambivalence is the one that matters. Hold conviction beside live doubt and the simulation doesn't average them into mush — it reports the tension and tells you what to do with it:
+Rather than flattening opposing signals into a misleading average, `emotions mix` preserves **named 2-part Plutchik dyads**, **3-part triads**, PAD trajectories, and **ambivalence across 13 opposition axes**:
 
 ```bash
 emotions mix conviction=45 doubt=40 urgency=15 --json
@@ -506,12 +417,6 @@ emotions mix conviction=45 doubt=40 urgency=15 --json
 }
 ```
 
-Sustained ambivalence is reported as an **honest state**, not an error to resolve.
-
-> [!WARNING]
-> **This is `computational_affect`, and every payload says so.**
-> Not biological feeling. Not consciousness. Not biometric emotion recognition, and not measurement of anyone's affect — which matters under the EU AI Act. It is a PAD blend simulating a stance for framing. Nothing more, and it never claims more.
-
 ---
 
 ## 🔌 Use it from anywhere
@@ -520,68 +425,76 @@ Sustained ambivalence is reported as an **honest state**, not an error to resolv
 flowchart LR
     CLI["⌨️ CLI<br/>emotions"] --> E(("Engine"))
     PY["🐍 Python<br/>CuriosityEngine"] --> E
-    MCP["🔗 MCP stdio<br/>imagination + tiers"] --> E
-    HTTP["🌐 HTTP<br/>/v1 discovery"] --> E
-    OAI["🤖 OpenAI tools<br/>function calling"] --> E
+    MCP["🔗 MCP stdio<br/>tiered tools"] --> E
+    HTTP["🌐 HTTP<br/>/v1 API"] --> E
+    OAI["🤖 OpenAI tools<br/>function schemas"] --> E
     style E fill:#059669,stroke:#047857,color:#fff
 ```
 
 <details>
-<summary><b>⌨️ CLI</b> — shell workflows and quick inspection</summary>
+<summary><b>⌨️ CLI</b> — discovery, affect layer, per-emotion deepening, and offline evals</summary>
 
 <br/>
 
 ```bash
-emotions discover "Fish oil" --corpus corpus.json                 # generate new questions
-emotions validate --corpus corpus.json --cutoff 1986 --seeds "Fish oil"   # prove the method
-emotions explore --domain ai --steps 5                           # the curiosity loop
-emotions spark --domain biology --profile alignment_lab --json   # fast offline pack
-emotions run --domain ai --n 5 --no-literature --json            # full pipeline
-emotions export unknowns --no-literature --json                  # ranked-set JSON document
-emotions decompose "Which mechanism explains X?" --depth 2       # go deeper
-emotions imagine premortem --domain ai                           # quarantined imagination
-emotions memory show                                             # local CLI continuity
-emotions dream                                                   # explicit history reanalysis
-emotions compare-profiles --a humanity_default --b alignment_lab # whose values?
-emotions mix curiosity=40 confusion=30 awe=30 --json             # affect
-emotions profiles                                                # list presets
-emotions pack check                                              # CONTRIBUTING pack bar
-emotions loop --outcomes evals/fixtures/outcome_loop_smoke_v1.jsonl --json  # dry-run; not experiments
+emotions discover "Fish oil" --corpus examples/discovery_corpus_demo.json
+emotions validate --corpus examples/discovery_corpus_timesplit_demo.json --cutoff 1986 --seeds "Fish oil"
+emotions explore --domain ai --steps 5
+emotions spark --domain biology --profile alignment_lab --json
+emotions families --json
+emotions assess --text "Unverified claim at high risk." --risk 0.72 --json
+emotions deepen caution "Deploying unverified model" --ops "tail_risk <= 0.10" --depth 2 --json
+emotions stance doubt --domain ai --n 5
+emotions decompose "Which mechanism explains X?" --depth 2
+emotions imagine premortem --domain ai
+emotions memory show
+emotions dream
+emotions compare-profiles --a humanity_default --b alignment_lab
+emotions mix curiosity=40 confusion=30 awe=30 --json
+emotions eval affect --json
+emotions pack check
 ```
 
 Domains: `ai` · `biology` · `physics` · `climate` · `medicine` · `materials` · `social` · `energy` · `general`
 
-*(`curiosity` and `curiosity-mcp` still work as pre-rename aliases.)*
+*(`curiosity` and `curiosity-mcp` remain supported as legacy CLI aliases.)*
 
 </details>
 
 <details>
-<summary><b>🐍 Python</b> — libraries and notebooks</summary>
+<summary><b>🐍 Python</b> — embed ranking, decomposition, and the 6-family affective engine</summary>
 
 <br/>
 
 ```python
-from artificial_emotions import CuriosityConfig, CuriosityEngine, provoke
+from artificial_emotions import (
+    AffectiveInput,
+    CuriosityConfig,
+    CuriosityEngine,
+    assess_situation,
+    deepen_emotion,
+    provoke,
+)
 from artificial_emotions.decompose import decompose_ranked
-from artificial_emotions.emotions import mix_emotions
-from artificial_emotions.explore import explore
+from artificial_emotions.emotional_core import ArtifactFrame, GoalFrame
 
 pack = provoke(domain="ai", n=5, fast=True, profile_name="alignment_lab")
-print(pack["inject"])                      # paste into any model's context
+print(pack["inject"])                      # escaped host directives + top unknowns
 
 results = CuriosityEngine(
     CuriosityConfig(domain="climate", n_return=5, use_literature=False)
 ).run()
 
 plan = decompose_ranked(results[0], depth=2)
-assert plan["assertion_free"] is True      # it never answered anything
+assert plan["assertion_free"] is True
 
-mood = mix_emotions({"curiosity": 60, "doubt": 40})
-print(mood["felt_simulation"]["inner_monologue"])
-
-trail = explore(domain="ai", steps=5)      # curiosity with a history
-for step in trail["trajectory"]["steps"]:
-    print(step["step"], step["primary_feeling"], "→", step["note"])
+report = assess_situation(
+    AffectiveInput(
+        artifact=ArtifactFrame(artifact_id="draft", text="Bold unverified claim", claims=["c1"], stated_confidence=0.9),
+        goal=GoalFrame(goal_id="deploy", importance=0.8, reversibility_class=1),
+    )
+)
+deep = deepen_emotion("caution", target="Deploy gate", depth=2, operationalization="tail_risk <= 0.10")
 ```
 
 </details>
@@ -606,49 +519,35 @@ emotions-mcp        # or: python -m artificial_emotions.mcp_server
 }
 ```
 
-Tools include ranking, stances, and **imagination** (`list_imagination_kinds`,
-`apply_imagination`). Memory / dream / transfer tools are being exposed on the
-same registry in parallel — treat
-[`agent_tools_pkg/registry.py`](src/artificial_emotions/agent_tools_pkg/registry.py)
-as the source of truth rather than a frozen count here. Set
-`CURIOSITY_MCP_TIER=core|investigate|affect|research` to shrink the surface.
-Host-by-host setup in [docs/PLUGINS.md](docs/PLUGINS.md). Persistence stays
-**off** on MCP by default.
+Use `CURIOSITY_MCP_TIER=core|investigate|affect|research` to scope the exposed toolset. See [`registry.py`](src/artificial_emotions/agent_tools_pkg/registry.py) and [docs/PLUGINS.md](docs/PLUGINS.md) for host-specific recipes. Persistence stays **off** on MCP by default.
 
 </details>
 
 <details>
-<summary><b>🌐 HTTP + OpenAI tools</b> — agent backends and function calling</summary>
+<summary><b>🌐 HTTP + OpenAI tools</b> — local FastAPI server and function-calling schemas</summary>
 
 <br/>
 
 ```bash
 emotions serve      # 127.0.0.1:8000 — interactive docs at /docs
-# 0.0.0.0 is refused unless CURIOSITY_ALLOW_NONLOCAL_BIND=1 (still not TLS)
 ```
 
 | Route | Purpose |
 |---|---|
-| `GET\|POST /v1/curiosity/provoke` | Fast investigation pack |
-| `POST /v1/curiosity/run` | Full ranking pipeline |
-| `POST /v1/export/unknowns` | Ranked-set JSON export (reuse run output; no webhooks) |
-| `POST /v1/curiosity/decompose` | Sub-questions, first step, falsifiers |
-| `POST /v1/curiosity/explore` | The full loop: appraise → feel → modulate → remember |
-| `GET /v1/stances`, `/v1/stances/{stance}` | Non-curiosity views over a ranking |
-| `POST /v1/emotions/mix` | Affect blend + felt simulation |
-| `GET /v1/agent` | Machine-readable capability **and honesty** guide |
-| `GET /v1/agent/tools` | OpenAI-compatible function schemas |
-| `GET /health`, `/ready` | Liveness, config summary, offline readiness |
+| `GET\|POST /v1/curiosity/provoke` | Fast investigation pack with escaped host directives |
+| `POST /v1/curiosity/run` | Full gap-verified ranking pipeline |
+| `POST /v1/curiosity/decompose` | Assertion-free sub-questions, first observation & falsifiers |
+| `POST /v1/curiosity/explore` | Multi-step loop: appraise → feel → modulate → disclose |
+| `GET /v1/families`, `POST /v1/families/assess`, `POST /v1/families/deepen` | 6-family assessment & per-emotion deepener |
+| `GET /v1/stances`, `/v1/stances/{stance}` | All 9 non-reranking affective stances |
+| `POST /v1/emotions/mix` | Multi-component blend, PAD & ambivalence |
+| `POST /v1/export/unknowns` | Ranked-set JSON export (no arbitrary webhooks) |
+| `GET /v1/agent`, `GET /v1/agent/tools` | Capability guide & OpenAI-compatible tool schemas |
+| `GET /health`, `/ready` | Liveness and offline readiness |
 
-Imagination / memory / dream / transfer HTTP routes mirror the CLI and land via
-`/v1` discovery as they ship — check `GET /v1/agent` rather than assuming a
-fixed path list. Auth is opt-in: set `CURIOSITY_API_KEY` and every route outside
-the open list requires a bearer token. Unset, it stays open for local demos.
-Non-loopback bind (`--host 0.0.0.0`) requires `CURIOSITY_ALLOW_NONLOCAL_BIND=1`
-on `emotions serve`. That opt-in is still **not** TLS, a WAF, or production HTTP.
+Auth is opt-in via `CURIOSITY_API_KEY` (bearer token); non-loopback `--host 0.0.0.0` binding is refused unless `CURIOSITY_ALLOW_NONLOCAL_BIND=1`. Neither is TLS or a WAF; treat `emotions serve` as local/self-hosted tooling.
 
 </details>
-
 
 ---
 
@@ -660,52 +559,48 @@ curiosity  =  ──────────────────────
                                               cost + ε
 ```
 
-A **geometric** mean, deliberately. It preserves weak-link behaviour: a near-zero tractability collapses the whole score instead of being averaged away by a flattering impact number.
+A **geometric mean** preserves weak-link discipline: near-zero tractability or unaddressed safety risk collapses the score instead of being averaged away by hype.
 
-| Axis | Asks | Guardrail |
+| Axis | Question Asked | Integrity Guardrail |
 |---|---|---|
-| **Impact** | What changes if this is answered? | Stake language only — citation counts *never* inflate it |
-| **Neglectedness** | Is anyone already on this? | Literature density and answer pressure push it down |
-| **Tractability** | Could we make progress now? | — |
-| **Surprise** | Would the answer shift beliefs? | Not EVSI, and never claimed to be |
-| **Answerability** | Is it posed sharply enough? | Multi-clause research programmes get penalised |
-| **Risk** | Dual-use / harm proxy | Heuristic filter, **not** a biosecurity authority |
-
-The exponents come from your `ValueProfile` — one of 7 presets, or your own. **There is no value-free ranking**, and the tool refuses to pretend otherwise.
+| **Impact** | What changes if answered? | Stake language only — citation counts *never* inflate it |
+| **Neglectedness** | Is anyone already working here? | Literature density and answer pressure attenuate score |
+| **Tractability** | Can progress happen now? | Weakest-link geometric drag |
+| **Surprise** | Would an answer move priors? | Explicitly `not_evsi` — never claimed as formal EVSI |
+| **Answerability** | Is it posed sharply enough? | Vague multi-clause programmes get penalized |
+| **Risk** | Dual-use / safety tail hazard | Heuristic screen, **not** a biosecurity oracle |
 
 ---
 
 ## Why you can trust the numbers
 
-This is the part most tools skip. Here it's load-bearing — and enforced in code rather than promised in prose.
-
 <table>
 <tr><td width="50%" valign="top">
 
 **🚫 Hallucinated citations are rejected**
-An LLM gap-reader citing a paper absent from the retrieved set has its verdict thrown out and the heuristic gap kept — annotated with *why*.
+Any LLM gap-reader citing a paper absent from retrieved works has its verdict discarded and the heuristic estimate preserved with explicit annotations.
 
 **🚫 No vanity accuracy metric**
-`evals/METHODOLOGY.md` forbids publishing a single accuracy %. The harness reports results stratified by gold status instead.
+Single accuracy percentages hide causal bugs. The emotional eval suite enforces a 22-case multi-category behavioral contract (`emotions eval affect`) with pass/fail diagnostics.
 
 **🚫 Tool descriptions are linted**
-`mcp_lint.py` checks the project's own tool copy for manipulation and missing honesty tokens. It has failed our own commits.
+`mcp_lint.py` rejects manipulative copy or dropped honesty disclaimers inside tool schemas and prompt instructions in CI.
 
 </td><td width="50%" valign="top">
 
 **🚫 No silent consensus**
-`compare-profiles` shows two value systems side by side with Kendall τ. It structurally cannot merge them into a fake agreement score.
+`compare-profiles` displays two value systems side by side with Kendall's $\tau$ — structurally refusing to collapse disagreement into fake agreement.
 
-**🚫 Reproducible by construction**
-Identical input yields byte-identical JSON — verified across three `PYTHONHASHSEED` values in separate processes.
+**🚫 Byte-reproducible outputs**
+Identical offline inputs yield byte-identical JSON across distinct `PYTHONHASHSEED` values.
 
-**🚫 Decomposition cannot conclude**
-`assert_free()` scans for assertion language — and a second test proves the checker still catches one.
+**🚫 Monotonic safety bounds**
+Mitigating factors cannot pull high-risk items below safety review thresholds; safety emotions preempt scalar excitement in conflict resolution.
 
 </td></tr>
 </table>
 
-Scores are **decision aids, not oracles**. The `[low–high]` band is an evidence-strength envelope, not a statistical confidence interval. A literature neighborhood is evidence to inspect, not proof of anything. Read [docs/LIMITS.md](docs/LIMITS.md) before treating any rank as truth.
+Scores remain **heuristic decision aids, not calibrated probabilities**. Read [docs/LIMITS.md](docs/LIMITS.md) before treating any score or band as ground truth.
 
 ---
 
@@ -713,45 +608,43 @@ Scores are **decision aids, not oracles**. The `[low–high]` band is an evidenc
 
 ```bash
 pip install -e ".[dev]"
-pytest -q --cov --cov-report=term-missing     # 1219 passed · 87% · floor enforced
-ruff check src tests && ruff format --check src tests
+pytest -q --cov --cov-report=term-missing     # 1405 passed · 89% · floor enforced
+ruff check src tests examples && ruff format --check src tests examples
 ```
 
-CI runs lint, tests, and the coverage gate on **Python 3.11, 3.12 and 3.13** — then builds the wheel, installs it into a clean environment, and exercises the data files and console scripts from *outside* the checkout. A package that only works inside its own source tree is a broken package.
-
-Last PyPI upload is **1.0.0** (tag `v1.0.0`): `pip install artificial-emotions` (or editable `pip install -e ".[dev]"` from a clone).
+- **Tests:** **1,405 passing** across unit, API, MCP, failure-mode (F1–F15), hysteresis dynamics, safety-audit, 6-family UQ, 60-emotion deepener, and offline eval suites.
+- **Line coverage:** **89%** measured against an enforced **85%** floor (`pyproject.toml`).
+- **Package distribution:** Published on PyPI (`artificial-emotions==1.0.0`) and tested across Python **3.11, 3.12, and 3.13**.
 
 ---
 
 ## Documentation
 
-| | |
+| Doc | Focus |
 |---|---|
-| [**docs/INDEX.md**](docs/INDEX.md) | Everything, organised |
-| [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md) | Module map, Alive continuity/imagination, trust boundaries |
-| [**docs/LIMITS.md**](docs/LIMITS.md) | Verified capabilities and honest bounds |
-| [**docs/EMOTIONS.md**](docs/EMOTIONS.md) | Catalog, mixing, affect safety |
-| [**docs/PLAN_ALIVE.md**](docs/PLAN_ALIVE.md) | Historical stub — Alive shipped in 0.4.0; not an active plan |
-| [**docs/PLUGINS.md**](docs/PLUGINS.md) | Host-by-host MCP setup |
-| [**docs/PROOFS.md**](docs/PROOFS.md) | Reproducible behaviour demos |
-| [**CHANGELOG.md**](CHANGELOG.md) | `[1.0.0]` release notes |
-| [**examples/**](examples/README.md) | Payloads, protocols, tool schemas |
+| [**docs/INDEX.md**](docs/INDEX.md) | Documentation directory |
+| [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md) | 6-family pipeline, Alive continuity, quarantine & trust boundaries |
+| [**docs/LIMITS.md**](docs/LIMITS.md) | Verified capabilities, honest bounds & failure modes (F1–F15) |
+| [**docs/EMOTIONS.md**](docs/EMOTIONS.md) | 60-emotion catalog, 9 stances, mixing & affect safety |
+| [**docs/PLUGINS.md**](docs/PLUGINS.md) | MCP, HTTP, OpenAI tool schemas & LangGraph host recipes |
+| [**docs/PROOFS.md**](docs/PROOFS.md) | Reproducible validation & collapse demonstrations |
+| [**docs/ROADMAP.md**](docs/ROADMAP.md) | Completed milestones & remaining v1.1 priorities |
+| [**CHANGELOG.md**](CHANGELOG.md) | Release history (`[1.0.0]`, `[Unreleased]`) |
+| [**examples/**](examples/README.md) | Sample corpora, JSON schemas & reproducible artifacts |
 
 ---
 
-## Contributing
+## Contributing & Security
 
-Domain packs, seed questions, eval fixtures, and honesty patches are all welcome — start with [CONTRIBUTING.md](CONTRIBUTING.md). Changes to ranking, gap logic, tools, or public claims should ship with tests and updates to the relevant limits docs.
+Domain packs, seed questions, behavioral eval fixtures, and honesty patches are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). One rule sits above everything else: **never add a claim the code cannot back.** Any caveat travels *inside* the structured payload itself.
 
-One rule above the rest: **don't add a claim the code can't back.** If a feature needs a caveat, the caveat ships inside the response payload — not in a footnote nobody reads.
-
-**Security.** Keep credentials in local env files; never commit `.env`, keys, or tokens. `emotions serve` binds `127.0.0.1` by default and **refuses** `0.0.0.0` unless `CURIOSITY_ALLOW_NONLOCAL_BIND=1`. Before exposing HTTP beyond localhost set `CURIOSITY_API_KEY` as well — the bind opt-in is still plaintext local-v1, not TLS. Optional name+status audit: `CURIOSITY_AUDIT_LOG=/path/to/audit.jsonl` (default off; never logs bodies or keys). Report vulnerabilities privately to the maintainer rather than in a public issue.
+**Security:** Keep secrets in untracked `.env` files. `emotions serve` binds to `127.0.0.1` by default and refuses `0.0.0.0` without `CURIOSITY_ALLOW_NONLOCAL_BIND=1`. Report security issues privately rather than opening a public issue.
 
 ---
 
 <div align="center">
 
-**MIT licensed** · [LICENSE](LICENSE)
+**MIT Licensed** · [LICENSE](LICENSE)
 
 ### *The best question is worth more than a fast answer.*
 

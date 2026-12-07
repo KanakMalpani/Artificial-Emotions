@@ -11,6 +11,7 @@ from artificial_emotions.cli_pkg.commands.dream import _dream
 from artificial_emotions.cli_pkg.commands.emotions import _emotions
 from artificial_emotions.cli_pkg.commands.evaluation import _eval, _validate
 from artificial_emotions.cli_pkg.commands.export import _export
+from artificial_emotions.cli_pkg.commands.families import _assess, _deepen, _families
 from artificial_emotions.cli_pkg.commands.loop import _loop
 from artificial_emotions.cli_pkg.commands.memory import _memory
 from artificial_emotions.cli_pkg.commands.preferences import _preferences
@@ -32,15 +33,18 @@ from artificial_emotions.cli_pkg.commands.worksheets import (
 )
 
 __all__ = [
+    "_assess",
     "_compare_profiles",
     "_critique_brief",
     "_decompose",
+    "_deepen",
     "_discover",
     "_dream",
     "_emotions",
     "_eval",
     "_export",
     "_explore",
+    "_families",
     "_imagine",
     "_loop",
     "_memory",

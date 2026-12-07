@@ -312,7 +312,8 @@ def apply_effects(
         elif effect == "drop_dual_use":
             _apply_drop_dual_use(plan, driver, strength)
         elif effect == "stay_course":
-            _apply_stay_course(plan, driver, strength)
+            if "stay_the_course" not in state.skip:
+                _apply_stay_course(plan, driver, strength)
 
 
 def _apply_widen_search(
@@ -341,6 +342,8 @@ def _apply_widen_search(
 def _apply_narrow_search(
     plan: ModulationPlan, state: _EffectState, driver: str, strength: float
 ) -> None:
+    if "n_return" in state.skip:
+        return
     before = _current_n_return(state)
     proposed = _narrow_n_return(driver, strength, state.config.n_return)
     after = min(before, proposed)
@@ -404,6 +407,8 @@ def _apply_demand_literature(
 def _apply_decompose(
     plan: ModulationPlan, state: _EffectState, driver: str, strength: float
 ) -> None:
+    if "force_decompose" in state.skip:
+        return
     confusion = _strength(state.mix_weights, "confusion") + _strength(
         state.mix_weights, "perplexity"
     )

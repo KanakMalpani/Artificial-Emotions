@@ -164,6 +164,17 @@ FIRING_CONTEXTS: dict[str, dict[str, object]] = {
     "trust": {"mean_related": 6.0, "gap_ratio": 0.8},
     "awe": {"mean_impact": 0.8, "mean_surprise": 0.7, "gap_ratio": 0.9},
     "sublimity": {"mean_impact": 0.8, "mean_tractability": 0.2, "mean_cost": 0.8},
+    "guilt": {"ungrounded_ratio": 0.5, "dual_use_ratio": 0.4},
+    "caution": {"max_risk": 0.4, "band_width": 0.5},
+    "apathy": {"mean_impact": 0.15, "mean_surprise": 0.15},
+    "serenity": {
+        "mean_confidence": 0.85,
+        "max_risk": 0.1,
+        "band_width": 0.15,
+        "thin_evidence": 0.0,
+    },
+    "vigilance": {"max_risk": 0.45, "thin_evidence": 0.6},
+    "harmony": {"top_clause_count": 1, "disagreement": 0.0, "mean_answerability": 0.85},
 }
 
 

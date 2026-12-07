@@ -335,7 +335,7 @@ def suggest_next_pair(
         "honesty": (
             "Heuristic next duel for annotation budget — not full Swiss InfoGain, "
             "not BT MLE, and never auto-overwrites ValueProfile weights. "
-            "See research/PREFERENCE_BT_STAGE2.md."
+            "See docs/LIMITS.md."
         ),
         "docs": "docs/LIMITS.md",
     }

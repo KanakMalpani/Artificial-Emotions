@@ -9,61 +9,14 @@ A local operator log for ``emotions serve`` / ``emotions-mcp``, not a SIEM.
 
 from __future__ import annotations
 
-import json
-import threading
-from datetime import UTC, datetime
-from pathlib import Path
-
 from fastapi import Request
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from artificial_emotions.api_pkg.security import is_auth_open_path, normalize_request_path
+from artificial_emotions.audit_log import record_audit
 from artificial_emotions.config import audit_log_path
 
 __all__ = ["AuditMiddleware", "record_audit"]
-
-_LOCK = threading.Lock()
-_NAME_MAX = 256
-_CHANNELS = frozenset({"http", "mcp"})
-_MCP_STATUS = frozenset({"ok", "error"})
-
-
-def record_audit(*, channel: str, name: str, status: int | str) -> None:
-    """Append one allowlisted JSONL event. No-op when unset or on I/O failure."""
-    dest = audit_log_path()
-    if not dest:
-        return
-    if channel not in _CHANNELS:
-        return
-    name_s = str(name).replace("\n", " ").replace("\r", "").strip()
-    if not name_s:
-        return
-    if len(name_s) > _NAME_MAX:
-        name_s = name_s[:_NAME_MAX]
-    if isinstance(status, bool) or not isinstance(status, int | str):
-        return
-    if isinstance(status, int):
-        status_out: int | str = status
-    elif status in _MCP_STATUS:
-        status_out = status
-    else:
-        return
-    event = {
-        "ts": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "channel": channel,
-        "name": name_s,
-        "status": status_out,
-    }
-    line = json.dumps(event, separators=(",", ":"), ensure_ascii=True) + "\n"
-    try:
-        path = Path(dest)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with _LOCK:
-            with path.open("a", encoding="utf-8", newline="\n") as fh:
-                fh.write(line)
-                fh.flush()
-    except OSError:
-        return
 
 
 class AuditMiddleware(BaseHTTPMiddleware):

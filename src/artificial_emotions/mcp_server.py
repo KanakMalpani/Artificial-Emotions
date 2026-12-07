@@ -22,7 +22,7 @@ from artificial_emotions.agent_tools import (
     mcp_resource_read,
     mcp_tool_list,
 )
-from artificial_emotions.api_pkg.audit import record_audit
+from artificial_emotions.audit_log import record_audit
 
 PROTOCOL_VERSION = "2024-11-05"
 SERVER_NAME = "artificial-emotions"

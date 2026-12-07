@@ -75,7 +75,7 @@ def cross_model_vote(
         "honesty": (
             "Offline form/heuristic vote proxy — not multi-LLM HybridQuestion "
             "reproduction, not VOI, and never silently re-ranks. Agreement ≠ truth. "
-            "See research/HYBRID_VOTE_OFFLINE.md."
+            "See docs/PROOFS.md."
         ),
         "docs": "docs/PROOFS.md",
     }

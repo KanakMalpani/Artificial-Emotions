@@ -241,3 +241,33 @@ def test_dream_empty_memory_is_honest(tmp_path: Path, monkeypatch: pytest.Monkey
     assert payload["honesty"] == HONESTY_REANALYSIS
     assert payload["automatic"] is False
     assert payload["background"] is False
+
+
+def test_dream_does_not_flag_scar_newer_than_all_domain_sessions(mem_path: Path) -> None:
+    mem = PersistentMemory.load(mem_path)
+    mem.record_session(
+        domain="biology",
+        topic="earlier aging markers session",
+        session_id="s_bio_old",
+        question_ids=["bio-01"],
+        best_question_id="bio-01",
+        stopped_because="good enough",
+        dead_ends=[],
+        terms=["aging", "markers"],
+        steps_taken=2,
+        primary_feeling="curiosity",
+    )
+    mem.scars = [
+        {
+            "target": "biology",
+            "kind": "domain",
+            "hits": 3,
+            "strength": 0.8,
+            "updated_at": "2099-01-01T00:00:00+00:00",
+        }
+    ]
+    payload = reanalyze_history(mem)
+    findings = (payload.get("analysis") or {}).get("findings") or []
+    assert not any(
+        f.get("type") == "mismatched_scar" and f.get("target") == "biology" for f in findings
+    )

@@ -9,7 +9,7 @@ A stance fixes that. Each one is a different question you can ask of the same
 ranked set, driven by a different cluster of emotions, and returning a genuinely
 different view:
 
-    doubt    — skepticism, suspicion, hubris, doubt, pride, shame
+    doubt    — skepticism, suspicion, hubris, doubt, pride, shame, embarrassment
     safety   — anxiety, reluctance, compassion, fear, disgust
     focus    — absorption, determination, conviction, joy
     close    — disappointment, resignation, sadness, anger
@@ -361,6 +361,121 @@ def _lens_wonder(items: Sequence[RankedQuestion]) -> dict[str, Any]:
     }
 
 
+# --- unblock --------------------------------------------------------------------------
+
+
+def _lens_unblock(items: Sequence[RankedQuestion]) -> dict[str, Any]:
+    """Identify questions stalled by ambiguity, disagreement, or weak operationalization."""
+    rows = []
+    for item in items:
+        q = item.question
+        ops = (q.operationalization or "").strip()
+        width = item.score_band_width()
+        entropy = float((item.metadata or {}).get("judge_disagreement_entropy") or 0.0)
+        blockers: list[str] = []
+        if item.scores.answerability < 0.55:
+            blockers.append(f"low_answerability ({item.scores.answerability:.2f})")
+        if width >= 0.35:
+            blockers.append(f"wide_score_band ({width:.2f})")
+        if item.gap.status == GapStatus.UNKNOWN_WITH_CAVEAT:
+            blockers.append("hedged_gap_status")
+        if len(ops) < 40:
+            blockers.append("thin_operationalization")
+        if entropy >= 0.35:
+            blockers.append(f"judge_disagreement ({entropy:.2f})")
+
+        impasse_score = round(
+            min(
+                1.0,
+                0.22 * len(blockers)
+                + 0.25 * (1.0 - float(item.scores.answerability))
+                + 0.15 * float(entropy),
+            ),
+            4,
+        )
+        enabling = (
+            q.enabling_questions[0]
+            if q.enabling_questions
+            else (
+                f"Define a minimal pass/fail observable for '{q.question[:80]}'."
+                if len(ops) < 40
+                else f"Reconcile conflicting assumptions behind '{q.question[:80]}'."
+            )
+        )
+        rows.append(
+            {
+                "question_id": q.id,
+                "question": q.question,
+                "rank_by_curiosity": item.rank,
+                "impasse_score": impasse_score,
+                "blockers": blockers,
+                "minimal_enabling_step": enabling,
+            }
+        )
+    rows.sort(key=lambda r: (-r["impasse_score"], r["question_id"]))
+    return {
+        "by_impasse_severity": rows,
+        "note": (
+            "Surfaces stalled or underspecified unknowns so confusion, perplexity, "
+            "disorientation, and frustration resolve into one cheap enabling step "
+            "without altering ValueProfile ranks."
+        ),
+    }
+
+
+# --- pace -----------------------------------------------------------------------------
+
+
+def _lens_pace(items: Sequence[RankedQuestion]) -> dict[str, Any]:
+    """Separate immediate high-leverage probes from costly, slow, or stale lines."""
+    rows = []
+    for item in items:
+        q = item.question
+        flags = item.flag_set()
+        tract = float(item.scores.tractability)
+        cost = float(item.scores.cost_proxy)
+        surp = float(item.scores.surprise)
+        velocity_index = round(
+            max(0.0, min(1.0, tract * (1.0 - 0.5 * cost) * (0.5 + 0.5 * surp))), 4
+        )
+        stale = "repeat_risk" in flags or "likely_answered" == item.gap.status.value
+        if stale or velocity_index < 0.28:
+            call = "pivot_or_prune"
+            rationale = (
+                "Stale or high-cost relative to novelty — boredom/impatience budget "
+                "favors pruning or reframing."
+            )
+        elif velocity_index >= 0.52 and tract >= 0.55:
+            call = "act_now"
+            rationale = (
+                "High tractability with bounded cost — urgency/hope/anticipation "
+                "supports immediate bounded execution."
+            )
+        else:
+            call = "cheap_pilot_first"
+            rationale = "Moderate velocity — run one cheap discriminating check before full commit."
+
+        rows.append(
+            {
+                "question_id": q.id,
+                "question": q.question,
+                "rank_by_curiosity": item.rank,
+                "velocity_index": velocity_index,
+                "pacing_call": call,
+                "rationale": rationale,
+            }
+        )
+    rows.sort(key=lambda r: (-r["velocity_index"], r["question_id"]))
+    return {
+        "by_velocity_efficiency": rows,
+        "note": (
+            "Orders items by tractability-adjusted pacing efficiency so anticipation, "
+            "hope, impatience, urgency, and boredom allocate effort cleanly without "
+            "mutating ValueProfile order."
+        ),
+    }
+
+
 STANCES: dict[str, Stance] = {
     s.name: s
     for s in (
@@ -376,6 +491,8 @@ STANCES: dict[str, Stance] = {
                 "doubt",
                 "pride",
                 "shame",
+                "guilt",
+                "embarrassment",
             ),
             lens=_lens_doubt,
         ),
@@ -383,7 +500,16 @@ STANCES: dict[str, Stance] = {
             name="safety",
             asks="Which of these could hurt someone, and who reviews it?",
             use_when="Any set touching dual-use, clinical, or deployment territory.",
-            driving_emotions=("anxiety", "reluctance", "compassion", "fear", "disgust"),
+            driving_emotions=(
+                "anxiety",
+                "reluctance",
+                "caution",
+                "vigilance",
+                "compassion",
+                "fear",
+                "disgust",
+                "relief",
+            ),
             lens=_lens_safety,
         ),
         Stance(
@@ -396,6 +522,8 @@ STANCES: dict[str, Stance] = {
                 "persistence",
                 "conviction",
                 "joy",
+                "serenity",
+                "triumph",
             ),
             lens=_lens_focus,
         ),
@@ -406,6 +534,7 @@ STANCES: dict[str, Stance] = {
             driving_emotions=(
                 "disappointment",
                 "resignation",
+                "apathy",
                 "satisfaction",
                 "sadness",
                 "anger",
@@ -416,7 +545,7 @@ STANCES: dict[str, Stance] = {
             name="taste",
             asks="Which of these are badly posed, regardless of whether they matter?",
             use_when="Editing a proposal, or triaging questions someone else wrote.",
-            driving_emotions=("elegance", "parsimony", "dissonance", "clarity"),
+            driving_emotions=("elegance", "parsimony", "dissonance", "harmony", "clarity"),
             lens=_lens_taste,
         ),
         Stance(
@@ -436,6 +565,32 @@ STANCES: dict[str, Stance] = {
                 "intrigue",
             ),
             lens=_lens_wonder,
+        ),
+        Stance(
+            name="unblock",
+            asks=(
+                "Which items are stalled by ambiguity or structural impasse, and what "
+                "minimal enabling step unblocks each?"
+            ),
+            use_when=(
+                "The run is spinning on vague, contested, or underspecified questions "
+                "and you need the cheapest clarifying sub-question."
+            ),
+            driving_emotions=("confusion", "perplexity", "disorientation", "frustration"),
+            lens=_lens_unblock,
+        ),
+        Stance(
+            name="pace",
+            asks=(
+                "Which items justify immediate action vs. pivoting away due to low "
+                "tractability or diminishing novelty?"
+            ),
+            use_when=(
+                "Budget or time is bounded and you need to separate fast high-leverage "
+                "probes from slow, stale, or costly branches."
+            ),
+            driving_emotions=("anticipation", "hope", "impatience", "urgency", "boredom"),
+            lens=_lens_pace,
         ),
         Stance(
             name="survey",

@@ -618,6 +618,52 @@
   {
     "type": "function",
     "function": {
+      "name": "constitution_compare",
+      "description": "Load the example constitution/veto stack, compare primary vs safety veto profiles side-by-side, then flag items exceeding the stricter max_risk. Does not invent a consensus score. Decision aids only.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "biology",
+              "physics",
+              "ai",
+              "climate",
+              "medicine",
+              "materials",
+              "social",
+              "energy",
+              "general"
+            ],
+            "default": "ai"
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "primary_profile": {
+            "type": "string",
+            "description": "Override constitution primary profile"
+          },
+          "veto_profile": {
+            "type": "string",
+            "description": "Override safety veto profile (e.g. public_demo_strict_risk)"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32,
+            "default": 8
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
       "name": "critique_brief",
       "description": "Form-only critique of an investigation brief / operationalization (sprawl, missing falsifier, anthropomorphism). Does not re-rank or change ValueProfile scores \u2014 decision aid for writers. Related literature \u2260 answered remains the gap rule.",
       "parameters": {
@@ -638,6 +684,472 @@
           "why_it_matters": {
             "type": "string",
             "default": ""
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "decompose_question",
+      "description": "Go one level deeper on a single unknown: expand it into measurement, baseline, mechanism, confound and boundary sub-questions, name the one observation worth making first, derive falsifiers from the stated criteria, and give stop rules. Returns only questions and tests \u2014 it does not answer the question and asserts no hypothesis. Use after rank_unknowns to plan an investigation, not to conclude one. The ladder is a decision aid, not a computed information gain; related literature \u2260 answered still applies to every sub-question.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "The unknown to open up. Required."
+          },
+          "operationalization": {
+            "type": "string",
+            "default": "",
+            "description": "How you would know it was answered. Numeric criteria here become falsifiers."
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "biology",
+              "physics",
+              "ai",
+              "climate",
+              "medicine",
+              "materials",
+              "social",
+              "energy",
+              "general"
+            ],
+            "default": "ai"
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 1,
+            "description": "1 = one layer of sub-questions; 2-3 also split mechanism and confound."
+          },
+          "answerability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "tractability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "risk": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "explore_curiosity",
+      "description": "Run the curiosity loop rather than a single ranking: each step ranks, appraises what it found, feels something as a result, lets that change how it searches next, and remembers where it has been. Returns the full trajectory \u2014 every feeling, its evidence, and what it changed \u2014 ending in a decomposed plan for the best unknown found. Affect moves search behaviour only; ValueProfile weights stay untouched unless explicitly allowed, and any delta is bounded and listed. Decision aid, not a closed-loop scientist; related literature != answered still applies. MCP never persists memory \u2014 persist_memory is refused on this surface.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "biology",
+              "physics",
+              "ai",
+              "climate",
+              "medicine",
+              "materials",
+              "social",
+              "energy",
+              "general"
+            ],
+            "default": "ai"
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "steps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 5
+          },
+          "n_return": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "default": 5
+          },
+          "profile_name": {
+            "type": "string",
+            "enum": [
+              "alignment_lab",
+              "basic_science",
+              "climate_adaptation",
+              "funder_10y",
+              "humanity_default",
+              "near_term_ops",
+              "public_demo_strict_risk"
+            ]
+          },
+          "use_literature": {
+            "type": "boolean",
+            "default": false
+          },
+          "allow_weight_deltas": {
+            "type": "boolean",
+            "default": false,
+            "description": "Let affect nudge ValueProfile weights (bounded, logged)."
+          },
+          "somatic_modulate": {
+            "type": "boolean",
+            "default": false,
+            "description": "Let high-coercion affect (fear, anger, disgust, joy, sadness) change search knobs. Off by default; those ids still appraise and surface. Never raises the risk ceiling."
+          },
+          "allow_domain_jump": {
+            "type": "boolean",
+            "default": true
+          },
+          "decompose_depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_stances",
+      "description": "List the stances \u2014 different questions to ask of one ranked set, each driven by a different emotion. Curiosity answers 'what is worth investigating'; doubt asks 'why might this be wrong', safety asks 'what could this hurt', focus asks 'what should I stay on', close asks 'what should I abandon', taste asks 'which is well-formed', wonder asks 'what is most surprising regardless of value', survey asks 'where is the crowd'. A stance is a view, never a re-ranking: the ValueProfile ordering is untouched. Decision aids only \u2014 not verdicts.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "apply_stance",
+      "description": "Rank unknowns once, then read the result through one stance instead of the curiosity ordering. Use when 'what is most valuable' is the wrong question \u2014 e.g. before committing resource (doubt), before touching a risky area (safety), when deciding what to drop (close), or when you want to be surprised rather than to optimise (wonder). Returns a view over the existing ranking: the ValueProfile ordering is unchanged and no item is rescored. Decision aid, not a verdict.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "stance": {
+            "type": "string",
+            "enum": [
+              "doubt",
+              "safety",
+              "focus",
+              "close",
+              "taste",
+              "wonder",
+              "survey"
+            ],
+            "description": "Which question to ask of the ranked set."
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "biology",
+              "physics",
+              "ai",
+              "climate",
+              "medicine",
+              "materials",
+              "social",
+              "energy",
+              "general"
+            ],
+            "default": "ai"
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "n_return": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "default": 6
+          },
+          "profile_name": {
+            "type": "string",
+            "enum": [
+              "alignment_lab",
+              "basic_science",
+              "climate_adaptation",
+              "funder_10y",
+              "humanity_default",
+              "near_term_ops",
+              "public_demo_strict_risk"
+            ]
+          },
+          "use_literature": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "stance"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_imagination_kinds",
+      "description": "List imagination kinds \u2014 generative twins of stances (premortem, harm_scenario, rehearsal, eulogy, reformulation, counterfactual). Transfer is corpus_gated (imagine_transfer tool; not apply_imagination). Outputs are quarantined imagined content with honesty imagined_not_retrieved; never ranked findings, never a confidence score. Decision aids only \u2014 does not feel; computational generation under quarantine. Related literature \u2260 answered still applies.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "apply_imagination",
+      "description": "Rank unknowns once, then generate quarantined imagined content via a ranked-applicable stance twin (premortem, harm_scenario, rehearsal, eulogy, reformulation, counterfactual). Offline generators; outputs travel only under the imagined payload key with honesty imagined_not_retrieved and confidence=null. Never injects into ranked lists. Transfer is corpus_gated \u2014 use imagine_transfer instead. Decision aid under an explicit ValueProfile \u2014 does not feel; not retrieved literature; related \u2260 answered.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "premortem",
+              "harm_scenario",
+              "rehearsal",
+              "eulogy",
+              "reformulation",
+              "counterfactual"
+            ],
+            "description": "Which generative twin to run. Outputs are quarantined imagined content \u2014 not ranked findings. Use imagine_transfer for corpus-gated transfer (not this tool)."
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "biology",
+              "physics",
+              "ai",
+              "climate",
+              "medicine",
+              "materials",
+              "social",
+              "energy",
+              "general"
+            ],
+            "default": "ai"
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "n_return": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "default": 6
+          },
+          "profile_name": {
+            "type": "string",
+            "enum": [
+              "alignment_lab",
+              "basic_science",
+              "climate_adaptation",
+              "funder_10y",
+              "humanity_default",
+              "near_term_ops",
+              "public_demo_strict_risk"
+            ]
+          },
+          "use_literature": {
+            "type": "boolean",
+            "default": false,
+            "description": "Literature for the ranking step only; generators stay offline."
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "imagine_transfer",
+      "description": "Corpus-gated analogical transfer: seed concept + local corpus (path or document list) \u2192 quarantined imagined structural analogies. Refuses when ship status is not cleared. Never ranked injection; never apply_imagination. Honesty imagined_not_retrieved; confidence=null. Decision aid under quarantine \u2014 does not feel; related literature \u2260 answered.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "seed": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Seed concept A for structural analogy (corpus-gated transfer)."
+          },
+          "corpus": {
+            "description": "Local corpus: filesystem path to JSON, or an inline list of {year, title, concepts} documents. Never ranked injection.",
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object"
+                }
+              }
+            ]
+          },
+          "max_bridges": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "default": 4
+          },
+          "max_links": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32,
+            "default": 8
+          }
+        },
+        "required": [
+          "seed",
+          "corpus"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_show",
+      "description": "Read-only dump of local PersistentMemory JSON if present (privacy_notice fields included). Never creates the file; MCP does not persist by default. Annotation continuity \u2014 does not feel; decision aid only. Related literature \u2260 answered.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Optional path to local memory JSON. Default: ~/.artificial_emotions/memory.json (or CURIOSITY_MEMORY_PATH)."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_forget",
+      "description": "Explicit forget of a session id, question id, or keyword from local memory. Requires confirm=true. Still no auto-write from explore_curiosity. Annotation continuity \u2014 does not feel; decision aid only. Related literature \u2260 answered.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "what": {
+            "type": "string",
+            "description": "Session id, question id, or keyword (sessions|encounters|selections|mood|scars|affinities)."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "Must be true \u2014 explicit destructive confirm. No silent wipe."
+          },
+          "path": {
+            "type": "string",
+            "description": "Optional memory JSON path override."
+          }
+        },
+        "required": [
+          "what",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_reset",
+      "description": "Explicit wipe of local PersistentMemory and delete of the JSON file. Requires confirm=true. Still no auto-write from explore_curiosity. Annotation continuity \u2014 does not feel; decision aid only. Related literature \u2260 answered.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "confirm": {
+            "type": "boolean",
+            "description": "Must be true \u2014 wipes remembered state and deletes the file."
+          },
+          "path": {
+            "type": "string",
+            "description": "Optional memory JSON path override."
+          }
+        },
+        "required": [
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_avoiding",
+      "description": "Surface avoidance patterns from local memory encounters vs selections (pattern \u2260 motive; cannot distinguish avoidance from judgment). Read-only; never creates the file. Annotation only \u2014 does not feel; decision aid only. Related literature \u2260 answered.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Optional memory JSON path override."
+          },
+          "min_encounters": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 100,
+            "description": "Minimum encounters before a non-selection counts as a pattern."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "dream_reanalyze",
+      "description": "Explicit offline reanalysis of stored PersistentMemory history (CLI may say dream once; payload framing is offline_reanalysis_of_stored_history \u2014 never labeled dream as evidence). Read-only; invents no literature. Decision aid under quarantine \u2014 does not feel; related literature \u2260 answered.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Optional PersistentMemory JSON path to reanalyze."
           }
         },
         "additionalProperties": false
@@ -706,6 +1218,46 @@
   {
     "type": "function",
     "function": {
+      "name": "export_unknowns",
+      "description": "Export an already-ranked unknowns set as a JSON document (file / HTTP body is the v1 path). Reuses pipeline output; does not re-rank. Arbitrary webhook URLs are not accepted (SSRF). Scores are decision aids under an explicit ValueProfile \u2014 not oracles. Related literature \u2260 answered.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "questions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "type": "object"
+            },
+            "description": "Ranked unknowns from rank_unknowns / POST /v1/curiosity/run. Reused as-is; this tool does not re-rank."
+          },
+          "domain": {
+            "type": "string",
+            "default": ""
+          },
+          "topic": {
+            "type": "string",
+            "default": ""
+          },
+          "profile_name": {
+            "type": "string"
+          },
+          "literature_backend": {
+            "type": "string",
+            "default": "none"
+          }
+        },
+        "required": [
+          "questions"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
       "name": "soundness_pass",
       "description": "Offline ScholarEval/InnoEval-cousin soundness pass on top-n briefs (form, gap honesty, feasibility note). Decoupled dimensions \u2014 not a global science judge. Does not re-rank; ValueProfile remains explicit.",
       "parameters": {
@@ -723,6 +1275,41 @@
         "required": [
           "candidates"
         ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "surprise_worksheet",
+      "description": "Fill a Bayesian-surprise closed-loop belief-shift worksheet for a ranked unknown. Manual logging only \u2014 not EVSI, does not rename ScoreAxes.surprise. Decision aids under an explicit ValueProfile.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "question_id": {
+            "type": "string"
+          },
+          "profile_name": {
+            "type": "string"
+          },
+          "predicted_surprise": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "pilot_result": {
+            "type": "string"
+          },
+          "belief_shift_1_to_5": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "crude_update_note": {
+            "type": "string"
+          }
+        },
         "additionalProperties": false
       }
     }
@@ -942,7 +1529,7 @@
     "type": "function",
     "function": {
       "name": "mix_emotions",
-      "description": "Mix catalog emotions by percentages/weights (normalized to sum 1.0). Example weights: {curiosity: 40, confusion: 30, awe: 30}. Returns blend profile, cue tags, inject_fragment. Annotation only \u2014 does not feel.",
+      "description": "Mix catalog emotions by percentages/weights (normalized to sum 1.0). Example weights: {curiosity: 40, confusion: 30, awe: 30}. Returns blend profile, felt_simulation (PAD mood + intensity + inner monologue) \u2014 computational affect as close to feeling as this CME blend allows; not biological consciousness.",
       "parameters": {
         "type": "object",
         "properties": {
@@ -962,10 +1549,113 @@
             "minimum": 0,
             "maximum": 1,
             "description": "Override non-epistemic mix mass cap"
+          },
+          "simulate_feeling": {
+            "type": "boolean",
+            "description": "Include felt_simulation in response"
           }
         },
         "required": [
           "weights"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_emotion_families",
+      "description": "List all 6 emotion-family engines (epistemic, basic, social, achievement, aesthetic, volitional) and their 60 catalog emotions. Computational affect \u2014 does not feel; not biological consciousness.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "assess_emotional_layer",
+      "description": "Assess an artifact, goal, risk, or deadline across the 6 emotion-family engines, returning grounded axes, active emotions, conflict resolutions, and host directives. Computational affect \u2014 does not feel; not biological.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "families": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional subset of emotion families to run (default: all 6)."
+          },
+          "text": {
+            "type": "string",
+            "description": "Optional claim/artifact/plan text."
+          },
+          "goal_description": {
+            "type": "string",
+            "description": "Optional active goal description."
+          },
+          "risk": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Optional risk sample."
+          },
+          "stated_confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Optional stated confidence in [0, 1]."
+          },
+          "deadline_steps": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Optional explicit deadline steps remaining."
+          },
+          "decay_rate_past_deadline": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional value decay rate past deadline."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "deepen_emotion",
+      "description": "Deepen any of the 60 catalog emotions (depth 1..3) into diagnostic probes, a discriminating first step, auto-flipped falsifiers, coping ladder, stop rules, and a failure-mode guard. Computational affect \u2014 does not feel; not biological consciousness.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "emotion": {
+            "type": "string",
+            "description": "Any of the 60 catalog emotion IDs (e.g. guilt, caution, elegance, confusion)."
+          },
+          "target": {
+            "type": "string",
+            "default": "",
+            "description": "Optional target claim, goal, or artifact description."
+          },
+          "operationalization": {
+            "type": "string",
+            "default": "",
+            "description": "Optional operational success criteria (numeric thresholds auto-flip into falsifiers)."
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 1,
+            "description": "Probe tree depth (1=5 probes, 2=11 probes, 3=15 probes)."
+          }
+        },
+        "required": [
+          "emotion"
         ],
         "additionalProperties": false
       }

@@ -259,7 +259,8 @@ def explore(
     from artificial_emotions.preferences import outcome_for_appraisal
 
     for step_index in range(1, steps + 1):
-        items = CuriosityEngine(config).run()
+        engine = CuriosityEngine(config)
+        items = engine.run()
 
         # Snapshot memory *before* folding this run in, or the step gets judged
         # as already-seen against its own terms and boredom pins high forever.
@@ -285,6 +286,7 @@ def explore(
             seen_question_ids=seen_before,
             term_saturation=saturation_before,
             steps_without_progress=trail.steps_without_progress(),
+            rejected_count=engine.last_rejected_count,
             previous_top_id=previous_top_id,
             previous_max_risk=prev_max_risk,
             previous_hubris=prev_hubris,

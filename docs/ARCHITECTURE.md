@@ -189,7 +189,7 @@ ranked set, a different thing asked of it.
 
 | Stance | Asks | Driven by |
 |--------|------|-----------|
-| `doubt` | Which of these am I most likely to be wrong about? | skepticism, suspicion, hubris, humility, pride, shame |
+| `doubt` | Which of these am I most likely to be wrong about? | skepticism, suspicion, hubris, humility, pride, shame, embarrassment |
 | `safety` | Which could hurt someone, and who reviews it? | anxiety, reluctance, compassion, fear, disgust |
 | `focus` | If I could only pursue one, what exactly would I do first? | absorption, determination, persistence, joy |
 | `close` | What should we stop doing, and what do we write down? | disappointment, resignation, satisfaction, sadness, anger |

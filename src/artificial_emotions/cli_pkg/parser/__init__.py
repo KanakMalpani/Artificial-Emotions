@@ -15,6 +15,7 @@ import argparse
 from artificial_emotions.cli_pkg.parser.alive import add_alive_parsers
 from artificial_emotions.cli_pkg.parser.core import add_core_parsers
 from artificial_emotions.cli_pkg.parser.evaluation import add_evaluation_parsers
+from artificial_emotions.cli_pkg.parser.families import add_families_parsers
 from artificial_emotions.cli_pkg.parser.worksheets import add_worksheet_parsers
 
 __all__ = ["build_parser"]
@@ -30,4 +31,5 @@ def build_parser() -> argparse.ArgumentParser:
     add_worksheet_parsers(sub)
     add_evaluation_parsers(sub)
     add_alive_parsers(sub)
+    add_families_parsers(sub)
     return p

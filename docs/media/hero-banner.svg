@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Artificial Emotions hero banner">
+  <title>Artificial Emotions — Every AI tool races to answer. This one refuses.</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="60%" stop-color="#111622"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <radialGradient id="glow-violet" cx="0.78" cy="0.45" r="0.48">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="0.22" cy="0.85" r="0.45">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-rose" cx="0.92" cy="0.18" r="0.35">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+    <clipPath id="card-clip">
+      <rect x="1" y="1" width="1198" height="338" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip)">
+    <rect width="1200" height="340" fill="url(#bg)"/>
+    <rect width="1200" height="340" fill="url(#grid)"/>
+    <rect width="1200" height="340" fill="url(#glow-violet)"/>
+    <rect width="1200" height="340" fill="url(#glow-emerald)"/>
+    <rect width="1200" height="340" fill="url(#glow-rose)"/>
+    <rect x="0" y="0" width="1200" height="3" fill="url(#accent-line)" opacity="0.85"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="338" rx="16" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Left Editorial Block -->
+  <rect x="64" y="42" width="276" height="26" rx="13" fill="#1f1635" stroke="#6d28d9" stroke-opacity="0.65" stroke-width="1"/>
+  <circle cx="80" cy="55" r="4" fill="#a78bfa"/>
+  <text x="92" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8" fill="#c4b5fd">DISCOVERY &amp; COMPUTATIONAL AFFECT</text>
+
+  <text x="64" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-1" fill="#f0f6fc">ARTIFICIAL EMOTIONS</text>
+
+  <text x="64" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#e6edf3">Every AI tool races to answer. <tspan fill="#34d399">This one refuses.</tspan></text>
+
+  <text x="64" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" fill="#8b949e">Rank what humanity has not yet answered, decompose unknowns into falsifiable probes,</text>
+  <text x="64" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" fill="#8b949e">and steer search through 60 typed affective appraisals — without inventing answers.</text>
+
+  <!-- Bottom Stat Pills -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">
+    <rect x="64" y="256" width="122" height="34" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <circle cx="81" cy="273" r="4" fill="#a78bfa"/>
+    <text x="93" y="277">60 Emotions</text>
+
+    <rect x="196" y="256" width="114" height="34" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <circle cx="213" cy="273" r="4" fill="#38bdf8"/>
+    <text x="225" y="277">6 Families</text>
+
+    <rect x="320" y="256" width="108" height="34" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <circle cx="337" cy="273" r="4" fill="#34d399"/>
+    <text x="349" y="277">9 Stances</text>
+
+    <rect x="438" y="256" width="126" height="34" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <circle cx="455" cy="273" r="4" fill="#fbbf24"/>
+    <text x="467" y="277">1,405 Tests</text>
+
+    <rect x="574" y="256" width="136" height="34" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <circle cx="591" cy="273" r="4" fill="#fb7185"/>
+    <text x="603" y="277">Offline-First</text>
+  </g>
+
+  <!-- Right 6-Family Orbital Constellation -->
+  <g>
+    <circle cx="985" cy="170" r="134" fill="none" stroke="#30363d" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="985" cy="170" r="102" fill="none" stroke="#6d28d9" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="985" cy="170" r="56" fill="none" stroke="#30363d" stroke-width="1"/>
+
+    <!-- Spokes -->
+    <line x1="985" y1="170" x2="985" y2="68" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.5"/>
+    <line x1="985" y1="170" x2="1073" y2="119" stroke="#fb7185" stroke-opacity="0.45" stroke-width="1.5"/>
+    <line x1="985" y1="170" x2="1073" y2="221" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <line x1="985" y1="170" x2="985" y2="272" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+    <line x1="985" y1="170" x2="897" y2="221" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
+    <line x1="985" y1="170" x2="897" y2="119" stroke="#c084fc" stroke-opacity="0.45" stroke-width="1.5"/>
+
+    <!-- Core Aperture -->
+    <circle cx="985" cy="170" r="34" fill="#161b22" stroke="url(#accent-line)" stroke-width="2"/>
+    <circle cx="985" cy="170" r="24" fill="#1f1635" stroke="#a78bfa" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="985" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#f0f6fc">AE</text>
+
+    <!-- Orbital Nodes & Labels -->
+    <!-- Epistemic (top) -->
+    <circle cx="985" cy="68" r="10" fill="#161b22" stroke="#a78bfa" stroke-width="2"/>
+    <circle cx="985" cy="68" r="4" fill="#a78bfa"/>
+    <text x="985" y="48" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#c4b5fd">Epistemic · 22</text>
+
+    <!-- Basic (top-right) -->
+    <circle cx="1073" cy="119" r="10" fill="#161b22" stroke="#fb7185" stroke-width="2"/>
+    <circle cx="1073" cy="119" r="4" fill="#fb7185"/>
+    <text x="1091" y="123" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#fda4af">Basic · 9</text>
+
+    <!-- Social (bottom-right) -->
+    <circle cx="1073" cy="221" r="10" fill="#161b22" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="1073" cy="221" r="4" fill="#38bdf8"/>
+    <text x="1091" y="225" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7dd3fc">Social · 9</text>
+
+    <!-- Achievement (bottom) -->
+    <circle cx="985" cy="272" r="10" fill="#161b22" stroke="#34d399" stroke-width="2"/>
+    <circle cx="985" cy="272" r="4" fill="#34d399"/>
+    <text x="985" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#6ee7b7">Achievement · 8</text>
+
+    <!-- Volitional (bottom-left) -->
+    <circle cx="897" cy="221" r="10" fill="#161b22" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="897" cy="221" r="4" fill="#fbbf24"/>
+    <text x="879" y="225" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#fde68a">Volitional · 7</text>
+
+    <!-- Aesthetic (top-left) -->
+    <circle cx="897" cy="119" r="10" fill="#161b22" stroke="#c084fc" stroke-width="2"/>
+    <circle cx="897" cy="119" r="4" fill="#c084fc"/>
+    <text x="879" y="123" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#e9d5ff">Aesthetic · 5</text>
+  </g>
+</svg>

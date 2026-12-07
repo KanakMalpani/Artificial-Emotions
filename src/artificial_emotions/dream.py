@@ -25,6 +25,7 @@ from artificial_emotions.imagine import (
 )
 from artificial_emotions.memory import PersistentMemory, SessionRecord, scars_plain
 from artificial_emotions.scars import MIN_ACTIVE_STRENGTH, decayed_strength
+from artificial_emotions.timeutil import parse_iso
 from artificial_emotions.trajectory import question_terms
 
 __all__ = [
@@ -260,12 +261,19 @@ def _scars_that_no_longer_match(mem: PersistentMemory) -> list[dict[str, Any]]:
     }
     # Domains with recent non-dead-stop sessions that picked something.
     successful_domains: set[str] = set()
+    latest_success_ts: dict[str, Any] = {}
     for session in mem.sessions:
         stopped = (session.stopped_because or "").lower()
         deadish = any(tok in stopped for tok in ("dead end", "dead_end", "frustration", "exhaust"))
         if session.best_question_id and not deadish and session.steps_taken > 0:
             if session.domain:
-                successful_domains.add(session.domain.lower())
+                d_low = session.domain.lower()
+                successful_domains.add(d_low)
+                s_ts = parse_iso(session.started_at)
+                if s_ts is not None and (
+                    latest_success_ts.get(d_low) is None or s_ts > latest_success_ts[d_low]
+                ):
+                    latest_success_ts[d_low] = s_ts
 
     findings: list[dict[str, Any]] = []
     for entry in mem.scars:
@@ -279,10 +287,13 @@ def _scars_that_no_longer_match(mem: PersistentMemory) -> list[dict[str, Any]]:
             float(entry.get("strength") or 0.0),
             entry.get("updated_at"),
         )
+        scar_ts = parse_iso(entry.get("updated_at"))
+        sess_ts = latest_success_ts.get(t_low)
+        later_session = scar_ts is None or sess_ts is None or sess_ts > scar_ts
         reasons: list[str] = []
         if t_low in affinity_targets:
             reasons.append("matching affinity recorded for the same target")
-        if t_low in successful_domains:
+        if t_low in successful_domains and later_session:
             reasons.append("later sessions in this domain selected a best question")
         if strength < MIN_ACTIVE_STRENGTH and int(entry.get("hits") or 0) >= 2:
             reasons.append(

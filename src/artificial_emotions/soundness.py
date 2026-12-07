@@ -92,7 +92,7 @@ def soundness_pass(
             "Offline ScholarEval/InnoEval-cousin soundness pass — form/gap/feasibility "
             "annotations only. Decoupled dimensions; not a global science judge; "
             "never silent re-rank. Profile-scoped values remain separate. "
-            "See research/INNOEVAL_JUDGES.md."
+            "See docs/PROOFS.md."
         ),
         "docs": "docs/PROOFS.md",
     }

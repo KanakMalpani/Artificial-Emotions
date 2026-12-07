@@ -108,7 +108,7 @@ def avoidance_monologue(patterns: list[AvoidancePattern]) -> str:
         lines.append(
             f"I've now seen {p.question_id} in {p.encounters} sessions "
             f"and picked it up {p.selections} times. "
-            f"Each time something scored marginally higher. "
+            f"Each time something else scored higher. "
             f"{CANNOT_DISTINGUISH_NOTE}"
         )
     return " ".join(lines)

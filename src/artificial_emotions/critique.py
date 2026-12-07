@@ -111,6 +111,6 @@ def critique_brief(
         "changes_ranks": False,
         "honesty": (
             "Form-only critic — does not re-rank, rewrite scores, or strip dual-use risk. "
-            "See research/CRITIC_DEBATE_JUDGES.md."
+            "See docs/LIMITS.md."
         ),
     }

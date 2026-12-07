@@ -39,6 +39,7 @@ from artificial_emotions.verify import verify_gap
 class CuriosityEngine:
     def __init__(self, config: CuriosityConfig | None = None):
         self.config = config or CuriosityConfig()
+        self.last_rejected_count: int = 0
         self._client = None
         if self.config.use_literature:
             self._client = build_literature_client(
@@ -193,6 +194,7 @@ class CuriosityEngine:
                 rejected_for_log.append(item)
 
         scored.sort(key=lambda r: r.curiosity_score, reverse=True)
+        self.last_rejected_count = len(rejected_for_log)
         backend = self.config.diversity_backend  # type: ignore[assignment]
         result = diversify(
             scored,

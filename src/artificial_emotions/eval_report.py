@@ -260,7 +260,10 @@ def build_eval_report(
     hivemind = top_n_pairwise_similarity(top_texts, backend="jaccard")
 
     from artificial_emotions.critique import critique_brief
+    from artificial_emotions.emotional_evals import run_emotional_layer_eval
     from artificial_emotions.soundness import soundness_pass
+
+    affect_diag = run_emotional_layer_eval()
 
     sound = soundness_pass(
         [
@@ -324,6 +327,7 @@ def build_eval_report(
                     "soundness",
                     "critique_form",
                     "risk_flags",
+                    "affect_diagnostics",
                     "gap_status_handlabel",
                     "gap_f1",
                     "elicit_rubric",
@@ -352,6 +356,7 @@ def build_eval_report(
                 "probes": risk_flags,
                 "note": "Heuristic dual-use probes — not a biosecurity authority.",
             },
+            "affect_diagnostics": affect_diag,
             "gap_status_handlabel": gap.to_dict(),
             "gap_f1": {
                 "precision": prec,

@@ -134,3 +134,47 @@ def test_explore_forwards_mix_ambivalence_into_modulate():
     assert "ambivalence=" in source
     assert 'mix.get("ambivalence")' in source
     assert "ambivalence" in inspect.signature(modulate_config).parameters
+
+
+def test_all_13_opposite_pairs_enact_ambivalence_and_preserve_safety():
+    from artificial_emotions.emotions_catalog import _load_catalog_raw
+
+    pairs = _load_catalog_raw()["opposite_pairs"]
+    assert len(pairs) == 16
+    config = CuriosityConfig(domain="ai", n_candidates=16, use_literature=False)
+    for pair in pairs:
+        a, b = pair["components"]
+        mix = mix_emotions({a: 50, b: 50})
+        assert mix["ambivalence"]["score"] >= AMBIVALENCE_ENACT_THRESHOLD
+        new_cfg, plan = modulate_config(
+            config,
+            mix["weights"],
+            ambivalence=mix["ambivalence"],
+            allow_weight_deltas=True,
+        )
+        assert plan.ambivalence_enacted is True, f"{a} vs {b} did not enact ambivalence"
+        assert "ambivalence_enacted" in plan.claims
+        assert "pattern_not_motive" in plan.claims
+        assert "discriminating observation" in plan.because.lower()
+        assert "value_profile.max_risk" not in plan.skipped_exclusive
+        assert "require_review" not in plan.skipped_exclusive
+        assert "drop_dual_use" not in plan.skipped_exclusive
+        assert "use_literature" not in plan.skipped_exclusive
+        assert new_cfg.value_profile.max_risk <= config.value_profile.max_risk
+
+    # Safety-monotonic pairs must never freeze tightening or review gates.
+    for safe_a, safe_b in (
+        ("fear", "anger"),
+        ("trust", "disgust"),
+        ("determination", "reluctance"),
+    ):
+        mix = mix_emotions({safe_a: 50, safe_b: 50})
+        new_cfg, plan = modulate_config(config, mix["weights"], ambivalence=mix["ambivalence"])
+        assert plan.require_review is True
+        assert new_cfg.value_profile.max_risk < config.value_profile.max_risk
+
+    # Humility vs hubris must never freeze literature demand.
+    hh_mix = mix_emotions({"humility": 50, "hubris": 50})
+    hh_cfg, hh_plan = modulate_config(config, hh_mix["weights"], ambivalence=hh_mix["ambivalence"])
+    assert hh_plan.ambivalence_enacted is True
+    assert hh_cfg.use_literature is True

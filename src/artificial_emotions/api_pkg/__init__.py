@@ -19,6 +19,7 @@ from artificial_emotions.api_pkg.routers import (
     curiosity,
     emotions,
     evaluation,
+    families,
     meta,
     preferences,
     profiles,
@@ -57,7 +58,7 @@ def create_app() -> FastAPI:
 
     register_error_handlers(application)
 
-    for module in (meta, profiles, curiosity, alive, preferences, evaluation, emotions):
+    for module in (meta, profiles, curiosity, alive, preferences, evaluation, emotions, families):
         application.include_router(module.router)
 
     return application

@@ -126,11 +126,85 @@ MIX_EMOTIONS_SCHEMA: dict[str, Any] = {
     "additionalProperties": False,
 }
 
+LIST_EMOTION_FAMILIES_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": False,
+}
+
+ASSESS_EMOTIONAL_LAYER_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "families": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Optional subset of emotion families to run (default: all 6).",
+        },
+        "text": {"type": "string", "description": "Optional claim/artifact/plan text."},
+        "goal_description": {"type": "string", "description": "Optional active goal description."},
+        "risk": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Optional risk sample.",
+        },
+        "stated_confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Optional stated confidence in [0, 1].",
+        },
+        "deadline_steps": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Optional explicit deadline steps remaining.",
+        },
+        "decay_rate_past_deadline": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional value decay rate past deadline.",
+        },
+    },
+    "additionalProperties": False,
+}
+
+DEEPEN_EMOTION_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "emotion": {
+            "type": "string",
+            "description": "Any of the 60 catalog emotion IDs (e.g. guilt, caution, elegance, confusion).",
+        },
+        "target": {
+            "type": "string",
+            "default": "",
+            "description": "Optional target claim, goal, or artifact description.",
+        },
+        "operationalization": {
+            "type": "string",
+            "default": "",
+            "description": "Optional operational success criteria (numeric thresholds auto-flip into falsifiers).",
+        },
+        "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 1,
+            "description": "Probe tree depth (1=5 probes, 2=11 probes, 3=15 probes).",
+        },
+    },
+    "required": ["emotion"],
+    "additionalProperties": False,
+}
+
 __all__ = [
     "ANNOTATE_EPISTEMIC_SCHEMA",
+    "ASSESS_EMOTIONAL_LAYER_SCHEMA",
+    "DEEPEN_EMOTION_SCHEMA",
     "ELICIT_HELPERS_SCHEMA",
     "EMOTION_CATALOG_SCHEMA",
     "EMOTION_PACK_SCHEMA",
+    "LIST_EMOTION_FAMILIES_SCHEMA",
     "LIST_EPISTEMIC_CUES_SCHEMA",
     "MIX_EMOTIONS_SCHEMA",
 ]

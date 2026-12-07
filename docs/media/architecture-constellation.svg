@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Six-Family Emotional Layer Architecture">
+  <title>Six-Family Affective Architecture and 4-Stage Deterministic Pipeline</title>
+  <defs>
+    <linearGradient id="arch-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111622"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6e7681"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="398" rx="16" fill="url(#arch-bg)" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="40" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.9" fill="#8b949e">6-FAMILY AFFECTIVE ENGINE &amp; 4-STAGE DETERMINISTIC PIPELINE</text>
+  <text x="1160" y="38" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#a78bfa">computational_affect · zero silent weights · assertion_free</text>
+
+  <!-- Row 1: 6 Family Engine Cards (width=174, gap=15 -> 40..1159) -->
+  <!-- 1. Epistemic -->
+  <g>
+    <rect x="40" y="60" width="174" height="128" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <rect x="40" y="60" width="174" height="4" rx="2" fill="#a78bfa"/>
+    <text x="54" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f0f6fc">Epistemic</text>
+    <rect x="172" y="71" width="28" height="20" rx="6" fill="#2e1065"/>
+    <text x="186" y="85" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#c4b5fd">22</text>
+    <text x="54" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Gap &amp; contradiction density</text>
+    <text x="54" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Credal epistemic UQ</text>
+    <text x="54" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#a78bfa">curiosity · doubt · awe</text>
+  </g>
+
+  <!-- 2. Basic -->
+  <g>
+    <rect x="229" y="60" width="174" height="128" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <rect x="229" y="60" width="174" height="4" rx="2" fill="#fb7185"/>
+    <text x="243" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f0f6fc">Basic</text>
+    <rect x="365" y="71" width="24" height="20" rx="6" fill="#4c0519"/>
+    <text x="377" y="85" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#fda4af">9</text>
+    <text x="243" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">CVaR-90 tail risk &amp; taint</text>
+    <text x="243" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Walley IDM trust gate</text>
+    <text x="243" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#fb7185">fear · disgust · vigilance</text>
+  </g>
+
+  <!-- 3. Social -->
+  <g>
+    <rect x="418" y="60" width="174" height="128" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <rect x="418" y="60" width="174" height="4" rx="2" fill="#38bdf8"/>
+    <text x="432" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f0f6fc">Social</text>
+    <rect x="554" y="71" width="24" height="20" rx="6" fill="#082f49"/>
+    <text x="566" y="85" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#7dd3fc">9</text>
+    <text x="432" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">W3C PROV-O lineage graph</text>
+    <text x="432" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Sybil &amp; self-loop guards</text>
+    <text x="432" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#38bdf8">respect · envy · gratitude</text>
+  </g>
+
+  <!-- 4. Achievement -->
+  <g>
+    <rect x="607" y="60" width="174" height="128" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <rect x="607" y="60" width="174" height="4" rx="2" fill="#34d399"/>
+    <text x="621" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f0f6fc">Achievement</text>
+    <rect x="743" y="71" width="24" height="20" rx="6" fill="#064e3b"/>
+    <text x="755" y="85" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#6ee7b7">8</text>
+    <text x="621" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Verified checks vs failure</text>
+    <text x="621" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Goal attainment &amp; fatigue</text>
+    <text x="621" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#34d399">triumph · pride · relief</text>
+  </g>
+
+  <!-- 5. Volitional -->
+  <g>
+    <rect x="796" y="60" width="174" height="128" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <rect x="796" y="60" width="174" height="4" rx="2" fill="#fbbf24"/>
+    <text x="810" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f0f6fc">Volitional</text>
+    <rect x="932" y="71" width="24" height="20" rx="6" fill="#451a03"/>
+    <text x="944" y="85" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#fde68a">7</text>
+    <text x="810" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Reversibility &amp; friction</text>
+    <text x="810" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Deadline &amp; opportunity cost</text>
+    <text x="810" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#fbbf24">grit · caution · urgency</text>
+  </g>
+
+  <!-- 6. Aesthetic -->
+  <g>
+    <rect x="985" y="60" width="174" height="128" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <rect x="985" y="60" width="174" height="4" rx="2" fill="#c084fc"/>
+    <text x="999" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f0f6fc">Aesthetic</text>
+    <rect x="1121" y="71" width="24" height="20" rx="6" fill="#3b0764"/>
+    <text x="1133" y="85" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#e9d5ff">5</text>
+    <text x="999" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">MDL compression ratio</text>
+    <text x="999" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Cross-domain symmetry</text>
+    <text x="999" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#c084fc">elegance · unity · discord</text>
+  </g>
+
+  <!-- Bus Connectors from 6 families down into Stage 01 -->
+  <g stroke="#30363d" stroke-width="1.5" fill="none">
+    <line x1="127" y1="188" x2="127" y2="212"/>
+    <line x1="316" y1="188" x2="316" y2="212"/>
+    <line x1="505" y1="188" x2="505" y2="212"/>
+    <line x1="694" y1="188" x2="694" y2="212"/>
+    <line x1="883" y1="188" x2="883" y2="212"/>
+    <line x1="1072" y1="188" x2="1072" y2="212"/>
+    <line x1="127" y1="212" x2="1072" y2="212"/>
+    <line x1="165" y1="212" x2="165" y2="234" marker-end="url(#arrow)" stroke="#a78bfa"/>
+  </g>
+
+  <!-- Row 2: 4-Stage Deterministic Pipeline (width=250, gap=40 -> 40..1160) -->
+  <!-- Stage 1 -->
+  <g>
+    <rect x="40" y="238" width="250" height="114" rx="10" fill="#161b22" stroke="#6d28d9" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="56" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#a78bfa">STAGE 01 · GROUNDED APPRAISAL</text>
+    <text x="56" y="285" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f0f6fc">Typed Frames &amp; Credal UQ</text>
+    <text x="56" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Empty inputs stay silent; [low, high]</text>
+    <text x="56" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">bands shrink conservatively at small N.</text>
+  </g>
+  <line x1="292" y1="295" x2="324" y2="295" stroke="#6e7681" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <g>
+    <rect x="330" y="238" width="250" height="114" rx="10" fill="#161b22" stroke="#0284c7" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="346" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#38bdf8">STAGE 02 · MULTI-TURN DYNAMICS</text>
+    <text x="346" y="285" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f0f6fc">Hysteresis &amp; Stall Guards</text>
+    <text x="346" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Schmitt latch (0.35 / 0.20), novelty</text>
+    <text x="346" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">habituation, zero-lag safety fast-attack.</text>
+  </g>
+  <line x1="582" y1="295" x2="614" y2="295" stroke="#6e7681" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <g>
+    <rect x="620" y="238" width="250" height="114" rx="10" fill="#161b22" stroke="#059669" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="636" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#34d399">STAGE 03 · CONFLICT ALGEBRA</text>
+    <text x="636" y="285" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f0f6fc">Preference Defeat &amp; Synergies</text>
+    <text x="636" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Tier-1 safety defeats scalar excitement;</text>
+    <text x="636" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">16 grounded synergies, 13 ambivalence axes.</text>
+  </g>
+  <line x1="872" y1="295" x2="904" y2="295" stroke="#6e7681" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4 -->
+  <g>
+    <rect x="910" y="238" width="250" height="114" rx="10" fill="#161b22" stroke="#e11d48" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="926" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#fb7185">STAGE 04 · SAFETY &amp; AUDIT</text>
+    <text x="926" y="285" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f0f6fc">Hardening &amp; Host Directives</text>
+    <text x="926" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Zero-width obfuscation &amp; sycophancy audit;</text>
+    <text x="926" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">delimiter-escaped output, read-only memory.</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="381" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b949e">60 Catalog Emotions  ·  60 Unique Per-Emotion Deepeners (depth 1–3, 600 probes)  ·  9 Non-Reranking Stances  ·  Not Phenomenal · Not Calibrated</text>
+</svg>

@@ -124,6 +124,8 @@ OBSERVATION_ONLY: frozenset[str] = frozenset(
         "trust",
         "awe",
         "sublimity",
+        "serenity",
+        "harmony",
     }
 )
 

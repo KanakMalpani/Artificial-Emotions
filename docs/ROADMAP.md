@@ -106,9 +106,9 @@ ValueProfile + Domain/Topic
  CuriosityEngine (pipeline.py)
    generate → verify → score/gate → diversify → brief
         │
-   ┌────┼────────────┬──────────────┐
-   ▼    ▼            ▼              ▼
-  CLI  HTTP/API    MCP/tools      Web UI
+   ┌────┼────────────┐
+   ▼    ▼            ▼
+  CLI  HTTP/API    MCP/tools
        provoke      agent_tools
 ```
 

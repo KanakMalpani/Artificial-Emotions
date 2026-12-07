@@ -69,9 +69,12 @@ def decay_factor(
     half_life_hours: float = SCAR_HALF_LIFE_HOURS,
 ) -> float:
     """Exponential decay factor toward zero (1.0 = fresh, →0 over half-lives)."""
+    if updated_at is None or not str(updated_at).strip():
+        return 1.0
     stamped = parse_iso(updated_at)
     if stamped is None:
-        return 1.0
+        # Malformed non-empty timestamps fail closed rather than creating immortal scars.
+        return 0.0
     at = now or utc_now()
     if at.tzinfo is None:
         at = at.replace(tzinfo=UTC)

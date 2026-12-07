@@ -109,6 +109,33 @@ def derive_epistemic_cues(
     if neglectedness >= nh:
         tags.append(TAG_BOREDOM_GUARD)
 
+    flags = {str(f) for f in (getattr(item, "flags", None) or ())}
+    confidence = float(getattr(item, "confidence", 0.0) or 0.0)
+    curiosity_score = float(getattr(item, "curiosity_score", 0.0) or 0.0)
+    tractability = float(getattr(item.scores, "tractability", 0.0) or 0.0)
+    question_text = str(getattr(item.question, "question", "") or "")
+    ops_text = str(getattr(item.question, "operationalization", "") or "")
+
+    thin_flags = {"no_literature", "heuristic_scoring", "llm_gap_ungrounded"}
+    if confidence >= 0.55 and (flags & thin_flags):
+        tags.append(TAG_OVERCLAIM_RISK)
+
+    if unanswered_like and curiosity_score >= 0.65 and answerability >= 0.6 and surprise >= sh:
+        tags.append(TAG_INSIGHT_CANDIDATE)
+
+    broad_terms = ("comprehensive", "all aspects", "general theory")
+    lowered_q = question_text.lower()
+    if (
+        question_text.count("?") >= 2
+        or ops_text.count(";") >= 2
+        or any(term in lowered_q for term in broad_terms)
+        or (unanswered_like and answerability < al and len(ops_text.strip()) < 20)
+    ):
+        tags.append(TAG_SCOPE_CREEP_RISK)
+
+    if status == GapStatus.LIKELY_ANSWERED or tractability < 0.3 or "dead_end" in flags:
+        tags.append(TAG_DEAD_END_RISK)
+
     # Dedupe preserving order.
     seen: set[str] = set()
     ordered: list[str] = []

@@ -12,15 +12,18 @@ import sys
 from collections.abc import Callable
 
 from artificial_emotions.cli_pkg.commands import (
+    _assess,
     _compare_profiles,
     _critique_brief,
     _decompose,
+    _deepen,
     _discover,
     _dream,
     _emotions,
     _eval,
     _explore,
     _export,
+    _families,
     _imagine,
     _loop,
     _memory,
@@ -61,6 +64,9 @@ _DISPATCH: dict[str, Handler] = {
     "validate": _validate,
     "emotions": _emotions,
     "epistemic": _emotions,
+    "families": _families,
+    "assess": _assess,
+    "deepen": _deepen,
     "memory": _memory,
     "dream": _dream,
 }
