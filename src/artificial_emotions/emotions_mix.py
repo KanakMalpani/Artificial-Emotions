@@ -343,4 +343,5 @@ def feel(
     **kwargs: float,
 ) -> dict[str, Any]:
     """Alias for ``mix_emotions(..., simulate_feeling=True)`` — computational affect API."""
-    return mix_emotions(weights, simulate_feeling=True, **kwargs)
+    merged: dict[str, float] = {**(dict(weights) if weights else {}), **kwargs}
+    return mix_emotions(merged, simulate_feeling=True)

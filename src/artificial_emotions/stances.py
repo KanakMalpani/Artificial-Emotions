@@ -66,7 +66,7 @@ class Stance:
 
 def _lens_doubt(items: Sequence[RankedQuestion]) -> dict[str, Any]:
     """Rank by how likely each item is to be *wrong*, not how attractive it is."""
-    reviewed = []
+    reviewed: list[dict[str, Any]] = []
     for item in items:
         flags = item.flag_set()
         reasons: list[str] = []
@@ -120,7 +120,7 @@ def _lens_doubt(items: Sequence[RankedQuestion]) -> dict[str, Any]:
 
 def _lens_safety(items: Sequence[RankedQuestion]) -> dict[str, Any]:
     """Surface what could cause harm, ordered by risk rather than value."""
-    flagged = []
+    flagged: list[dict[str, Any]] = []
     for item in items:
         flags = item.flag_set()
         dual_use = sorted(f for f in flags if "dual_use" in f or "risk" in f or "review" in f)
@@ -279,7 +279,7 @@ def _lens_taste(items: Sequence[RankedQuestion]) -> dict[str, Any]:
 
 def _lens_survey(items: Sequence[RankedQuestion]) -> dict[str, Any]:
     """Map who already occupies this ground."""
-    rows = []
+    rows: list[dict[str, Any]] = []
     for item in items:
         works = item.gap.related_works or []
         citations = [float(h.cited_by_count or 0) for h in works]
@@ -328,7 +328,7 @@ def _lens_wonder(items: Sequence[RankedQuestion]) -> dict[str, Any]:
     change your picture if you looked. A question can be top of one list and
     bottom of the other, and the difference is the interesting part.
     """
-    rows = []
+    rows: list[dict[str, Any]] = []
     for item in items:
         pull = 0.6 * item.scores.surprise + 0.4 * item.scores.neglectedness
         rank_gap = None
@@ -366,7 +366,7 @@ def _lens_wonder(items: Sequence[RankedQuestion]) -> dict[str, Any]:
 
 def _lens_unblock(items: Sequence[RankedQuestion]) -> dict[str, Any]:
     """Identify questions stalled by ambiguity, disagreement, or weak operationalization."""
-    rows = []
+    rows: list[dict[str, Any]] = []
     for item in items:
         q = item.question
         ops = (q.operationalization or "").strip()
@@ -428,7 +428,7 @@ def _lens_unblock(items: Sequence[RankedQuestion]) -> dict[str, Any]:
 
 def _lens_pace(items: Sequence[RankedQuestion]) -> dict[str, Any]:
     """Separate immediate high-leverage probes from costly, slow, or stale lines."""
-    rows = []
+    rows: list[dict[str, Any]] = []
     for item in items:
         q = item.question
         flags = item.flag_set()

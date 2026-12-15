@@ -419,7 +419,7 @@ def modulate_config(
         if deltas:
             profile = _current_profile(state)
             fields: dict[str, Any] = {}
-            loudest = max(mix_weights, key=mix_weights.get) if mix_weights else "affect"
+            loudest = max(mix_weights, key=lambda k: mix_weights[k]) if mix_weights else "affect"
             for knob, delta in deltas.items():
                 before = float(getattr(profile, knob))
                 after = round(min(2.0, before + delta), 4)

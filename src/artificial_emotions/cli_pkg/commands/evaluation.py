@@ -176,23 +176,26 @@ def _eval(args: argparse.Namespace) -> int:
         run_spotcheck,
     )
 
-    cases = load_fixtures(args.fixtures) if args.fixtures else load_fixtures()
-    report = run_spotcheck(cases)
-    payload = report.to_dict()
-    payload["already_answered_fail_rate"] = already_answered_fail_rate(report)
+    spot_cases = load_fixtures(args.fixtures) if args.fixtures else load_fixtures()
+    spot_report = run_spotcheck(spot_cases)
+    payload = spot_report.to_dict()
+    payload["already_answered_fail_rate"] = already_answered_fail_rate(spot_report)
     if args.json:
         print(json.dumps(payload, indent=2))
     else:
         print("Expert-eval spot-check (offline fixtures)")
-        print(f"  cases={report.n_cases}  match={report.n_match}  match_rate={report.match_rate}")
         print(
-            f"  already_answered_gold={report.n_already_answered_gold}  "
-            f"missed_answered={report.n_missed_answered}"
+            f"  cases={spot_report.n_cases}  match={spot_report.n_match}  "
+            f"match_rate={spot_report.match_rate}"
         )
-        print(f"  methodology: {report.methodology}")
-        for r in report.results:
-            mark = "OK" if r.match else "MISS"
-            print(f"  [{mark}] {r.case_id}: gold={r.gold_status} pred={r.predicted_status}")
+        print(
+            f"  already_answered_gold={spot_report.n_already_answered_gold}  "
+            f"missed_answered={spot_report.n_missed_answered}"
+        )
+        print(f"  methodology: {spot_report.methodology}")
+        for row in spot_report.results:
+            mark = "OK" if row.match else "MISS"
+            print(f"  [{mark}] {row.case_id}: gold={row.gold_status} pred={row.predicted_status}")
     return 0
 
 

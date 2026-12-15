@@ -329,7 +329,7 @@ def appraise_run(
 
     def _emit(emotion: str, why: str, weight: float, evidence: dict[str, Any]) -> None:
         floor = _MIN_SIGNAL
-        if bias_active:
+        if bias_active and mood_bias is not None:
             floor = float(mood_bias.floor_for(_emotion_pad_p(emotion)))
         if weight >= floor:
             if bias_active and abs(floor - _MIN_SIGNAL) > 1e-9:

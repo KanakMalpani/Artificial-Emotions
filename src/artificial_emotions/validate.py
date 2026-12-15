@@ -145,6 +145,8 @@ def split_by_year(
     future: list[dict[str, Any]] = []
     for doc in documents:
         raw = doc.get("year")
+        if raw is None or isinstance(raw, bool):
+            continue
         try:
             year = int(raw)
         except (TypeError, ValueError):

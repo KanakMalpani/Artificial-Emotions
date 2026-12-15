@@ -16,6 +16,8 @@ from artificial_emotions.export_unknowns import (
 )
 from artificial_emotions.models import (
     CuriosityConfig,
+    RankedQuestion,
+    ValueProfile,
     resolve_value_profile,
 )
 from artificial_emotions.pipeline import CuriosityEngine
@@ -35,7 +37,7 @@ def _export(args: argparse.Namespace) -> int:
     return _export_unknowns(args)
 
 
-def _run_pipeline(args: argparse.Namespace) -> tuple[list[object], object]:
+def _run_pipeline(args: argparse.Namespace) -> tuple[list[RankedQuestion], ValueProfile]:
     profile = resolve_value_profile(profile_name=args.profile)
     config = CuriosityConfig(
         domain=args.domain,

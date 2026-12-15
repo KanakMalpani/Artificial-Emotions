@@ -308,18 +308,18 @@ def suggest_next_pair(
     best: tuple[float, dict[str, Any]] | None = None
     for i in range(len(rows)):
         for j in range(i + 1, len(rows)):
-            a, b = rows[i], rows[j]
-            key = tuple(sorted([a["question_id"], b["question_id"]]))
-            n_comp = compared.get(key, 0)
+            row_a, row_b = rows[i], rows[j]
+            qa, qb = sorted([str(row_a["question_id"]), str(row_b["question_id"])])
+            n_comp = compared.get((qa, qb), 0)
             # Prefer uncompared; then adjacent ranks; then close scores
-            rank_gap = abs(int(a["rank"]) - int(b["rank"]))
-            sa, sb = a.get("curiosity_score"), b.get("curiosity_score")
+            rank_gap = abs(int(row_a["rank"]) - int(row_b["rank"]))
+            sa, sb = row_a.get("curiosity_score"), row_b.get("curiosity_score")
             score_gap = abs(float(sa) - float(sb)) if sa is not None and sb is not None else 0.5
             # Lower is better for selection score
             sel = (n_comp * 10.0) + (rank_gap * 0.5) + score_gap
             pair = {
-                "a": a,
-                "b": b,
+                "a": row_a,
+                "b": row_b,
                 "prior_comparisons": n_comp,
                 "selection_score": round(sel, 4),
             }

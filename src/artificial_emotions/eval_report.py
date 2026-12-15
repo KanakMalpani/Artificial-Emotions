@@ -112,7 +112,8 @@ def _coverage(events: Iterable[Any], outcomes: dict[str, Any]) -> dict[str, Any]
         elif qid and _has_score_axes(ev):
             qids_with_score.add(qid)
 
-    by_result = outcomes.get("by_result") if isinstance(outcomes.get("by_result"), dict) else {}
+    raw_by_result = outcomes.get("by_result")
+    by_result = raw_by_result if isinstance(raw_by_result, dict) else {}
     n_repeat = sum(1 for n in outcome_n_by_qid.values() if n >= 2)
     return {
         "n_unique_question_ids": len(qids),
@@ -279,7 +280,7 @@ def build_eval_report(
         ]
     )
 
-    critique_rows = []
+    critique_rows: list[dict[str, Any]] = []
     for i, u in enumerate(unknowns[:6]):
         c = critique_brief(
             question=u.get("question") or "",
@@ -320,69 +321,71 @@ def build_eval_report(
     )
 
     # ErrEval-style diagnose-then-score: diagnostics sections first (insertion order).
-    payload = {
-        "sections": {
-            "diagnostics_first": {
-                "order": [
-                    "soundness",
-                    "critique_form",
-                    "risk_flags",
-                    "affect_diagnostics",
-                    "gap_status_handlabel",
-                    "gap_f1",
-                    "elicit_rubric",
-                    "hivemind_similarity",
-                    "rank_spearman",
-                ],
-                "note": (
-                    "ErrEval cousin: show form/soundness/risk diagnostics before "
-                    "mean quality / elicit scores — reduces overestimation of "
-                    "low-quality unknowns. Not exam-QG ErrEval compliance."
-                ),
-            },
-            "soundness": {
-                "pass_rate": sound.get("pass_rate"),
-                "fail_rate": sound.get("fail_rate"),
-                "n": sound.get("n"),
-                "honesty": sound.get("honesty"),
-            },
-            "critique_form": {
-                "n": len(critique_rows),
-                "with_issues": sum(1 for r in critique_rows if (r.get("n_issues") or 0) > 0),
-                "rows": critique_rows,
-                "note": "Form-only critique — does not re-rank.",
-            },
-            "risk_flags": {
-                "probes": risk_flags,
-                "note": "Heuristic dual-use probes — not a biosecurity authority.",
-            },
-            "affect_diagnostics": affect_diag,
-            "gap_status_handlabel": gap.to_dict(),
-            "gap_f1": {
-                "precision": prec,
-                "recall": rec,
-                "f1": f1,
-                "tp": tp,
-                "fp": fp,
-                "fn": fn,
-                "already_answered_fail_rate": miss,
-                "note": "Answered-class F1 on spot-check fixtures — not overall accuracy.",
-            },
-            "elicit_rubric": {
-                "condition_means": elicit_section.get("condition_means"),
-                "deltas": elicit_section.get("deltas"),
-                "n_responses_scored": elicit_section.get("n_responses_scored"),
-                "honesty": elicit_section.get("honesty"),
-            },
-            "hivemind_similarity": hivemind,
-            "rank_spearman": {
-                "value": None,
-                "note": (
-                    "Requires held-out human/pref ranks under a fixed ValueProfile — "
-                    "not computed in default offline report."
-                ),
-            },
+    diag_order: list[str] = [
+        "soundness",
+        "critique_form",
+        "risk_flags",
+        "affect_diagnostics",
+        "gap_status_handlabel",
+        "gap_f1",
+        "elicit_rubric",
+        "hivemind_similarity",
+        "rank_spearman",
+    ]
+    sections: dict[str, Any] = {
+        "diagnostics_first": {
+            "order": diag_order,
+            "note": (
+                "ErrEval cousin: show form/soundness/risk diagnostics before "
+                "mean quality / elicit scores — reduces overestimation of "
+                "low-quality unknowns. Not exam-QG ErrEval compliance."
+            ),
         },
+        "soundness": {
+            "pass_rate": sound.get("pass_rate"),
+            "fail_rate": sound.get("fail_rate"),
+            "n": sound.get("n"),
+            "honesty": sound.get("honesty"),
+        },
+        "critique_form": {
+            "n": len(critique_rows),
+            "with_issues": sum(1 for r in critique_rows if int(r.get("n_issues") or 0) > 0),
+            "rows": critique_rows,
+            "note": "Form-only critique — does not re-rank.",
+        },
+        "risk_flags": {
+            "probes": risk_flags,
+            "note": "Heuristic dual-use probes — not a biosecurity authority.",
+        },
+        "affect_diagnostics": affect_diag,
+        "gap_status_handlabel": gap.to_dict(),
+        "gap_f1": {
+            "precision": prec,
+            "recall": rec,
+            "f1": f1,
+            "tp": tp,
+            "fp": fp,
+            "fn": fn,
+            "already_answered_fail_rate": miss,
+            "note": "Answered-class F1 on spot-check fixtures — not overall accuracy.",
+        },
+        "elicit_rubric": {
+            "condition_means": elicit_section.get("condition_means"),
+            "deltas": elicit_section.get("deltas"),
+            "n_responses_scored": elicit_section.get("n_responses_scored"),
+            "honesty": elicit_section.get("honesty"),
+        },
+        "hivemind_similarity": hivemind,
+        "rank_spearman": {
+            "value": None,
+            "note": (
+                "Requires held-out human/pref ranks under a fixed ValueProfile — "
+                "not computed in default offline report."
+            ),
+        },
+    }
+    payload: dict[str, Any] = {
+        "sections": sections,
         "spotcheck": {
             "n_cases": spot.n_cases,
             "match_rate": spot.match_rate,
@@ -396,8 +399,7 @@ def build_eval_report(
     }
     if preference_path:
         cal = build_calibration_report(preference_path)
-        payload["sections"]["calibration"] = cal
-        order = payload["sections"]["diagnostics_first"]["order"]
-        if "calibration" not in order:
-            order.append("calibration")
+        sections["calibration"] = cal
+        if "calibration" not in diag_order:
+            diag_order.append("calibration")
     return payload

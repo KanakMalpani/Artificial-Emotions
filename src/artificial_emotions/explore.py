@@ -495,7 +495,8 @@ def explore(
         result["dropped_dual_use_ids"] = list(dropped_dual_use_ids)
 
     if any("ambivalence_enacted" in (step.claims or []) for step in trail.steps):
-        claims = list(result.get("claims_not") or [])
+        raw_claims_a = result.get("claims_not")
+        claims = list(raw_claims_a) if isinstance(raw_claims_a, list) else []
         token = "a motive for holding opposing catalog entries"
         if token not in claims:
             claims.append(token)
@@ -530,7 +531,8 @@ def explore(
     # A5: disclose temperament whenever it was active (even if only appraisal scaled).
     if active_temperament is not None:
         result["temperament"] = disclosure_payload(active_temperament, temperament_applications)
-        claims = list(result.get("claims_not") or [])
+        raw_claims_t = result.get("claims_not")
+        claims = list(raw_claims_t) if isinstance(raw_claims_t, list) else []
         for token in (
             "biological emotion or a felt personality",
             "a loosened safety or risk gate from temperament",
@@ -555,18 +557,21 @@ def explore(
             hubris=prev_hubris,
             top_id=str(last_top or ""),
         )
-        mem = persist_explore_if_enabled(
+        saved_mem = persist_explore_if_enabled(
             result, enabled=True, path=memory_path, previous_step=closing_prev
         )
-        if mem is not None:
-            patterns = detect_avoidance(mem.encounters, mem.selections)
+        if saved_mem is not None:
+            patterns = detect_avoidance(saved_mem.encounters, saved_mem.selections)
             if patterns:
+                cur_feeling = result.get("final_feeling")
+                feeling_dict = cur_feeling if isinstance(cur_feeling, dict) else None
                 result["final_feeling"] = apply_avoidance_to_feeling(
-                    result.get("final_feeling"),
+                    feeling_dict,
                     patterns,
                 )
                 result["avoiding"] = [p.to_dict() for p in patterns]
-                claims = list(result.get("claims_not") or [])
+                raw_claims_v = result.get("claims_not")
+                claims = list(raw_claims_v) if isinstance(raw_claims_v, list) else []
                 for token in (
                     "a motive for non-selection",
                     "that non-selection is avoidance rather than judgment",

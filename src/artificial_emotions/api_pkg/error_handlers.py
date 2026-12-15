@@ -6,6 +6,7 @@ Codes are public contract (see ``artificial_emotions.errors``).
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
@@ -24,7 +25,7 @@ from artificial_emotions.errors import (
 __all__ = ["register_error_handlers"]
 
 
-def _jsonable_validation_errors(errors: list[Any]) -> list[Any]:
+def _jsonable_validation_errors(errors: Sequence[Any]) -> list[Any]:
     """Pydantic v2 may put Exception instances in ``ctx.error`` — those are not JSON."""
     out: list[Any] = []
     for err in errors:

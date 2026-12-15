@@ -39,7 +39,7 @@ def _voi_worksheet(args: argparse.Namespace) -> int:
         print(json.dumps(payload, indent=2))
         return 0
     print("VOI worksheet (template fill — not EVSI)")
-    print(f"  decision_problem={payload.get('decision_problem')[:120]}")
+    print(f"  decision_problem={str(payload.get('decision_problem') or '')[:120]}")
     print(f"  link={payload.get('link_to_ranked_question')}")
     print(f"  honesty={payload.get('honesty')}  evsi={payload.get('evsi')}")
     print(f"\n{payload.get('honesty_note') or payload.get('honesty')}")

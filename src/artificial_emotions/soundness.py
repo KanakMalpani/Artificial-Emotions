@@ -5,6 +5,7 @@ Display/eval only — never silent re-rank. research/INNOEVAL_JUDGES.md
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 from artificial_emotions.brief import feasibility_note
@@ -13,8 +14,10 @@ from artificial_emotions.hivemind import top_n_pairwise_similarity
 from artificial_emotions.models import RankedQuestion
 
 
-def soundness_pass_item(item: RankedQuestion | dict[str, Any]) -> dict[str, Any]:
+def soundness_pass_item(item: RankedQuestion | Mapping[str, Any]) -> dict[str, Any]:
     """Form + gap-honesty + feasibility note for one unknown."""
+    qid: Any
+    axes: dict[str, Any]
     if isinstance(item, RankedQuestion):
         q = item.question.question
         ops = item.question.operationalization
@@ -35,7 +38,8 @@ def soundness_pass_item(item: RankedQuestion | dict[str, Any]) -> dict[str, Any]
         why = str(item.get("why_it_matters") or "")
         qid = item.get("question_id") or item.get("id")
         gap = str(item.get("gap_status") or "")
-        axes = item.get("axes") if isinstance(item.get("axes"), dict) else {}
+        raw_axes = item.get("axes")
+        axes = dict(raw_axes) if isinstance(raw_axes, Mapping) else {}
         feas = str(item.get("feasibility_note") or "")
 
     critique = critique_brief(question=q, operationalization=ops, brief=brief, why_it_matters=why)
@@ -70,7 +74,7 @@ def soundness_pass_item(item: RankedQuestion | dict[str, Any]) -> dict[str, Any]
 
 
 def soundness_pass(
-    candidates: list[RankedQuestion | dict[str, Any]],
+    candidates: Sequence[RankedQuestion | Mapping[str, Any]],
 ) -> dict[str, Any]:
     """Multi-perspective form/gap soundness on top-n — not a consensus science judge."""
     rows = [soundness_pass_item(c) for c in candidates]

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+from typing import Literal, cast
 
 from artificial_emotions.brief import feasibility_note, write_brief
 from artificial_emotions.diversity import diversify
@@ -195,12 +196,17 @@ class CuriosityEngine:
 
         scored.sort(key=lambda r: r.curiosity_score, reverse=True)
         self.last_rejected_count = len(rejected_for_log)
-        backend = self.config.diversity_backend  # type: ignore[assignment]
+        backend = self.config.diversity_backend
+        div_backend: Literal["jaccard", "embedding"] = (
+            cast(Literal["jaccard", "embedding"], backend)
+            if backend in ("jaccard", "embedding")
+            else "jaccard"
+        )
         result = diversify(
             scored,
             threshold=self.config.diversity_threshold,
             n_return=self.config.n_return,
-            backend=backend if backend in ("jaccard", "embedding") else "jaccard",
+            backend=div_backend,
         )
 
         # Thin preference re-rank (opt-in): prefer/reject JSONL → small score deltas.
@@ -229,10 +235,10 @@ class CuriosityEngine:
         # Opt-in preference JSONL snapshot (W13) — ranks only, unlabeled.
         if self.config.preference_log_path:
             for r in result:
-                axes = {}
+                axes_payload: dict[str, float] = {}
                 if r.scores is not None:
                     dumped = r.scores.model_dump(mode="json")
-                    axes = {
+                    axes_payload = {
                         k: float(dumped[k])
                         for k in ("impact", "neglectedness", "tractability", "surprise")
                         if k in dumped and dumped[k] is not None
@@ -247,7 +253,7 @@ class CuriosityEngine:
                         question_text=getattr(r.question, "question", None),
                         rank=r.rank,
                         curiosity_score=r.curiosity_score,
-                        score_axes=axes,
+                        score_axes=axes_payload,
                         notes="auto_snapshot_from_run",
                         metadata={
                             "flags": r.flags,

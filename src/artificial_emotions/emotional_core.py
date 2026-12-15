@@ -10,7 +10,7 @@ biological feeling, or biometric human emotion recognition (ERS).
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from typing import Any
 
@@ -22,8 +22,11 @@ from artificial_emotions.models import RankedQuestion, ValueProfile
 from artificial_emotions.modulate import _KNOWN_OPPOSITE_AXES, _SAFETY_PROTECTED_KNOBS
 
 # Optional sibling. A missing module leaves safety_audit unset; do not create it here.
+audit_affective_report: Callable[..., Any] | None
 try:
-    from artificial_emotions.affect_safety import audit_affective_report
+    from artificial_emotions.affect_safety import audit_affective_report as _audit_affective_report
+
+    audit_affective_report = _audit_affective_report
 except ImportError:
     audit_affective_report = None
 

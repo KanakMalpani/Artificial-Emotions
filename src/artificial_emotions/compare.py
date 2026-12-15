@@ -44,7 +44,8 @@ def apply_risk_veto(
     kept: list[dict[str, Any]] = []
     flagged: list[dict[str, Any]] = []
     for row in ranks:
-        axes = row.get("axes") if isinstance(row.get("axes"), dict) else {}
+        raw_axes = row.get("axes")
+        axes = raw_axes if isinstance(raw_axes, dict) else {}
         risk = float(axes.get("risk") or 0.0)
         item = dict(row)
         if risk > max_risk:
