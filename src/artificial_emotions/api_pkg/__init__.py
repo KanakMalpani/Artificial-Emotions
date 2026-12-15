@@ -14,6 +14,8 @@ from artificial_emotions import __version__
 from artificial_emotions.api_pkg.audit import AuditMiddleware
 from artificial_emotions.api_pkg.error_handlers import register_error_handlers
 from artificial_emotions.api_pkg.rate_limit import RateLimitMiddleware
+from artificial_emotions.api_pkg.rate_limit_store import build_rate_limit_store
+from artificial_emotions.api_pkg.request_id import RequestIdMiddleware
 from artificial_emotions.api_pkg.routers import (
     alive,
     curiosity,
@@ -25,7 +27,7 @@ from artificial_emotions.api_pkg.routers import (
     profiles,
 )
 from artificial_emotions.api_pkg.security import OptionalApiKeyMiddleware
-from artificial_emotions.config import cors_origins
+from artificial_emotions.config import cors_origins, redis_url
 
 __all__ = ["app", "create_app"]
 
@@ -43,8 +45,12 @@ def create_app() -> FastAPI:
     )
 
     origins = cors_origins()
-    # Order: CORS (inner) → auth → rate-limit → audit (outer).
-    # Starlette: last-added = outermost, so 401/429 still reach the audit log.
+    rate_limit_store = build_rate_limit_store(redis_url())
+    application.state.rate_limit_store = rate_limit_store
+    application.state.rate_limit_backend = rate_limit_store.backend_name
+
+    # Order: CORS (inner) → auth → rate-limit → audit → request-id (outer).
+    # Starlette: last-added = outermost, so 401/429/503 reach audit & get X-Request-ID.
     application.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
@@ -53,8 +59,9 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     application.add_middleware(OptionalApiKeyMiddleware)
-    application.add_middleware(RateLimitMiddleware)
+    application.add_middleware(RateLimitMiddleware, store=rate_limit_store)
     application.add_middleware(AuditMiddleware)
+    application.add_middleware(RequestIdMiddleware)
 
     register_error_handlers(application)
 

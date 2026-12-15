@@ -137,6 +137,17 @@ def allow_nonlocal_bind() -> bool:
     return _env_truthy("CURIOSITY_ALLOW_NONLOCAL_BIND")
 
 
+def redis_url() -> str | None:
+    """Optional Redis URL (``CURIOSITY_REDIS_URL``) for shared rate-limit state."""
+    raw = _env("CURIOSITY_REDIS_URL")
+    return raw or None
+
+
+def rate_limit_fail_open() -> bool:
+    """If True, allow requests through when the rate-limit backend fails (default False)."""
+    return _env_truthy("CURIOSITY_RATE_LIMIT_FAIL_OPEN")
+
+
 def bind_is_loopback(host: str) -> bool:
     """True for loopback IPs and ``localhost``. ``0.0.0.0`` / ``::`` are not."""
     raw = (host or "").strip().strip("[]")
@@ -243,6 +254,8 @@ __all__ = [
     "get_config",
     "llm_timeout_s",
     "literature_timeout_s",
+    "rate_limit_fail_open",
+    "redis_url",
     "refuse_nonlocal_bind_reason",
     "resolve_serve_bind",
     "serve_host",

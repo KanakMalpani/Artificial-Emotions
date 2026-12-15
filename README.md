@@ -8,8 +8,8 @@
 
 [![CI](https://github.com/KanakMalpani/Artificial-Emotions/actions/workflows/ci.yml/badge.svg)](https://github.com/KanakMalpani/Artificial-Emotions/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-1.0.1-6d28d9.svg?style=flat-square)](docs/ROADMAP.md)
-[![Tests](https://img.shields.io/badge/tests-1410%20passing-10b981.svg?style=flat-square)](tests/)
-[![Coverage](https://img.shields.io/badge/coverage-88%25-10b981.svg?style=flat-square)](pyproject.toml)
+[![Tests](https://img.shields.io/badge/tests-1433%20passing-10b981.svg?style=flat-square)](tests/)
+[![Coverage](https://img.shields.io/badge/coverage-91%25-10b981.svg?style=flat-square)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-3b82f6.svg?style=flat-square)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b.svg?style=flat-square)](LICENSE)
 [![Offline first](https://img.shields.io/badge/offline-no%20API%20key%20needed-8A2BE2.svg?style=flat-square)](#the-60-second-demo)
@@ -609,12 +609,12 @@ Scores remain **heuristic decision aids, not calibrated probabilities**. Read [d
 
 ```bash
 pip install -e ".[dev]"
-pytest -q --cov --cov-report=term-missing     # 1410 passed · 88% · floor enforced
+pytest -q --cov --cov-report=term-missing     # 1433 passed · 91% · floor enforced
 ruff check src tests examples && ruff format --check src tests examples
 ```
 
-- **Tests:** **1,410 passing** across unit, API, MCP, failure-mode (F1–F15), hysteresis dynamics, safety-audit, 6-family UQ, 60-emotion deepener, agent hardening, and offline eval suites.
-- **Line coverage:** **88%** measured against an enforced **85%** floor (`pyproject.toml`).
+- **Tests:** **1,433 passing** across unit, API, MCP, failure-mode (F1–F15), hysteresis dynamics, safety-audit, 6-family UQ, 60-emotion deepener, agent hardening, and offline eval suites.
+- **Line coverage:** **91%** measured against an enforced **88%** floor (`pyproject.toml`).
 - **Package distribution:** Published on PyPI (`artificial-emotions==1.0.1`) and tested across Python **3.11, 3.12, and 3.13**.
 
 ---

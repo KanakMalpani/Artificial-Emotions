@@ -8,13 +8,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
 from artificial_emotions import __version__
 from artificial_emotions.agent_tools import mcp_tool_tiers, openai_tools
 from artificial_emotions.api_pkg.security import redact_base_url
-from artificial_emotions.config import clear_config_cache, get_config
+from artificial_emotions.config import clear_config_cache, get_config, redis_url
 from artificial_emotions.emotions import emotion_catalog
 from artificial_emotions.llm import resolve_llm_settings
 from artificial_emotions.logutil import get_logger
@@ -26,12 +26,17 @@ router = APIRouter()
 
 
 @router.get("/health")
-def health() -> dict[str, Any]:
+def health(request: Request) -> dict[str, Any]:
     """Liveness + config summary (safe; no secrets)."""
     clear_config_cache()
     cfg = get_config()
     llm = resolve_llm_settings()
     judge = resolve_llm_settings(judge=True)
+    backend = getattr(
+        request.app.state,
+        "rate_limit_backend",
+        "redis" if redis_url() else "memory",
+    )
     return {
         "ok": True,
         "service": "artificial-emotions",
@@ -48,21 +53,20 @@ def health() -> dict[str, Any]:
         "api_auth_required": cfg.api_auth_required,
         "cors_origins": list(cfg.cors_origins),
         "audit_log_enabled": cfg.audit_log_enabled,
+        "rate_limit_backend": backend,
     }
 
 
 @router.get("/ready")
-def ready() -> JSONResponse:
-    """Readiness: process can serve offline spark (no network required).
-
-    Returns HTTP 503 when checks fail so load balancers stop routing traffic.
-    """
+def ready(request: Request) -> JSONResponse:
+    """Readiness: process can serve offline spark and healthy rate-limit backend."""
     clear_config_cache()
     cfg = get_config()
     checks: dict[str, bool] = {
         "package_import": True,
         "emotion_catalog": False,
         "profiles": False,
+        "rate_limit_store": True,
     }
     try:
         cat = emotion_catalog()
@@ -73,6 +77,13 @@ def ready() -> JSONResponse:
         checks["profiles"] = len(list_profile_names()) >= 1
     except Exception as exc:  # noqa: BLE001
         logger.warning("readiness profiles check failed: %s", exc)
+    store = getattr(request.app.state, "rate_limit_store", None)
+    if store is not None:
+        try:
+            checks["rate_limit_store"] = bool(store.ping())
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("readiness rate_limit_store ping failed: %s", exc)
+            checks["rate_limit_store"] = False
     ok = all(checks.values())
     body = {
         "ok": ok,
