@@ -615,7 +615,7 @@ ruff check src tests examples && ruff format --check src tests examples
 
 - **Tests:** **1,410 passing** across unit, API, MCP, failure-mode (F1–F15), hysteresis dynamics, safety-audit, 6-family UQ, 60-emotion deepener, agent hardening, and offline eval suites.
 - **Line coverage:** **88%** measured against an enforced **85%** floor (`pyproject.toml`).
-- **Package distribution:** Published on PyPI (`artificial-emotions==1.0.0`) and tested across Python **3.11, 3.12, and 3.13**.
+- **Package distribution:** Published on PyPI (`artificial-emotions==1.0.1`) and tested across Python **3.11, 3.12, and 3.13**.
 
 ---
 
