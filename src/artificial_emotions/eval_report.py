@@ -134,6 +134,7 @@ def build_calibration_report(
     events: Iterable[Any] | str | Path | None = None,
     *,
     profile_name: str | None = "humanity_default",
+    include_metrics: bool = False,
 ) -> dict[str, Any]:
     """
     Offline preference JSONL → counts, outcome mix, hint magnitudes, coverage.
@@ -141,7 +142,8 @@ def build_calibration_report(
     Calls ``learn_profile_weight_hints`` for prefer/reject (and outcome events
     if that helper already consumes them). Does not change hint semantics,
     does not apply weights, never reports an accuracy percentage, and never
-    sets a ``proof_ready`` flag.
+    sets a ``proof_ready`` flag. Pass ``include_metrics=True`` to attach
+    held-out Brier/ECE/Winkler/Spearman diagnostics (v1.1-cal).
     """
     from artificial_emotions.preferences import (
         learn_profile_weight_hints,
@@ -188,7 +190,7 @@ def build_calibration_report(
         reason = "ok"
         ok = True
 
-    return {
+    report: dict[str, Any] = {
         "report": "preference_calibration_telemetry",
         "ok": ok,
         "reason": reason,
@@ -207,6 +209,24 @@ def build_calibration_report(
             "No accuracy %. Coverage is not §10 proof."
         ),
     }
+    if include_metrics:
+        from artificial_emotions.calibration_eval import evaluate_calibration_stream
+
+        inferred_origin = (
+            "synthetic_fixture"
+            if any(
+                isinstance(getattr(ev, "metadata", None), dict)
+                and ev.metadata.get("dataset_origin") == "synthetic_fixture"
+                for ev in evs
+            )
+            else "unknown"
+        )
+        report["calibration_metrics"] = evaluate_calibration_stream(
+            evs,
+            profile_name=profile_name,
+            dataset_origin=inferred_origin,
+        )
+    return report
 
 
 def build_eval_report(

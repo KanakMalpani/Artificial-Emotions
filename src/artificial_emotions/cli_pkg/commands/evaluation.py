@@ -119,12 +119,18 @@ def _eval(args: argparse.Namespace) -> int:
         )
 
         path = getattr(args, "path", None) or getattr(args, "fixtures", None)
+        include_metrics = bool(getattr(args, "metrics", False))
         if path:
-            payload = build_calibration_report(path, profile_name=args.profile)
+            payload = build_calibration_report(
+                path,
+                profile_name=args.profile,
+                include_metrics=include_metrics,
+            )
         else:
             payload = build_calibration_report(
                 default_calibration_fixture(),
                 profile_name=args.profile,
+                include_metrics=include_metrics,
             )
         if args.json:
             print(json.dumps(payload, indent=2))
@@ -150,6 +156,14 @@ def _eval(args: argparse.Namespace) -> int:
             f"distinct_results={cov.get('n_distinct_result_labels')}  "
             f"(not calibrated; not §10 proof)"
         )
+        cal_metrics = payload.get("calibration_metrics") or {}
+        if cal_metrics:
+            print(
+                f"  metrics brier={cal_metrics.get('brier_score')}  ece={cal_metrics.get('ece')}  "
+                f"winkler={cal_metrics.get('winkler_interval_score')}  "
+                f"spearman={cal_metrics.get('spearman_rank_corr')}  "
+                f"proof_gate_met={cal_metrics.get('proof_gate_met')}"
+            )
         print(f"\n{payload.get('honesty')}")
         return 0
 

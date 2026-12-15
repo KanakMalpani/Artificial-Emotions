@@ -90,6 +90,11 @@ def add_evaluation_parsers(sub: argparse._SubParsersAction) -> None:
         ),
     )
     eval_p.add_argument(
+        "--metrics",
+        action="store_true",
+        help="Include out-of-sample Brier, ECE, Winkler, Spearman, and proof-gate diagnostics",
+    )
+    eval_p.add_argument(
         "--responses",
         default=None,
         help="Elicit: JSON map condition_id → agent response text",

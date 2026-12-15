@@ -1,0 +1,45 @@
+# Out-of-Sample Calibration Protocol (`v1.1-cal`)
+
+**Purpose:** Measure whether curiosity predictions (`curiosity_score`, interval bounds `[score_low, score_high]`, and ranking order) correspond to logged real-world outcomes on held-out questions — **without** train/test leakage and **without** reducing calibration to a vanity `accuracy %`.
+
+## Split & Leakage Rules
+
+1. **Temporal + `question_id`-grouped 60/40 split:**
+   - Every outcome-bearing `question_id` is ordered by its earliest observed timestamp `(first_ts, first_idx, question_id)`.
+   - The earliest 60% of distinct `question_id`s form the training slice; the remaining 40% form the held-out slice.
+   - **Zero `question_id` overlap:** All events and repeat outcomes for a given `question_id` stay together on one side of the split.
+2. **Score before outcome:**
+   - Predictions come either from the outcome event snapshot (`curiosity_score` or mean `score_axes`) or the latest prior event (`prefer`, `keep`, `note`) for the same `question_id`.
+
+## Metrics Reported
+
+| Field | Meaning |
+|-------|---------|
+| `brier_score` | Mean squared error $\frac{1}{n}\sum (p_i - y_i)^2$ on held-out outcomes (`worked=1.0`, `partial_progress=0.5`, `null/abandoned=0.0`) |
+| `ece` + `bins` | Equal-width reliability-bin Expected Calibration Error across `[0, 1]` |
+| `winkler_interval_score` | Proper interval scoring rule over `[score_low, score_high]` (narrower well-covered bands score lower) |
+| `empirical_band_coverage` | Fraction of held-out outcomes falling within `[score_low, score_high]` |
+| `spearman_rank_corr` | Rank correlation between predicted score and realized outcome (with average-rank tie handling) |
+
+Never emitted: `"accuracy"` or `"accuracy_pct"`.
+
+## Fail-Closed Proof Gate (`proof_gate_met`)
+
+`proof_gate_met` stays `False` and lists explicit `unmet_requirements` unless **all** of the following hold simultaneously:
+
+1. `dataset_origin == "real_longitudinal"` (passed explicitly by the evaluation caller; fixture JSONL rows cannot self-certify).
+2. `n_heldout_questions >= 30`.
+3. `n_repeat_outcomes >= 5` (distinct `question_id`s with at least two outcome logs over time).
+4. `n_distinct_domains >= 2`.
+
+## How to Run
+
+```bash
+# Default fixture (counts/coverage telemetry + held-out calibration diagnostics)
+emotions eval calibration --metrics --json
+
+# Custom longitudinal preference/outcome stream
+emotions eval calibration --path path/to/outcomes.jsonl --metrics --json
+```
+
+Synthetic fixtures (including `evals/fixtures/longitudinal_calibration_sample_v1.jsonl`) validate pipeline math and gate enforcement only; they do **not** satisfy ROADMAP §10 proof.
