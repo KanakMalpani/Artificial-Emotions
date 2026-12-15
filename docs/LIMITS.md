@@ -1,6 +1,6 @@
 # Known Limits (verified)
 
-Honest bounds for **v1.0.0** — do not overclaim.
+Honest bounds for **v1.0.1** — do not overclaim.
 
 ## Verified working (2026-08-15)
 

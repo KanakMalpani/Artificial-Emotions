@@ -1,7 +1,7 @@
 # Artificial Emotions — Agent Playbook & Roadmap
 
 **Status:** Living operational plan (not a commitment ledger)  
-**Product version today:** `1.0.0` (last PyPI upload `1.0.0`; tag `v1.0.0`)  
+**Product version today:** `1.0.1` (last PyPI upload `1.0.0`; tag `v1.0.0`)  
 **Repo root:** this clone (relative paths below)  
 **Public repo:** https://github.com/KanakMalpani/Artificial-Emotions  
 **Companion:** [`ROADMAP_SUMMARY.md`](ROADMAP_SUMMARY.md) (1-page)  

@@ -1,6 +1,6 @@
 # Docs
 
-Product documentation for **Artificial Emotions** (v1.0.0 — Alive). Start at the root [README](../README.md).
+Product documentation for **Artificial Emotions** (v1.0.1 — Alive). Start at the root [README](../README.md).
 
 | Doc | Purpose |
 |-----|---------|

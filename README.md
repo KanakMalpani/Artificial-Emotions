@@ -1,13 +1,13 @@
 <div align="center">
 
 <a href="#the-60-second-demo">
-  <img src="docs/media/hero-banner.svg" alt="Artificial Emotions — Every AI tool races to answer. This one refuses." width="100%" />
+  <img src="https://raw.githubusercontent.com/KanakMalpani/Artificial-Emotions/main/docs/media/hero-banner.svg" alt="Artificial Emotions — Every AI tool races to answer. This one refuses." width="100%" />
 </a>
 
 <br/><br/>
 
 [![CI](https://github.com/KanakMalpani/Artificial-Emotions/actions/workflows/ci.yml/badge.svg)](https://github.com/KanakMalpani/Artificial-Emotions/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-1.0.0-6d28d9.svg?style=flat-square)](docs/ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-1.0.1-6d28d9.svg?style=flat-square)](docs/ROADMAP.md)
 [![Tests](https://img.shields.io/badge/tests-1410%20passing-10b981.svg?style=flat-square)](tests/)
 [![Coverage](https://img.shields.io/badge/coverage-88%25-10b981.svg?style=flat-square)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-3b82f6.svg?style=flat-square)](pyproject.toml)
@@ -108,7 +108,7 @@ Look at what it volunteered about itself before you even asked: **confidence `0.
 Most "AI emotion" code is cosmetic prompt seasoning. Here, affect is a **deterministic 4-stage typed architecture** (`computational_affect`) spanning **60 individualized emotions across 6 specialized engines** — every emotion owns a distinct appraisal trigger, unique action operator, stance or pipeline role, 3-tier coping ladder, and deepener probe tree.
 
 <div align="center">
-  <img src="docs/media/architecture-constellation.svg" alt="Six-family affective architecture and 4-stage deterministic pipeline" width="100%" />
+  <img src="https://raw.githubusercontent.com/KanakMalpani/Artificial-Emotions/main/docs/media/architecture-constellation.svg" alt="Six-family affective architecture and 4-stage deterministic pipeline" width="100%" />
 </div>
 
 ### Six specialized engines, zero filler
@@ -630,7 +630,7 @@ ruff check src tests examples && ruff format --check src tests examples
 | [**docs/PLUGINS.md**](docs/PLUGINS.md) | MCP, HTTP, OpenAI tool schemas & LangGraph host recipes |
 | [**docs/PROOFS.md**](docs/PROOFS.md) | Reproducible validation & collapse demonstrations |
 | [**docs/ROADMAP.md**](docs/ROADMAP.md) | Completed milestones & remaining v1.1 priorities |
-| [**CHANGELOG.md**](CHANGELOG.md) | Release history (`[1.0.0]`, `[Unreleased]`) |
+| [**CHANGELOG.md**](CHANGELOG.md) | Release history (`[1.0.1]`, `[1.0.0]`, `[Unreleased]`) |
 | [**examples/**](examples/README.md) | Sample corpora, JSON schemas & reproducible artifacts |
 
 ---

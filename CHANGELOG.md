@@ -2,7 +2,32 @@
 
 ## [Unreleased]
 
+## [1.0.1] — 2026-12-15
+
 ### Added
+- **6-family emotional layer & 60 deepened emotions** (`families/`, `deepen/`,
+  `emotional_core.py`): individualized appraisals, credal uncertainty bounds
+  (including Walley IDM `abi_trust` gating and W3C PROV-O Sybil/self-loop
+  checks), preference-based conflict algebra, 16 grounded synergies, 13
+  ambivalence axes, multi-depth per-emotion probing (`deepen_emotion`, `depth=1..3`,
+  600 unique child probes, threshold auto-flipping falsifiers, 3-tier coping
+  ladders), and 9 non-reranking stances (`unblock`, `pace`).
+- **Intra-session affective dynamics & safety audit** (`affect_dynamics.py`,
+  `affect_safety.py`, `emotional_evals.py`): Schmitt hysteresis, novelty
+  habituation, zero-lag safety fast-attack, stall alerts, read-only memory-derived
+  advisory signals, anti-manipulation & zero-width obfuscation audits, escaped
+  host directives on `provoke`, and a 22-case behavioral contract suite
+  (`emotions eval affect`).
+- **Affect HTTP, CLI & MCP surfaces**: `/v1/families`,
+  `/v1/families/{family}/assess`, `/v1/affect/assess`, `/v1/affect/deepen`,
+  `/v1/affect/deepen/{emotion}`, plus CLI subcommands `families`, `assess`, and
+  `deepen`.
+- **Agent security & harness hardening**: scheme/credential/host validation and
+  bounded reads (`2 MiB`) in `llm.py`; atomic temp-file writes, POSIX mode
+  bits, symlink refusal, and `10 MiB` load cap in `memory.py`; control-char
+  sanitization and symlink refusal in `audit_log.py`; bounded line/output sizes
+  and recovery hints in `mcp_server.py`; Pydantic input length caps in
+  `api_pkg/routers/families.py`.
 - Calibration coverage counts on `emotions eval calibration`: unique
   questions, repeat-outcome ids, distinct result labels, score-then-outcome
   pairing. Counts and magnitudes only — **not** accuracy, ECE, Brier, or a

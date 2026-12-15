@@ -1,6 +1,6 @@
 # Publishing to PyPI
 
-Package name: **`artificial-emotions`** · Product version today: **`1.0.0`**. Last PyPI upload: **`1.0.0`** (tag `v1.0.0`). `pyproject.toml` / `__version__` must match before the tag.
+Package name: **`artificial-emotions`** · Product version today: **`1.0.1`**. Last PyPI upload: **`1.0.0`** (tag `v1.0.0`). `pyproject.toml` / `__version__` must match before the tag.
 
 **Status:** published at [pypi.org/project/artificial-emotions](https://pypi.org/project/artificial-emotions/). Install with `pip install artificial-emotions`.
 
