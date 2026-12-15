@@ -154,3 +154,38 @@ def test_surprise_worksheet_logged_at_is_iso_utc():
     assert "+00:00" in stamp
     assert not stamp.endswith("Z")
     assert "EVSI" in (out.get("honesty") or "")
+
+
+def test_stances_and_curiosity_handler_families_offline():
+    listed = stances.handle_list_stances()
+    assert any(s.get("stance") == "doubt" for s in listed["stances"])
+
+    applied = stances.handle_apply_stance(
+        stance="doubt",
+        domain="ai",
+        n_return=3,
+        profile_name="alignment_lab",
+        use_literature=False,
+    )
+    assert applied["stance"] == "doubt"
+    assert applied["n_items"] == 3
+    assert isinstance(applied["view"], dict)
+
+    ranked = curiosity.handle_rank_unknowns(
+        domain="ai",
+        n_return=3,
+        use_literature=False,
+        literature_backend="unsupported_backend",
+        diversity_backend="unsupported_diversity",
+        profile_name="humanity_default",
+    )
+    assert ranked["mode"] == "offline"
+    assert ranked["literature_backend"] == "none"
+    assert ranked["count"] == 3
+
+    compared = curiosity.handle_compare_profiles(domain="ai", n=3)
+    assert "profile_a" in compared and "profile_b" in compared
+
+    const = curiosity.handle_constitution_compare(domain="ai", n=3)
+    assert isinstance(const, dict)
+    assert const.get("domain") == "ai"

@@ -119,7 +119,7 @@ branch = false
 # Ratchet floor, not a target — raise it as coverage grows, never lower it.
 # Sits a couple of points under the measured total so ordinary churn does not
 # turn CI red; drops below it mean real coverage was removed.
-fail_under = 85
+fail_under = 88
 show_missing = true
 exclude_lines = [
   "pragma: no cover",
