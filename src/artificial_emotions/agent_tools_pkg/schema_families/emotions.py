@@ -164,6 +164,36 @@ ASSESS_EMOTIONAL_LAYER_SCHEMA: dict[str, Any] = {
             "minimum": 0,
             "description": "Optional value decay rate past deadline.",
         },
+        "contradictions": {
+            "type": "array",
+            "items": {
+                "type": "array",
+                "items": {"type": "string"},
+                "minItems": 2,
+                "maxItems": 2,
+            },
+            "description": "Optional contradicting claim pairs [claim_a, claim_b].",
+        },
+        "enable_dynamics": {
+            "type": "boolean",
+            "default": False,
+            "description": "Enable intra-session Schmitt hysteresis, habituation, and stall tracking.",
+        },
+        "dynamics_state": {
+            "type": "object",
+            "description": "Optional prior report.dynamics state from the previous turn.",
+        },
+        "evidence_signature": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Optional hash/tag of current evidence for novelty habituation.",
+        },
+        "domain": {
+            "type": "string",
+            "maxLength": 64,
+            "default": "general",
+            "description": "Optional domain label passed to affective dynamics context.",
+        },
     },
     "additionalProperties": False,
 }

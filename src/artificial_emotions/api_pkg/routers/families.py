@@ -8,6 +8,7 @@ from fastapi import APIRouter
 from fastapi import Path as FastAPIPath
 from pydantic import BaseModel, Field
 
+from artificial_emotions.affect_dynamics import AffectiveDynamicsEngine
 from artificial_emotions.deepen import deepen_emotion, list_deepened_emotions
 from artificial_emotions.emotional_core import (
     AffectiveInput,
@@ -33,6 +34,10 @@ class AssessAffectRequest(BaseModel):
     outcome: OutcomeFrame | None = None
     history: dict[str, Any] = Field(default_factory=dict)
     families: list[str] | None = Field(default=None, max_length=12)
+    enable_dynamics: bool = False
+    dynamics_state: dict[str, Any] | None = None
+    evidence_signature: str | None = Field(default=None, max_length=256)
+    domain: str = Field(default="general", max_length=64)
 
 
 class DeepenEmotionRequest(BaseModel):
@@ -74,9 +79,18 @@ def post_family_assess(
 @router.post("/v1/affect/assess")
 def post_affect_assess(body: AssessAffectRequest) -> dict[str, Any]:
     """Assess a situation across all 6 emotion-family engines (or a subset)."""
+    use_dyn = (
+        body.enable_dynamics
+        or body.dynamics_state is not None
+        or body.evidence_signature is not None
+    )
     return assess_situation(
         _to_affective_input(body),
         families=body.families,
+        dynamics_engine=AffectiveDynamicsEngine() if use_dyn else None,
+        dynamics_state=body.dynamics_state,
+        evidence_signature=body.evidence_signature,
+        domain=body.domain,
     ).model_dump(mode="json")
 
 

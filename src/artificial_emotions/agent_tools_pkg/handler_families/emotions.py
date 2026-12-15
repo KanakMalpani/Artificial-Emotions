@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from artificial_emotions.affect_dynamics import AffectiveDynamicsEngine
 from artificial_emotions.deepen import deepen_emotion
 from artificial_emotions.emotional_core import (
     AffectiveInput,
@@ -124,6 +125,11 @@ def handle_assess_emotional_layer(
     stated_confidence: float | None = None,
     deadline_steps: int | None = None,
     decay_rate_past_deadline: float = 0.0,
+    contradictions: list[list[str]] | None = None,
+    enable_dynamics: bool = False,
+    dynamics_state: dict[str, Any] | None = None,
+    evidence_signature: str | None = None,
+    domain: str = "general",
     **_extra: Any,
 ) -> dict[str, Any]:
     """Assess a situation across the 6 emotion-family engines."""
@@ -147,18 +153,32 @@ def handle_assess_emotional_layer(
         if (goal_description or deadline_steps is not None)
         else None
     )
+    parsed_contradictions = [
+        (str(pair[0]), str(pair[1]))
+        for pair in (contradictions or [])
+        if isinstance(pair, list | tuple) and len(pair) >= 2
+    ]
     artifact = (
         ArtifactFrame(
             artifact_id="mcp_artifact",
             text=text,
             claims=[text] if text else [],
+            contradictions=parsed_contradictions,
             stated_confidence=float(stated_confidence) if stated_confidence is not None else None,
         )
-        if text
+        if (text or parsed_contradictions)
         else None
     )
     inp = AffectiveInput(event=event, goal=goal, artifact=artifact)
-    return assess_situation(inp, families=families).model_dump(mode="json")
+    use_dyn = bool(enable_dynamics) or dynamics_state is not None or evidence_signature is not None
+    return assess_situation(
+        inp,
+        families=families,
+        dynamics_engine=AffectiveDynamicsEngine() if use_dyn else None,
+        dynamics_state=dynamics_state,
+        evidence_signature=evidence_signature,
+        domain=domain or "general",
+    ).model_dump(mode="json")
 
 
 def handle_deepen_emotion(
