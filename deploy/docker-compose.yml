@@ -24,7 +24,7 @@ services:
       CURIOSITY_API_RATE_LIMIT_PER_MINUTE: "120"
       CURIOSITY_RATE_LIMIT_FAIL_OPEN: "0"
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${CURIOSITY_HOST_PORT:-8000}:8000"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3).read()"]
       interval: 15s
@@ -38,8 +38,8 @@ services:
       api:
         condition: service_healthy
     ports:
-      - "80:80"
-      - "443:443"
+      - "${CADDY_HTTP_PORT:-80}:80"
+      - "${CADDY_HTTPS_PORT:-443}:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data

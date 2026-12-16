@@ -11,7 +11,7 @@ RUN addgroup --system app && adduser --system --ingroup app app
 COPY pyproject.toml README.md ./
 COPY src ./src
 COPY evals ./evals
-COPY profiles ./profiles
+COPY examples ./examples
 
 RUN pip install --upgrade pip && pip install ".[redis]"
 

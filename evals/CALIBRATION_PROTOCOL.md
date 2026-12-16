@@ -58,3 +58,21 @@ Measured held-out diagnostics on the bundled `80`-question (`240`-event, `32` he
 - `brier_score = 0.740503`, `ece = 0.852094`, `winkler_interval_score = 6.544919`, `empirical_band_coverage = 0.0`, `spearman_rank_corr = null`
 - Why outcomes stayed `null` (`0.0`): the corpus consists of open frontier unknowns prioritized for unsolvedness; heuristic `curiosity_score` reflects question importance rather than short-term literature closure probability.
 - `proof_gate_met` stays `false` (`dataset_origin='retrospective_openalex'` rather than `'real_longitudinal'`) because bibliometric retrospective proxies do not substitute for prospective real-world human/lab outcome logs.
+
+## Prospective Cohort Workflow (`scripts/prospective_cohort.py`)
+
+To collect non-retrospective human/lab outcome evidence without hindsight editing or synthetic label spoofing:
+
+```bash
+# 1. Freeze baseline predictions before outcomes exist (writes cohort.jsonl + manifest.json with baseline_sha256)
+python scripts/prospective_cohort.py register --cohort-dir runs/prospective_2026
+
+# 2. Log dated outcomes strictly after registered_at with human/lab rater_id + evidence URL
+python scripts/prospective_cohort.py log --cohort-dir runs/prospective_2026 \
+  --question-id ai-01 --result worked --rater-id lab_alice --evidence-url https://doi.org/...
+
+# 3. Verify baseline_sha256 + outcome provenance and evaluate out-of-sample calibration
+python scripts/prospective_cohort.py audit --cohort-dir runs/prospective_2026
+```
+
+`audit` flips `dataset_origin` to `"real_longitudinal"` only when the SHA-256 baseline commitment and every logged outcome's timestamp, `question_id`, `rater_id`, and `manifest_sha256` pass verification; `proof_gate_met` remains `false` until genuine elapsed human/lab outcomes satisfy `n_heldout_questions >= 30`, `n_repeat_outcomes >= 5`, and `n_distinct_domains >= 2`.

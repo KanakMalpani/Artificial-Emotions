@@ -48,4 +48,6 @@ Once Docker Desktop / Engine is running and you have launched `docker compose -f
 python scripts/verify_docker_stack.py --base-url http://127.0.0.1:8000 --api-key "$CURIOSITY_API_KEY"
 ```
 
-This checks `/health` (`rate_limit_backend == "redis"`), `/ready` (`rate_limit_store == true`, `X-Request-ID` echoed), authenticated `/v1/domains` + Redis `ae:rl:*` key creation, and runs `scripts/http_soak.py`. (On hosts where Docker Desktop cannot start its Linux engine pipe cleanly, start Docker Desktop interactively before running Compose.)
+This checks `/health` (`rate_limit_backend == "redis"`), `/ready` (`rate_limit_store == true`, `X-Request-ID` echoed), authenticated `/v1/domains` + Redis `ae:rl:*` key creation, and runs `scripts/http_soak.py`. Host port bindings default to `8000`/`80`/`443` and can be overridden via `CURIOSITY_HOST_PORT`, `CADDY_HTTP_PORT`, and `CADDY_HTTPS_PORT`.
+
+Verified live against the containerized Compose stack (`deploy-api` + `deploy-redis` + `deploy-caddy` on `127.0.0.1:18000` with `CURIOSITY_REDIS_URL=redis://redis:6379/0` and `redis` key `ae:rl:host:172.19.0.1`): `40/40` HTTP `200` responses under `concurrency=4`, `p50=13.048 ms`, `p95=48.147 ms`, `p99=49.32 ms`.

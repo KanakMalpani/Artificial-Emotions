@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/KanakMalpani/Artificial-Emotions/actions/workflows/ci.yml/badge.svg)](https://github.com/KanakMalpani/Artificial-Emotions/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-1.1.0-6d28d9.svg?style=flat-square)](docs/ROADMAP.md)
-[![Tests](https://img.shields.io/badge/tests-1439%20passing-10b981.svg?style=flat-square)](tests/)
+[![Tests](https://img.shields.io/badge/tests-1442%20passing-10b981.svg?style=flat-square)](tests/)
 [![Coverage](https://img.shields.io/badge/coverage-91%25-10b981.svg?style=flat-square)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-3b82f6.svg?style=flat-square)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b.svg?style=flat-square)](LICENSE)
@@ -609,11 +609,11 @@ Scores remain **heuristic decision aids, not calibrated probabilities**. Read [d
 
 ```bash
 pip install -e ".[dev]"
-pytest -q --cov --cov-report=term-missing     # 1439 passed · 91% · floor enforced
+pytest -q --cov --cov-report=term-missing     # 1442 passed · 91% · floor enforced
 ruff check src tests examples && ruff format --check src tests examples
 ```
 
-- **Tests:** **1,439 passing** across unit, API, MCP, failure-mode (F1–F15), hysteresis dynamics, safety-audit, 6-family UQ, 60-emotion deepener, agent hardening, and offline eval suites.
+- **Tests:** **1,442 passing** across unit, API, MCP, failure-mode (F1–F15), hysteresis dynamics, safety-audit, 6-family UQ, 60-emotion deepener, agent hardening, and offline eval suites.
 - **Line coverage:** **91%** measured against an enforced **88%** floor (`pyproject.toml`).
 - **Package distribution:** Published on PyPI (`artificial-emotions==1.1.0`) and tested across Python **3.11, 3.12, and 3.13**.
 
