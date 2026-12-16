@@ -212,15 +212,18 @@ def build_calibration_report(
     if include_metrics:
         from artificial_emotions.calibration_eval import evaluate_calibration_stream
 
-        inferred_origin = (
-            "synthetic_fixture"
-            if any(
-                isinstance(getattr(ev, "metadata", None), dict)
-                and ev.metadata.get("dataset_origin") == "synthetic_fixture"
-                for ev in evs
-            )
-            else "unknown"
-        )
+        origins = {
+            str(ev.metadata.get("dataset_origin") or "")
+            for ev in evs
+            if isinstance(getattr(ev, "metadata", None), dict)
+        }
+        # Fail-closed: never auto-promote "real_longitudinal" from untrusted row metadata.
+        if "synthetic_fixture" in origins:
+            inferred_origin = "synthetic_fixture"
+        elif "retrospective_openalex" in origins:
+            inferred_origin = "retrospective_openalex"
+        else:
+            inferred_origin = "unknown"
         report["calibration_metrics"] = evaluate_calibration_stream(
             evs,
             profile_name=profile_name,

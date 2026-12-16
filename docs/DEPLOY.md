@@ -37,3 +37,15 @@ Run an external stdlib soak probe (reporting `p50`, `p95`, `p99`, and status cou
 ```bash
 python scripts/http_soak.py --base-url http://127.0.0.1:8000 --requests 200 --concurrency 8
 ```
+
+Verified locally against `uvicorn artificial_emotions.api:app` (`80/80` HTTP 200 across `/health` and `/v1/affect/assess`, `p50=21.6 ms`, `p95=178.4 ms`, `p99=188.0 ms`, `X-Request-ID` echoed).
+
+## Compose Stack Verification (`scripts/verify_docker_stack.py`)
+
+Once Docker Desktop / Engine is running and you have launched `docker compose -f deploy/docker-compose.yml up --build -d`, run the end-to-end stack verifier:
+
+```bash
+python scripts/verify_docker_stack.py --base-url http://127.0.0.1:8000 --api-key "$CURIOSITY_API_KEY"
+```
+
+This checks `/health` (`rate_limit_backend == "redis"`), `/ready` (`rate_limit_store == true`, `X-Request-ID` echoed), authenticated `/v1/domains` + Redis `ae:rl:*` key creation, and runs `scripts/http_soak.py`. (On hosts where Docker Desktop cannot start its Linux engine pipe cleanly, start Docker Desktop interactively before running Compose.)

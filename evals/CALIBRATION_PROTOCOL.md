@@ -43,3 +43,18 @@ emotions eval calibration --path path/to/outcomes.jsonl --metrics --json
 ```
 
 Synthetic fixtures (including `evals/fixtures/longitudinal_calibration_sample_v1.jsonl`) validate pipeline math and gate enforcement only; they do **not** satisfy ROADMAP §10 proof.
+
+## Retrospective OpenAlex Longitudinal Dataset (`evals/fixtures/longitudinal_openalex_v1.jsonl`)
+
+Generate a retrospective multi-domain stream from live OpenAlex works partitioned strictly by publication year (`<= 2021` baseline `note` vs `2022–2023` and `2024–2026` follow-up `outcome` waves across 8 domains):
+
+```bash
+python scripts/collect_longitudinal_openalex.py --out evals/fixtures/longitudinal_openalex_v1.jsonl
+emotions eval calibration --path evals/fixtures/longitudinal_openalex_v1.jsonl --metrics --json
+```
+
+Measured held-out diagnostics on the bundled `80`-question (`240`-event, `32` held-out questions, `80` repeat-outcome questions, `8` domains, `0` `question_id` overlap) snapshot:
+
+- `brier_score = 0.740503`, `ece = 0.852094`, `winkler_interval_score = 6.544919`, `empirical_band_coverage = 0.0`, `spearman_rank_corr = null`
+- Why outcomes stayed `null` (`0.0`): the corpus consists of open frontier unknowns prioritized for unsolvedness; heuristic `curiosity_score` reflects question importance rather than short-term literature closure probability.
+- `proof_gate_met` stays `false` (`dataset_origin='retrospective_openalex'` rather than `'real_longitudinal'`) because bibliometric retrospective proxies do not substitute for prospective real-world human/lab outcome logs.
