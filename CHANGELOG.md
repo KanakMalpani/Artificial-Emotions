@@ -2,6 +2,37 @@
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-16
+
+### Added
+- **PEP 561 typed package + strict mypy gate** (`src/artificial_emotions/py.typed`,
+  `pyproject.toml` `[tool.mypy]` with `pydantic.mypy`, CI/publish wheel checks,
+  and `tests/test_packaging_typed.py`).
+- **Stateless multi-turn dynamics on HTTP & MCP** (`api_pkg/routers/families.py`,
+  `agent_tools_pkg/schema_families/emotions.py`, `handler_families/emotions.py`):
+  optional `enable_dynamics`, `dynamics_state`, `evidence_signature`, `domain`,
+  and `contradictions` on `POST /v1/affect/assess` and MCP `assess_emotional_layer`.
+- **Out-of-sample calibration diagnostics harness (`v1.1-cal`)**
+  (`calibration_eval.py`, `eval_report.py`, `emotions eval calibration --metrics`,
+  `evals/CALIBRATION_PROTOCOL.md`, `evals/fixtures/longitudinal_calibration_sample_v1.jsonl`):
+  temporal + `question_id`-grouped 60/40 split, Brier score, ECE + reliability bins,
+  Winkler interval score + empirical band coverage, Spearman rank correlation with
+  average-rank tie handling, and fail-closed `proof_gate_met` (gated on explicit
+  `real_longitudinal` origin, `>= 30` held-out questions, `>= 5` repeat-outcome
+  questions, and `>= 2` domains; never emits an `accuracy` key).
+- **HTTP ops, pluggable Redis limiter & deploy stack (`v1.1-http`)**
+  (`api_pkg/request_id.py`, `api_pkg/rate_limit_store.py`, `api_pkg/rate_limit.py`,
+  `config.py`, `meta.py`, `deploy/Dockerfile`, `deploy/docker-compose.yml`,
+  `deploy/Caddyfile`, `docs/DEPLOY.md`, `scripts/http_soak.py`, and optional extra
+  `pip install "artificial-emotions[redis]"`): `X-Request-ID` validation/generation
+  outermost, `RateLimitStore` Protocol + `InMemoryRateLimitStore` + lazy
+  `RedisRateLimitStore`, fail-closed `503 rate_limit_backend_unavailable` vs
+  opt-in `CURIOSITY_RATE_LIMIT_FAIL_OPEN=1`, `/health` `rate_limit_backend`, and
+  `/ready` `rate_limit_store` readiness probe.
+- **Test coverage uplift**: expanded unit, CLI, HTTP ops, calibration, packaging,
+  and multi-turn suites to **1,433 passing tests** (**90.92% / 91% coverage**,
+  enforced `fail_under = 88`).
+
 ## [1.0.1] — 2026-12-15
 
 ### Added

@@ -7,7 +7,7 @@
 <br/><br/>
 
 [![CI](https://github.com/KanakMalpani/Artificial-Emotions/actions/workflows/ci.yml/badge.svg)](https://github.com/KanakMalpani/Artificial-Emotions/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-1.0.1-6d28d9.svg?style=flat-square)](docs/ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-6d28d9.svg?style=flat-square)](docs/ROADMAP.md)
 [![Tests](https://img.shields.io/badge/tests-1433%20passing-10b981.svg?style=flat-square)](tests/)
 [![Coverage](https://img.shields.io/badge/coverage-91%25-10b981.svg?style=flat-square)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-3b82f6.svg?style=flat-square)](pyproject.toml)
@@ -615,7 +615,7 @@ ruff check src tests examples && ruff format --check src tests examples
 
 - **Tests:** **1,433 passing** across unit, API, MCP, failure-mode (F1–F15), hysteresis dynamics, safety-audit, 6-family UQ, 60-emotion deepener, agent hardening, and offline eval suites.
 - **Line coverage:** **91%** measured against an enforced **88%** floor (`pyproject.toml`).
-- **Package distribution:** Published on PyPI (`artificial-emotions==1.0.1`) and tested across Python **3.11, 3.12, and 3.13**.
+- **Package distribution:** Published on PyPI (`artificial-emotions==1.1.0`) and tested across Python **3.11, 3.12, and 3.13**.
 
 ---
 
@@ -630,7 +630,7 @@ ruff check src tests examples && ruff format --check src tests examples
 | [**docs/PLUGINS.md**](docs/PLUGINS.md) | MCP, HTTP, OpenAI tool schemas & LangGraph host recipes |
 | [**docs/PROOFS.md**](docs/PROOFS.md) | Reproducible validation & collapse demonstrations |
 | [**docs/ROADMAP.md**](docs/ROADMAP.md) | Completed milestones & remaining v1.1 priorities |
-| [**CHANGELOG.md**](CHANGELOG.md) | Release history (`[1.0.1]`, `[1.0.0]`, `[Unreleased]`) |
+| [**CHANGELOG.md**](CHANGELOG.md) | Release history (`[1.1.0]`, `[1.0.1]`, `[1.0.0]`, `[Unreleased]`) |
 | [**examples/**](examples/README.md) | Sample corpora, JSON schemas & reproducible artifacts |
 
 ---
